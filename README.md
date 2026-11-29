@@ -20,3 +20,4 @@ Utilities for the Lost Country Unreal Engine 5.9 project and related content wor
 - `Python/rename_selected_assets.py` previews or renames selected assets.
 - `Python/plugins_json_to_markdown.py` converts a plugin inventory JSON file to Markdown.
 - `Python/json_to_markdown.py` converts transcript JSON files to Markdown when the matching input folder is present.
+- `Flatten-Docs.ps1` copies nested files to the `Documentation` folder beside the nearest `.uproject`; use `-Root` to override the target and `-WhatIf` to preview.
