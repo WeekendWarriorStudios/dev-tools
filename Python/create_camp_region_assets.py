@@ -50,6 +50,8 @@ def run():
     factory = unreal.DataAssetFactory()
     factory.set_editor_property("data_asset_class", asset_class)
     graph = load_required(GRAPH_PATH)
+    graph.set_editor_property("b_use_hierarchical_generation", True)
+    unreal.EditorAssetLibrary.save_loaded_asset(graph)
     created = []
 
     for (key, display, is_dlc, height_name, material_name,
@@ -66,14 +68,14 @@ def run():
             ("max_build_grade_degrees", grade), ("creek_width_cm", creek),
             ("path_width_cm", path), ("road_width_cm", road),
             ("vegetation_density", vegetation), ("rock_density", rock),
-            ("bridge_likelihood", bridge), ("creek_allowed", creek_ok),
-            ("river_frontage_allowed", river_ok), ("steep_ground_allowed", steep_ok),
+            ("bridge_likelihood", bridge), ("b_creek_allowed", creek_ok),
+            ("b_river_frontage_allowed", river_ok), ("b_steep_ground_allowed", steep_ok),
         ]:
             terrain.set_editor_property(field, value)
 
         for field, value in [
             ("region_id", unreal.Name(key)), ("display_name", unreal.Text(display)),
-            ("is_dlc_region", is_dlc), ("region_map", map_asset),
+            ("b_is_dlc_region", is_dlc), ("region_map", map_asset),
             ("voxel_height_graph", height_graph), ("voxel_mega_material", mega_material),
             ("camp_graph", graph), ("terrain", terrain), ("max_seed_text_length", 64),
         ]:
