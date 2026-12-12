@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Progress Scanner</title>
+<style>
+:root{
+  --bg:#0e1014;--panel:#161920;--panel2:#1c2029;--line:#2a2f3b;--text:#e5e8ef;--muted:#8a92a6;--accent:#5b9cff;
+  --done:#3ccf91;--verified:#22b8a7;--implemented:#84cc5c;--progress:#f2c14e;--partial:#e89a3c;--weak:#b77a4a;
+  --planned:#6b7385;--blocked:#ef5b5b;--none:#3d4352;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Cascadia Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#08101f;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+select,input[type=text],input[type=number],input[type=search],textarea{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 9px}
+textarea{width:100%;font-family:var(--mono);font-size:12px;min-height:58px;resize:vertical}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
+header .proj{color:var(--muted);font-size:13px}
+header .spacer{flex:1}
+.menu{position:relative}
+.menu .items{display:none;position:absolute;right:0;top:110%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;min-width:190px;padding:4px;z-index:30}
+.menu.open .items{display:block}
+.menu .items button{display:block;width:100%;text-align:left;border:0;background:none}
+.menu .items button:hover{background:var(--panel)}
+nav.tabs{display:flex;gap:2px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:53px;z-index:19;overflow-x:auto}
+nav.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--muted)}
+nav.tabs button.active{color:var(--text);border-bottom-color:var(--accent)}
+main{padding:18px;max-width:1500px;margin:0 auto}
+.hidden{display:none!important}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:8px}
+.card h2 .right{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
+.kpi .v{font-size:24px;font-weight:650}
+.kpi .l{color:var(--muted);font-size:12px}
+.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--done)}.down{color:var(--blocked)}
+.muted{color:var(--muted)}.small{font-size:12px}
+.bar{height:8px;background:var(--panel2);border-radius:5px;overflow:hidden;min-width:60px}
+.bar>span{display:block;height:100%;border-radius:5px}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--panel2)}
+.stack>span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.tag{display:inline-block;padding:0 6px;border-radius:5px;font-size:11px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap;margin:1px 2px 1px 0}
+table.data{width:100%;border-collapse:collapse;font-size:13px}
+table.data th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;padding:7px 8px;border-bottom:1px solid var(--line);position:sticky;top:96px;background:var(--panel);cursor:default;white-space:nowrap}
+table.data th[data-sort]{cursor:pointer}
+table.data td{padding:7px 8px;border-bottom:1px solid #20242e;vertical-align:top}
+table.data tr.row{cursor:pointer}
+table.data tr.row:hover td{background:#1a1e27}
+table.data tr.detail td{background:#12151b;padding:12px 16px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trunc{max-width:520px}
+.barrow{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr 52px 60px;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+.barrow .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barrow.click{cursor:pointer;border-radius:6px;padding:4px 6px}
+.barrow.click:hover{background:var(--panel2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border-radius:999px;padding:2px 10px;font-size:12px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;user-select:none}
+.chip.on{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 25%,transparent)}
+#landing{max-width:860px;margin:60px auto;text-align:center}
+#landing h2{font-size:28px;margin:0 0 8px}
+#landing p{color:var(--muted)}
+#drop{margin:28px auto;border:2px dashed var(--line);border-radius:14px;padding:36px;transition:.15s}
+#drop.over{border-color:var(--accent);background:#14203a}
+#landing .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left;margin-top:26px}
+#landing .feat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;color:var(--muted)}
+#landing .feat b{color:var(--text);display:block;margin-bottom:3px}
+#scanning{max-width:640px;margin:90px auto;text-align:center}
+#scanning .bar{height:10px;margin:16px 0 8px}
+#scanPath{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ringwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ringwrap .sub{display:grid;gap:10px;flex:1;min-width:240px}
+.sub .r{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:13px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:0;width:min(860px,94vw);max-height:90vh}
+dialog::backdrop{background:#0009}
+dialog .body{padding:18px;overflow:auto;max-height:calc(90vh - 120px)}
+dialog .foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line)}
+dialog h3{margin:0;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.form label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.form .full{grid-column:1/-1}
+.form .chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.wgrid label{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--text);font-size:12px}
+.wgrid input{width:70px}
+.ev{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:12.5px;margin-top:6px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:13px}
+.kv div:nth-child(odd){color:var(--muted)}
+.flag{color:var(--partial);font-size:12px}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.list{margin:0;padding-left:18px}
+.list li{margin:3px 0}
+svg text{fill:var(--muted);font-size:10px}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:8px;z-index:50}
+.empty{color:var(--muted);padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 Project Progress Scanner</h1>
+  <span class="proj" id="projLabel"></span>
+  <span class="spacer"></span>
+  <button id="btnOpen" class="primary">Open project folder…</button>
+  <button id="btnRescan" class="hidden" title="Rescan the same folder">↻ Rescan</button>
+  <div class="menu hidden" id="exportMenu"><button id="btnExport">Export ▾</button>
+    <div class="items">
+      <button data-exp="md">Markdown report (.md)</button>
+      <button data-exp="csv">Requirements (.csv)</button>
+      <button data-exp="json">Full results (.json)</button>
+    </div>
+  </div>
+  <button id="btnSettings">⚙ Settings</button>
+  <input type="file" id="fallbackInput" webkitdirectory directory multiple class="hidden">
+</header>
+<nav class="tabs hidden" id="tabs">
+  <button data-tab="overview" class="active">Overview</button>
+  <button data-tab="reqs">Requirements</button>
+  <button data-tab="docs">Documents</button>
+  <button data-tab="comps">Plugins &amp; Modules</button>
+  <button data-tab="health">Code Health</button>
+  <button data-tab="assets">Content</button>
+  <button data-tab="history">History</button>
+</nav>
+
+<section id="landing">
+  <h2>Where is this project, really?</h2>
+  <p>Point this page at any project folder (Unreal, Unity, Godot, Node, Rust, .NET, Python…). It inventories source, plugins/modules and content,
+     extracts requirements from your design documents, then cross-references them with the code to produce a progress breakdown.
+     Everything runs locally in your browser — nothing is uploaded.</p>
+  <div id="drop">
+    <p style="margin-top:0">Drop a project folder here, or</p>
+    <button class="primary" id="btnOpen2">Choose project folder…</button>
+    <div id="reopenWrap" class="hidden" style="margin-top:12px"><button id="btnReopen">Reopen last: <b id="reopenName"></b></button></div>
+    <p class="small" id="apiNote" style="margin-bottom:0"></p>
+  </div>
+  <div class="feat">
+    <div><b>Requirements extraction</b>Status tables, checkboxes, acceptance-criteria IDs, user stories, requirement sections and MUST/SHALL/SHOULD statements.</div>
+    <div><b>Code traceability</b>Each requirement is matched against identifiers, file names, IDs and assets to infer evidence and test coverage.</div>
+    <div><b>Plugin &amp; module health</b>LOC, tests, TODO/stub debt, content, dependencies and a maturity score per plugin, package or crate.</div>
+  </div>
+</section>
+
+<section id="scanning" class="hidden">
+  <h2 id="scanPhase">Scanning…</h2>
+  <div class="bar"><span id="scanBar" style="width:0;background:var(--accent)"></span></div>
+  <div id="scanCount" class="muted small"></div>
+  <div id="scanPath"></div>
+</section>
+
+<main id="app" class="hidden">
+  <div id="tab-overview"></div>
+  <div id="tab-reqs" class="hidden"></div>
+  <div id="tab-docs" class="hidden"></div>
+  <div id="tab-comps" class="hidden"></div>
+  <div id="tab-health" class="hidden"></div>
+  <div id="tab-assets" class="hidden"></div>
+  <div id="tab-history" class="hidden"></div>
+</main>
+
+<dialog id="settingsDlg">
+  <h3>Scanner settings</h3>
+  <div class="body">
+    <div class="form" id="settingsForm"></div>
+    <p class="note">Settings are stored in this browser. A <code>.progress-scanner.json</code> file in the project root (same keys) overrides them per project — handy for committing a shared configuration.</p>
+  </div>
+  <div class="foot">
+    <button id="setReset">Reset to defaults</button>
+    <span style="flex:1"></span>
+    <button id="setCancel">Cancel</button>
+    <button id="setSave" class="primary">Save &amp; rescan</button>
+  </div>
+</dialog>
+
+<!-- ======================================================================
+     ENGINE — pure analysis code (no DOM). Kept separate so it can be tested headless.
+     ====================================================================== -->
+<script id="engine">
+const Engine = (() => {
+'use strict';
+
+const DEFAULTS = {
+  excludeDirs: ['.git','.svn','.hg','.vs','.idea','.vscode','.gemini','.codex','.cursor','.claude','node_modules','ThirdParty','third_party','vendor','Intermediate','Binaries','DerivedDataCache','Saved','Library','Temp','obj','bin','dist','target','.godot','.import','__pycache__','.venv','venv','.gradle','.next','.nuxt','.cache','coverage','Logs'],
+  excludePaths: [],
+  docExts: ['md','markdown','mdx','txt','rst','adoc','org'],
+  docRoots: [],
+  docExclude: ['LICENSE*','COPYING*','NOTICE*','*NOTICES*','THIRD_PARTY*','CHANGELOG*','CMakeLists.txt','requirements*.txt','robots.txt','**/ThirdParty/**','**/third_party/**','**/vendor/**'],
+  maxDocKB: 400,
+  maxSourceKB: 1024,
+  rfcKeywords: true,
+  includeShould: true,
+  listItemsInReqSections: true,
+  trustDocStatus: true,
+  sensitivity: 1,
+  editorRoot: '',
+  weights: { done:1, verified:0.85, implemented:0.65, progress:0.5, partial:0.35, weak:0.1, planned:0, blocked:0, none:0 },
+};
+
+const STATUS = {
+  done:        { label:'Done',                         short:'Done',        color:'var(--done)',        src:'declared' },
+  verified:    { label:'Verified — test evidence',     short:'Tested',      color:'var(--verified)',    src:'inferred' },
+  implemented: { label:'Implemented — code evidence',  short:'Implemented', color:'var(--implemented)', src:'inferred' },
+  progress:    { label:'In progress (declared)',       short:'In progress', color:'var(--progress)',    src:'declared' },
+  partial:     { label:'Partial evidence',             short:'Partial',     color:'var(--partial)',     src:'inferred' },
+  weak:        { label:'Weak evidence',                short:'Weak',        color:'var(--weak)',        src:'inferred' },
+  planned:     { label:'Planned / not started',        short:'Planned',     color:'var(--planned)',     src:'declared' },
+  blocked:     { label:'Blocked',                      short:'Blocked',     color:'var(--blocked)',     src:'declared' },
+  none:        { label:'No evidence found',            short:'No evidence', color:'var(--none)',        src:'inferred' },
+};
+const STATUS_ORDER = ['done','verified','implemented','progress','partial','weak','planned','blocked','none'];
+
+const set = s => new Set(s.split(/\s+/).filter(Boolean));
+const SOURCE_EXT = set('c cc cpp cxx h hh hpp hxx inl ipp cs py pyw js mjs cjs ts tsx jsx rs go java kt kts swift m mm gd gdshader lua rb php scala dart vue svelte hlsl glsl usf ush shader cginc compute wgsl sh bash zsh ps1 psm1 bat cmd verse zig nim ex exs erl hs ml fs clj r jl sql');
+const CONFIG_EXT = set('ini json jsonc yaml yml toml xml cfg conf uplugin uproject csproj vcxproj fsproj sln asmdef asmref props targets gradle cmake mk plist godot editorconfig');
+const ASSET_EXT  = set('uasset umap uexp ubulk fbx obj blend gltf glb dae abc usd usda usdc usdz vdb png jpg jpeg tga tif tiff psd exr hdr dds bmp gif svg webp wav mp3 ogg flac aiff bnk wem mp4 mov webm avi ttf otf prefab unity mat asset anim controller physicmaterial tscn tres scn res spine atlas');
+const SCENE_EXT  = set('umap unity tscn scn');
+const ASSET_CAT = [
+  [set('uasset'),'Engine asset'],[set('umap unity tscn scn'),'Scene / map'],[set('fbx obj blend gltf glb dae abc usd usda usdc usdz vdb'),'3D source'],
+  [set('png jpg jpeg tga tif tiff psd exr hdr dds bmp gif svg webp'),'Texture / image'],[set('wav mp3 ogg flac aiff bnk wem'),'Audio'],
+  [set('mp4 mov webm avi'),'Video'],[set('ttf otf'),'Font'],[set('prefab mat asset anim controller physicmaterial tres res spine atlas uexp ubulk'),'Other engine data'],
+];
+const UE_PREFIX = [
+  [/^(BP|B)_/,'Blueprint'],[/^ABP_/,'Anim Blueprint'],[/^(WBP|W|UI)_/,'Widget'],[/^M_/,'Material'],[/^MI_/,'Material Instance'],[/^(MF|MPC)_/,'Material Function/Collection'],
+  [/^T_/,'Texture'],[/^SM_/,'Static Mesh'],[/^(SK|SKM)_/,'Skeletal Mesh'],[/^SKEL_/,'Skeleton'],[/^(PHYS|PA)_/,'Physics Asset'],[/^(A|AS|Anim)_|^AnimationSequence/,'Animation'],
+  [/^AM_/,'Montage'],[/^BS_/,'Blend Space'],[/^DA_/,'Data Asset'],[/^DT_/,'Data Table'],[/^(NS|FX|NE)_/,'Niagara'],[/^(S|SC|SW|MS)_/,'Sound'],[/^(IA|IMC)_/,'Input'],
+  [/^PCG_/,'PCG Graph'],[/^CR_/,'Control Rig'],[/^(GA|GE|GC)_/,'Gameplay Ability'],[/^(L|LVL|Map)_/,'Level'],[/^(LS|Seq)_/,'Sequence'],[/^(E|ENUM)_/,'Enum'],[/^(F|ST|S)_?Struct/,'Struct'],
+];
+
+const STOP = set(`a an the and or but if then else when while for to of in on at by with from into onto over under as is are was were be been being it its this that these those there their they them
+we our you your he she his her not no nor so than too very can could may might must shall should will would do does did done have has had having each every any all some such only own same other more most less least few
+many much also just via per using use used uses able ensure ensures allow allows allowed provide provides support supports including include includes within without between across after before during until upon about above
+below again further once here where which who whom what why how both either neither whether rather even still yet like etc one two three new required requirement requirements need needs needed make makes made get gets set sets
+way ways first last next see note notes proposed confirmed baseline open value values case cases point points kind thing things part parts number true false null none default defaults text return const void auto
+static public private protected class struct enum include define endif ifdef ifndef pragma override virtual inline template typename self this super import export from function var let def elif none bool int float double string`);
+
+const MUST_RE = /\b(must|shall|is required to|are required to|required to|needs? to|has to|have to)\b/i;
+const SHOULD_RE = /\b(should|recommended|ought to)\b/i;
+const REQ_HEAD = /requirement|acceptance|criteria|definition of done|\bdod\b|exit (bar|criteria)|deliverable|user stor|must[- ]have|\bgoals?\b|\bscope\b|checklist|to-?do|\btasks?\b|milestone|\bfeatures?\b|specification|backlog/i;
+const NONGOAL = /non-?goals?|out of scope|not in scope|won'?t|future work|references?|sources?|changelog|history|limitation|glossary/i;
+const REQ_TABLE = /requir|criteri|acceptance|user stor|deliverable|feature|task|gate|milestone|story|objective|backlog/i;
+const ID_PAT = '[A-Z][A-Z0-9]{0,6}\\d(?:[-.][A-Z0-9]{1,6})*';
+const ID_FULL = new RegExp('^(?:[A-Z][A-Z0-9_]{0,8}-\\d{1,5}(?:[-.][A-Z0-9]{1,6})*|' + ID_PAT + ')$');
+const ID_SCAN = /\b(?:[A-Z][A-Z0-9_]{0,8}-\d{1,5}(?:[-.][A-Z0-9]{1,6})*|[A-Z][A-Z0-9]{0,6}\d(?:[-.][A-Z0-9]{1,6})*)\b/g;
+const TODO_RE = /(?:\/\/|\/\*|^\s*\*|#|--|;|<!--)\s*.*?\b(TODO|FIXME|HACK|XXX|BUG|OPTIMIZE)\b[:\s(\-]*(.*)$/;
+const STUB_RE = /\bunimplemented\s*\(\s*\)|\bcheckNoEntry\s*\(|NotImplementedException|raise\s+NotImplementedError|\btodo!\s*\(|\bunimplemented!\s*\(|\bSTUB\b|\bPLACEHOLDER\b|ensureMsgf\s*\(\s*false/g;
+const TEST_RES = [
+  /\bIMPLEMENT_(?:SIMPLE|COMPLEX|CUSTOM_SIMPLE|CUSTOM_COMPLEX|NETWORKED)_AUTOMATION_TEST(?:_PRIVATE)?\s*\(/g,
+  /\bIt\s*\(\s*TEXT\s*\(/g, /^\s*def\s+test_\w+/gm, /\b(?:it|test)\s*\(\s*['"`]/g, /#\[(?:tokio::)?test\]/g,
+  /\[(?:Test|Fact|Theory|TestMethod|UnityTest|TestCase\b[^\]]*)\]/g, /^\s*func\s+Test\w+\s*\(/gm, /@Test\b/g,
+  /\bTEST(?:_F|_P)?\s*\(\s*\w+\s*,/g, /\bTEST_CASE\s*\(/g, /^\s*func\s+test_\w+/gm,
+];
+const TEST_PATH_RE = /(^|\/)(tests?|specs?|__tests__|testing|automation)(\/|$)|(^|[\/_.-])(test|tests|spec)[._-][^\/]*$|[._-](test|tests|spec)\.[^.\/]+$|Tests?\.(cpp|h|cs|py|ts|js)$|^test_/i;
+const UE_TYPE_RE = /\bU(?:CLASS|STRUCT|ENUM|INTERFACE)\s*\(/g;
+const GEN_TYPE_RE = /^\s*(?:export\s+)?(?:(?:public|internal|abstract|sealed|final|static|partial|pub)\s+)*(?:class|struct|interface|enum|trait)\s+[A-Za-z_]/gm;
+
+// ---------- helpers ----------
+function extOf(name){ const i = name.lastIndexOf('.'); return i <= 0 ? '' : name.slice(i+1).toLowerCase(); }
+function globToRe(g){
+  let re = '';
+  for (let i = 0; i < g.length; i++){
+    const c = g[i];
+    if (c === '*'){ if (g[i+1] === '*'){ re += '.*'; i++; if (g[i+1] === '/') i++; } else re += '[^/]*'; }
+    else if (c === '?') re += '[^/]';
+    else re += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp('^' + re + '$', 'i');
+}
+function asList(v){ return Array.isArray(v) ? v : String(v||'').split(/[\n,]+/).map(s=>s.trim()).filter(Boolean); }
+function mergeSettings(s){
+  s = s || {};
+  const out = Object.assign({}, DEFAULTS, s);
+  out.weights = Object.assign({}, DEFAULTS.weights, s.weights || {});
+  for (const k of ['excludeDirs','excludePaths','docExts','docRoots','docExclude']) out[k] = asList(out[k]);
+  return out;
+}
+function prepare(S){
+  return {
+    exDirs: new Set(S.excludeDirs.map(s=>s.toLowerCase())),
+    exPaths: S.excludePaths.map(globToRe),
+    docExts: new Set(S.docExts.map(s=>s.toLowerCase().replace(/^\./,''))),
+    docRoots: S.docRoots.map(r=>r.replace(/\\/g,'/').replace(/^\.?\/+|\/+$/g,'')).filter(Boolean),
+    docEx: S.docExclude.map(g=>({ re: globToRe(g), path: g.includes('/') })),
+  };
+}
+function isExcludedDir(name, path, P){ return P.exDirs.has(name.toLowerCase()) || P.exPaths.some(r=>r.test(path) || r.test(path + '/')); }
+function isExcludedPath(path, P){
+  const segs = path.split('/');
+  for (let i = 0; i < segs.length - 1; i++) if (P.exDirs.has(segs[i].toLowerCase())) return true;
+  return P.exPaths.some(r=>r.test(path));
+}
+function classify(path, name, ext, P){
+  if (P.docExts.has(ext)){
+    const inRoot = !P.docRoots.length || P.docRoots.some(r => path === r || path.startsWith(r + '/'));
+    const ex = P.docEx.some(d => d.re.test(d.path ? path : name));
+    if (inRoot && !ex) return 'doc';
+    return ext === 'txt' ? 'other' : 'otherdoc';
+  }
+  if (SOURCE_EXT.has(ext)) return 'source';
+  if (CONFIG_EXT.has(ext)) return 'config';
+  if (ASSET_EXT.has(ext)) return 'asset';
+  return 'other';
+}
+function hash(s){ let h = 0x811c9dc5; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h>>>0).toString(16); }
+function lenientJSON(t){
+  t = String(t||'').replace(/^\uFEFF/, '');
+  try { return JSON.parse(t); } catch(e){}
+  try {
+    return JSON.parse(t.replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m, s) => s ? s : '').replace(/,\s*([}\]])/g, '$1'));
+  } catch(e){ return null; }
+}
+function clean(s){
+  return String(s||'')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/(^|[\s(])[*_]([^*_\n]+)[*_](?=[\s).,;:!?]|$)/g, '$1$2')
+    .replace(/\s+/g, ' ').trim();
+}
+function stem(w){
+  if (w.length > 5 && w.endsWith('ies')) w = w.slice(0,-3) + 'y';
+  else if (w.length > 5 && /(sses|xes|ches|shes)$/.test(w)) w = w.slice(0,-2);
+  else if (w.length > 4 && w.endsWith('s') && !/(ss|us|is)$/.test(w)) w = w.slice(0,-1);
+  if (w.length > 6 && w.endsWith('ing')) w = w.slice(0,-3);
+  else if (w.length > 5 && w.endsWith('ed')) w = w.slice(0,-2);
+  if (w.length > 4 && w.endsWith('e')) w = w.slice(0,-1);
+  return w;
+}
+function splitIdent(id){
+  return id.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').split(/[^A-Za-z0-9]+/);
+}
+function addSubwords(id, out){
+  for (const p of splitIdent(id)){
+    const w = p.toLowerCase();
+    if (w.length < 3 || /^\d+$/.test(w) || STOP.has(w)) continue;
+    out.add(stem(w));
+  }
+}
+const isIdentLike = t => t.length >= 5 && (/_/.test(t) || /[a-z][A-Z]/.test(t) || /^[A-Z]{2,}[a-z]/.test(t)) && /[A-Za-z]/.test(t);
+function identVariants(t, out){
+  const l = t.toLowerCase(); out.add(l);
+  if (/^[UAFIETS][A-Z][a-z0-9]/.test(t) || /^[UAFIETS][A-Z]{2,}[A-Z][a-z]/.test(t)) out.add(l.slice(1));
+}
+async function mapBatched(arr, n, fn, after){
+  for (let i = 0; i < arr.length; i += n){
+    const chunk = arr.slice(i, i + n);
+    const res = await Promise.all(chunk.map(x => fn(x).then(v => [x, v], e => [x, undefined, e])));
+    for (const [x, v, e] of res) await after(x, v, e);
+  }
+}
+
+function mapStatus(raw){
+  const s = String(raw||'').toLowerCase().trim();
+  if (!s) return null;
+  const pct = s.match(/(\d{1,3})\s*%/);
+  if (pct){ const p = +pct[1]; return p >= 100 ? 'done' : p <= 0 ? 'planned' : 'progress'; }
+  if (/\bblock(ed|er)\b|on hold|stalled/.test(s)) return 'blocked';
+  if (/not (yet )?(started|implemented|done|begun)|\bto ?do\b|backlog|planned|spec only|unstarted|missing|^none$|\btbd\b|^open$|^new$|^proposed|deferred|post-launch|future|not implemented/.test(s)) return 'planned';
+  if (/✅|✔|☑|\b(done|complete|completed|finished|shipped|closed|resolved|verified|tested|passing|passed|pass)\b/.test(s)) return 'done';
+  if (/🚧|\b(in[ -]?progress|wip|partial|partially|started|doing|ongoing|implemented|implementing|prototype|prototyped|alpha|beta|draft|review|testing|present|scaffold|scaffolded|stub|stubbed)\b/.test(s)) return 'progress';
+  return null;
+}
+function inlineStatus(raw){
+  if (/✅|✔️?|☑️?|\[(?:done|completed?)\]|\((?:done|completed?)\)|^\s*~~.+~~\s*$/i.test(raw)) return ['done', 'inline marker'];
+  if (/🚧|\[(?:wip|in progress)\]|\((?:wip|in progress)\)/i.test(raw)) return ['progress', 'inline marker'];
+  if (/⛔|\[blocked\]|\(blocked\)/i.test(raw)) return ['blocked', 'inline marker'];
+  const m = raw.match(/\bstatus\s*\**\s*[:=]\s*\**\s*([^|.;\n*]{2,40})/i);
+  if (m){ const st = mapStatus(m[1]); if (st) return [st, m[1].trim()]; }
+  return null;
+}
+function priorityOf(t){ return MUST_RE.test(t) ? 'MUST' : SHOULD_RE.test(t) ? 'SHOULD' : null; }
+
+// ---------- markdown / text requirement parser ----------
+function parseDoc(text, doc, S){
+  const lines = text.replace(/\r/g, '').split('\n');
+  const reqs = [];
+  const heads = [];
+  let inFence = false, reqSection = null, table = null;
+  const section = () => heads.map(h => h.text).join(' › ');
+  const add = (o) => {
+    const title = clean(o.title || o.text).slice(0, 220);
+    if (title.length < 6) return;
+    const r = {
+      reqId: o.reqId || null, title, text: clean(o.text).slice(0, 900), raw: (o.raw || o.text).slice(0, 2000),
+      kind: o.kind, doc: doc.path, line: o.line + 1, section: section(),
+      priority: o.priority !== undefined ? o.priority : priorityOf(o.text),
+      declared: o.declared || null, declaredRaw: o.declaredRaw || '', meta: o.meta || {},
+    };
+    if (!r.declared && o.kind !== 'table'){ const st = inlineStatus(o.raw || o.text); if (st){ r.declared = st[0]; r.declaredRaw = st[1]; } }
+    reqs.push(r);
+  };
+  const splitRow = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(s => s.trim());
+  const flushTable = () => {
+    const t = table; table = null;
+    if (!t || t.rows.length < 3 || !/^:?-{2,}/.test(t.rows[1].cells[0] || '')) return;
+    const hdr = t.rows[0].cells.map(clean), H = hdr.map(h => h.toLowerCase());
+    const statusCol = H.findIndex(h => /\bstatus\b|^state$|^progress$|^done\??$|^complete[d]?$/.test(h));
+    if (statusCol < 0 && !H.some(h => REQ_TABLE.test(h))) return;
+    const idCol = H.findIndex(h => /^(id|#|key|ref|req(uirement)?[ .]?id|code|ticket|issue)$/.test(h));
+    let titleCol = H.findIndex((h, i) => i !== idCol && i !== statusCol && /feature|requirement|title|name|summary|description|task|story|deliverable|item|gate|criteri|objective|milestone/.test(h));
+    if (titleCol < 0) titleCol = H.findIndex((h, i) => i !== idCol && i !== statusCol);
+    if (titleCol < 0) return;
+    for (let k = 2; k < t.rows.length; k++){
+      const { cells, line, raw } = t.rows[k];
+      if (!cells.some(c => clean(c))) continue;
+      let reqId = idCol >= 0 ? clean(cells[idCol]) : '';
+      let title = clean(cells[titleCol] || '');
+      if (!ID_FULL.test(reqId)) reqId = null;
+      if (!reqId){ const mm = title.match(new RegExp('^(' + ID_PAT + ')\\b[\\s:—–-]*(.*)$')); if (mm && mm[2]){ reqId = mm[1]; title = mm[2]; } }
+      const statusRaw = statusCol >= 0 ? clean(cells[statusCol]) : '';
+      const meta = {}; const parts = [title];
+      hdr.forEach((h, c) => {
+        if (c === idCol || c === titleCol || c === statusCol || !h) return;
+        const v = clean(cells[c] || ''); if (!v) return;
+        meta[h] = v.slice(0, 140); parts.push(h + ': ' + v);
+      });
+      add({ kind: 'table', reqId, title, text: parts.join(' · '), raw, line, declared: mapStatus(statusRaw), declaredRaw: statusRaw, meta, priority: priorityOf(parts.join(' ')) });
+    }
+  };
+
+  for (let i = 0; i < lines.length; i++){
+    const rawLine = lines[i]; const line = rawLine.trim();
+    if (/^(```|~~~)/.test(line)){ flushTable(); inFence = !inFence; continue; }
+    if (inFence) continue;
+    if (line.startsWith('|')){ if (!table) table = { rows: [] }; table.rows.push({ cells: splitRow(line), line: i, raw: line }); continue; }
+    if (table) flushTable();
+    if (!line) continue;
+    const hm = line.match(/^(#{1,6})\s+(.*?)\s*#*$/);
+    if (hm){
+      const lvl = hm[1].length, ht = clean(hm[2]);
+      while (heads.length && heads[heads.length-1].lvl >= lvl) heads.pop();
+      heads.push({ lvl, text: ht });
+      if (reqSection != null && lvl <= reqSection) reqSection = null;
+      if (REQ_HEAD.test(ht) && !NONGOAL.test(ht)) reqSection = lvl;
+      continue;
+    }
+    const body = line.replace(/^>\s*/, '');
+    // 1. checkboxes
+    let m = body.match(/^(?:[-*+]|\d+[.)])\s+\[([ xX~\/-])\]\s+(.+)/);
+    if (m){ add({ kind:'checkbox', text:m[2], raw:m[2], line:i, declared: m[1] === ' ' ? 'planned' : /x/i.test(m[1]) ? 'done' : 'progress', declaredRaw: '[' + m[1] + ']' }); continue; }
+    // 2. bold IDs (acceptance criteria) – possibly several per line: **S02-A:** text **S02-B:** text
+    const boldRe = new RegExp('\\*\\*\\s*(' + ID_PAT + ')\\s*[:.]?\\s*\\*\\*\\s*[:.\\-–—]?\\s*', 'g');
+    const bm = [...body.matchAll(boldRe)];
+    if (bm.length){
+      let got = 0;
+      bm.forEach((mm, k) => {
+        const end = k + 1 < bm.length ? bm[k+1].index : body.length;
+        const seg = body.slice(mm.index + mm[0].length, end).trim();
+        if (clean(seg).length >= 8){ add({ kind:'criteria', reqId: mm[1], text: seg, raw: seg, line: i }); got++; }
+      });
+      if (got) continue;
+    }
+    // 3. backticked ID lists: `S02-A` (description), `S02-B` (description)
+    if (/acceptance|criteria/i.test(body)){
+      const cm = [...body.matchAll(new RegExp('`(' + ID_PAT + ')`\\s*\\(([^)]{6,})\\)', 'g'))];
+      if (cm.length >= 1){ cm.forEach(mm => add({ kind:'criteria', reqId: mm[1], text: mm[2], raw: mm[0], line: i })); continue; }
+    }
+    // 4. line-start IDs: REQ-001: text / - FR-12. text
+    m = body.match(/^(?:[-*+]\s+|\d+[.)]\s+)?\[?((?:[A-Z][A-Z0-9_]{0,8})-\d{1,5}(?:[.-][A-Z0-9]{1,6})*)\]?\s*[:.)\-–—]\s+(.{8,})/);
+    if (m){ add({ kind:'criteria', reqId: m[1], text: m[2], raw: m[2], line: i }); continue; }
+    // 5. user stories
+    if (/\bas an?\s+[^,.]{2,60},?\s+I\s+(?:want|need|would like|can|should)\b/i.test(body)){
+      add({ kind:'story', text: body.replace(/^(?:[-*+]|\d+[.)])\s+/, ''), line: i }); continue;
+    }
+    // 6. list items inside requirement-ish sections
+    m = body.match(/^(?:[-*+]|\d+[.)])\s+(.+)/);
+    if (m && reqSection != null && S.listItemsInReqSections){ add({ kind:'list', text: m[1], line: i }); continue; }
+    // 7. RFC-2119 style statements
+    if (S.rfcKeywords){
+      const t = body.replace(/^(?:[-*+]|\d+[.)])\s+/, '');
+      for (const sent of t.split(/(?<=[.!?])\s+(?=[A-Z*`(\[])/)){
+        const pr = MUST_RE.test(sent) ? 'MUST' : (S.includeShould && SHOULD_RE.test(sent)) ? 'SHOULD' : null;
+        if (!pr) continue;
+        const c = clean(sent);
+        if (c.length < 20) continue;
+        add({ kind:'keyword', text: sent, line: i, priority: pr });
+      }
+    }
+  }
+  flushTable();
+  return reqs;
+}
+
+function queryTerms(raw, compNames){
+  const strong = new Set(), words = new Set();
+  const bt = [...raw.matchAll(/`([^`]+)`/g)].map(m => m[1]);
+  const consider = (tok) => {
+    if (isIdentLike(tok)){ const l = tok.toLowerCase(); if (!compNames.has(l)) identVariants(tok, strong); }
+  };
+  for (const b of bt) for (const tok of b.match(/[A-Za-z_][A-Za-z0-9_]*/g) || []) consider(tok);
+  for (const tok of clean(raw).match(/[A-Za-z_][A-Za-z0-9_]*/g) || []){
+    consider(tok);
+    addSubwords(tok, words);
+  }
+  return { strong, words };
+}
+
+function parseGitLog(text){
+  const out = [];
+  for (const line of String(text||'').split('\n')){
+    const m = line.match(/^[0-9a-f]{40} ([0-9a-f]{40}) (.*?) <[^>]*> (\d+) [+-]\d{4}\t(.*)$/);
+    if (m && /^commit/.test(m[4])) out.push({ hash: m[1].slice(0,8), author: m[2], t: +m[3] * 1000, msg: m[4].replace(/^commit(?: \([^)]*\))?:\s*/, '') });
+  }
+  return out.reverse();
+}
+
+function looksLikeProse(t){
+  const lines = t.split('\n').filter(l => l.trim()).slice(0, 400);
+  if (!lines.length) return false;
+  const prose = lines.filter(l => (l.match(/[A-Za-z]{2,}/g) || []).length >= 4).length;
+  return prose / lines.length >= 0.3;
+}
+function weekStart(t){ const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); }
+
+// ---------- main analysis ----------
+async function analyze(opts){
+  const { entries, readText, onProgress = async () => {}, gitLog = null } = opts;
+  const S = mergeSettings(opts.settings);
+  const P = prepare(S);
+  const W = S.weights;
+  const started = Date.now();
+  const skipped = { largeDocs: [], largeSources: [], unreadable: [] };
+
+  // 1. inventory
+  const files = [];
+  for (const e of entries){
+    const path = String(e.path).replace(/\\/g, '/').replace(/^\/+/, '');
+    if (!path || isExcludedPath(path, P)) continue;
+    const name = path.slice(path.lastIndexOf('/') + 1), ext = extOf(name);
+    files.push({ path, name, ext, kind: classify(path, name, ext, P), size: e.size || 0, mtime: e.mtime || 0, src: e, dir: path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '' });
+  }
+
+  // 2. project + components
+  const rootFiles = files.filter(f => f.dir === '');
+  const project = { name: opts.rootName || 'Project', type: 'Generic', engine: '', plugins: [], descriptor: null };
+  const rootDetect = [
+    [f => f.ext === 'uproject', 'Unreal Engine'], [f => f.name === 'project.godot', 'Godot'], [f => f.name === 'package.json', 'Node / JavaScript'],
+    [f => f.name === 'Cargo.toml', 'Rust'], [f => f.ext === 'sln', '.NET'], [f => f.name === 'pyproject.toml' || f.name === 'setup.py', 'Python'],
+    [f => f.name === 'go.mod', 'Go'], [f => f.name === 'CMakeLists.txt', 'C/C++ (CMake)'], [f => f.name === 'pom.xml' || /^build\.gradle/.test(f.name), 'JVM'],
+  ];
+  for (const [t, type] of rootDetect){ const f = rootFiles.find(t); if (f){ project.type = type; project.descriptor = f.path; if (f.ext === 'uproject' || f.ext === 'sln') project.name = f.name.replace(/\.[^.]+$/, ''); break; } }
+  if (project.type === 'Generic' && files.some(f => f.path === 'ProjectSettings/ProjectVersion.txt')){ project.type = 'Unity'; project.descriptor = 'ProjectSettings/ProjectVersion.txt'; }
+
+  const DESC = [
+    [f => f.ext === 'uplugin', 'Unreal plugin'], [f => f.name === 'plugin.cfg', 'Godot addon'], [f => f.ext === 'asmdef', 'Unity assembly'],
+    [f => f.name === 'package.json', 'npm package'], [f => f.name === 'Cargo.toml', 'Rust crate'], [f => f.ext === 'csproj' || f.ext === 'fsproj', '.NET project'],
+    [f => f.name === 'pyproject.toml' || f.name === 'setup.py', 'Python package'], [f => f.name === 'go.mod', 'Go module'],
+    [f => f.name === 'pom.xml' || /^build\.gradle/.test(f.name), 'JVM module'],
+  ];
+  const comps = [], compByDir = new Map();
+  const mkComp = (dir, name, type, desc) => {
+    const c = { id: comps.length, dir, name, type, descPath: desc ? desc.path : null,
+      group: dir ? (dir.includes('/') ? dir.slice(0, dir.lastIndexOf('/')) : '(top level)') : '',
+      files: 0, bytes: 0, byKind: {}, loc: 0, configLines: 0, srcFiles: 0, testFiles: 0, tests: 0, todos: 0, todoTags: {}, stubs: 0, types: 0,
+      assets: 0, assetCats: {}, ueTypes: {}, scenes: [], docs: 0, lastModified: 0, meta: {}, deps: [], enabled: null, reqs: [] };
+    comps.push(c); compByDir.set(dir, c); return c;
+  };
+  mkComp('', project.name + ' (root)', project.type === 'Generic' ? 'Project root' : project.type + ' project', rootFiles.find(f => f.path === project.descriptor));
+  for (const f of files){
+    if (f.dir === '' || compByDir.has(f.dir)) continue;
+    for (const [t, type] of DESC){
+      if (t(f)){ mkComp(f.dir, /\.(uplugin|csproj|fsproj|asmdef)$/.test(f.name) ? f.name.replace(/\.[^.]+$/, '') : f.dir.split('/').pop(), type, f); break; }
+    }
+  }
+  const compOf = (dir) => {
+    let d = dir;
+    while (true){ const c = compByDir.get(d); if (c) return c; if (!d) return comps[0]; const i = d.lastIndexOf('/'); d = i < 0 ? '' : d.slice(0, i); }
+  };
+  const totals = { files: files.length, bytes: 0, byKind: {}, loc: 0, configLines: 0, tests: 0, testFiles: 0, srcFiles: 0, todos: 0, stubs: 0, types: 0, assets: 0, docs: 0 };
+  for (const f of files){
+    const c = compOf(f.dir); f.comp = c.id;
+    c.files++; c.bytes += f.size; c.byKind[f.kind] = (c.byKind[f.kind] || 0) + 1;
+    if (f.kind !== 'asset' && f.mtime > c.lastModified) c.lastModified = f.mtime;
+    totals.bytes += f.size; totals.byKind[f.kind] = (totals.byKind[f.kind] || 0) + 1;
+  }
+
+  // 3. documents → requirements
+  const docFiles = files.filter(f => f.kind === 'doc').sort((a, b) => b.path.split('/').length - a.path.split('/').length || a.path.localeCompare(b.path));
+  const docs = [], reqs = [], seenHash = new Map(), seenReq = new Set();
+  let done = 0;
+  await onProgress({ phase: 'Reading documents', done: 0, total: docFiles.length });
+  await mapBatched(docFiles, 16, async f => {
+    if (f.size > S.maxDocKB * 1024){ skipped.largeDocs.push(f.path); return null; }
+    return readText(f.src);
+  }, async (f, text, err) => {
+    done++;
+    if (err){ skipped.unreadable.push(f.path); return; }
+    if (text == null) return;
+    const norm = text.replace(/\r/g, '').trim();
+    if (f.ext === 'txt' && !looksLikeProse(norm)){ skipped.dataTxt = (skipped.dataTxt || 0) + 1; return; }
+    const h = hash(norm);
+    const title = (norm.match(/^#\s+(.+)$/m) || [])[1];
+    const head = norm.split('\n').slice(0, 15).join('\n');
+    const spec = head.match(new RegExp('\\*\\*(?:Spec|ID|Requirement|Ref(?:erence)?|Feature)\\s*:?\\*\\*\\s*:?\\s*`?(' + ID_PAT + ')`?', 'i'));
+    const doc = { path: f.path, name: f.name, title: title ? clean(title) : f.name, area: f.dir || '(root)', size: f.size, mtime: f.mtime, lines: norm.split('\n').length,
+      words: (norm.match(/\S+/g) || []).length, hash: h, dupOf: seenHash.get(h) || null, specId: spec ? spec[1] : null, comp: f.comp, reqCount: 0 };
+    docs.push(doc);
+    compByDir.get(comps[f.comp].dir).docs++;
+    if (doc.dupOf) return;
+    seenHash.set(h, f.path);
+    for (const r of parseDoc(norm, doc, S)){
+      const key = r.kind === 'criteria' && r.reqId ? 'C|' + r.reqId : (r.reqId || '') + '|' + r.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 140);
+      if (seenReq.has(key)) continue;
+      seenReq.add(key); r.idx = reqs.length; r.docSpec = doc.specId; reqs.push(r); doc.reqCount++;
+    }
+    if (done % 16 === 0) await onProgress({ phase: 'Reading documents', done, total: docFiles.length, path: f.path });
+  });
+  totals.docs = docs.length;
+  const knownIds = new Set(reqs.filter(r => r.reqId).map(r => r.reqId));
+  for (const d of docs) if (d.specId) knownIds.add(d.specId);
+
+  // 4. source + config → metrics and evidence index
+  const idxFiles = [], wordIdx = new Map(), identIdx = new Map(), idIdx = new Map();
+  const post = (map, key, fi) => { let a = map.get(key); if (!a){ a = []; map.set(key, a); } a.push(fi); };
+  const indexFile = (meta, words, idents, ids) => {
+    const fi = idxFiles.length; idxFiles.push(meta);
+    for (const w of words) post(wordIdx, w, fi);
+    for (const t of idents) post(identIdx, t, fi);
+    for (const t of ids) post(idIdx, t, fi);
+    return fi;
+  };
+  const todos = [], fileStats = [], descTexts = new Map();
+  const codeFiles = files.filter(f => f.kind === 'source' || f.kind === 'config');
+  done = 0;
+  await onProgress({ phase: 'Analyzing source & config', done: 0, total: codeFiles.length });
+  await mapBatched(codeFiles, 24, async f => {
+    if (f.size > S.maxSourceKB * 1024){ skipped.largeSources.push(f.path); return null; }
+    return readText(f.src);
+  }, async (f, text, err) => {
+    done++;
+    const c = comps[f.comp];
+    const base = f.name.replace(/\.[^.]+$/, '');
+    const words = new Set(), idents = new Set(), ids = new Set();
+    addSubwords(base, words); identVariants(base, idents);
+    if (err) skipped.unreadable.push(f.path);
+    let kind = f.kind, loc = 0, tests = 0, ftodos = 0;
+    if (text != null){
+      if (comps.some(x => x.descPath === f.path)) descTexts.set(f.path, text);
+      const lines = text.split(/\r?\n/);
+      for (let i = 0; i < lines.length; i++){
+        const l = lines[i];
+        if (!/\S/.test(l)) continue;
+        loc++;
+        if (f.kind === 'source' && /TODO|FIXME|HACK|XXX|BUG|OPTIMIZE/.test(l)){
+          const m = l.match(TODO_RE);
+          if (m){ ftodos++; c.todoTags[m[1]] = (c.todoTags[m[1]] || 0) + 1; if (todos.length < 5000) todos.push({ path: f.path, line: i + 1, tag: m[1], text: m[2].replace(/\*\/\s*$/, '').trim().slice(0, 200), comp: f.comp }); }
+        }
+      }
+      if (f.kind === 'source'){
+        for (const re of TEST_RES){ re.lastIndex = 0; const mm = text.match(re); if (mm) tests += mm.length; }
+        const stubs = (text.match(STUB_RE) || []).length;
+        const types = (text.match(UE_TYPE_RE) || []).length + (text.match(GEN_TYPE_RE) || []).length;
+        if (TEST_PATH_RE.test(f.path) || tests > 0) kind = 'test';
+        c.loc += loc; c.srcFiles++; c.tests += tests; c.todos += ftodos; c.stubs += stubs; c.types += types;
+        totals.loc += loc; totals.srcFiles++; totals.tests += tests; totals.todos += ftodos; totals.stubs += stubs; totals.types += types;
+        if (kind === 'test'){ c.testFiles++; totals.testFiles++; }
+        fileStats.push({ path: f.path, loc, comp: f.comp, kind, todos: ftodos, tests });
+      } else { c.configLines += loc; totals.configLines += loc; }
+      const uniq = new Set(text.match(/[A-Za-z_][A-Za-z0-9_]{2,}/g) || []);
+      for (const t of uniq){ addSubwords(t, words); if (t.length >= 5) identVariants(t, idents); }
+      if (knownIds.size) for (const m of text.match(ID_SCAN) || []) if (knownIds.has(m)) ids.add(m);
+    }
+    indexFile({ path: f.path, kind, comp: f.comp }, words, idents, ids);
+    if (done % 48 === 0) await onProgress({ phase: 'Analyzing source & config', done, total: codeFiles.length, path: f.path });
+  });
+
+  // 5. descriptors
+  for (const c of comps){
+    if (!c.descPath) continue;
+    const t = descTexts.get(c.descPath); if (t == null) continue;
+    if (/\.(uplugin|uproject)$/.test(c.descPath) || /package\.json$|\.asmdef$/.test(c.descPath)){
+      const j = lenientJSON(t); if (!j) continue;
+      if (/\.uproject$/.test(c.descPath)){
+        project.engine = j.EngineAssociation || ''; project.plugins = (j.Plugins || []).map(p => ({ name: p.Name, enabled: p.Enabled !== false }));
+        c.meta = { description: j.Description || '', modules: (j.Modules || []).map(m => m.Name + ' (' + (m.Type || '') + ')') };
+      } else if (/\.uplugin$/.test(c.descPath)){
+        c.meta = { friendly: j.FriendlyName || '', description: j.Description || '', version: j.VersionName || j.Version || '', category: j.Category || '', beta: !!j.IsBetaVersion,
+          experimental: !!j.IsExperimentalVersion, enabledByDefault: j.EnabledByDefault, content: !!j.CanContainContent, createdBy: j.CreatedBy || '',
+          modules: (j.Modules || []).map(m => m.Name + ' (' + (m.Type || '') + ')') };
+        c.deps = (j.Plugins || []).filter(p => p.Enabled !== false).map(p => p.Name);
+      } else if (/package\.json$/.test(c.descPath)){
+        c.meta = { version: j.version || '', description: j.description || '', friendly: j.name || '' };
+        if (j.name) c.name = j.name;
+        c.deps = Object.keys(Object.assign({}, j.dependencies || {}, j.peerDependencies || {}));
+        if (!c.dir){ project.name = j.name || project.name; }
+      } else if (/\.asmdef$/.test(c.descPath)){ c.meta = { friendly: j.name || '' }; c.deps = (j.references || []).map(String); }
+    } else if (/plugin\.cfg$/.test(c.descPath)){
+      const g = k => (t.match(new RegExp('^' + k + '\\s*=\\s*"([^"]*)"', 'm')) || [])[1] || '';
+      c.meta = { friendly: g('name'), description: g('description'), version: g('version') };
+    } else if (/Cargo\.toml$|pyproject\.toml$/.test(c.descPath)){
+      const g = k => (t.match(new RegExp('^' + k + '\\s*=\\s*"([^"]*)"', 'm')) || [])[1] || '';
+      c.meta = { version: g('version'), description: g('description') }; if (g('name')) c.name = g('name');
+    }
+  }
+  if (project.type === 'Unreal Engine'){
+    const en = new Map(project.plugins.map(p => [p.name, p.enabled]));
+    for (const c of comps) if (c.type === 'Unreal plugin') c.enabled = en.has(c.name) ? en.get(c.name) : (c.meta.enabledByDefault === undefined ? null : !!c.meta.enabledByDefault);
+  }
+  const compByName = new Map(comps.filter(c => c.dir).map(c => [c.name.toLowerCase(), c]));
+  for (const c of comps){
+    c.localDeps = c.deps.filter(d => compByName.has(d.toLowerCase()));
+    c.depWarnings = c.localDeps.filter(d => compByName.get(d.toLowerCase()).enabled === false).map(d => d + ' is disabled in the project');
+  }
+  for (const c of comps) c.dependents = comps.filter(o => o.localDeps.some(d => d.toLowerCase() === c.name.toLowerCase())).map(o => o.name);
+  const localNames = new Set(comps.map(c => c.name.toLowerCase()));
+  const externalPlugins = project.plugins.filter(p => !localNames.has(p.name.toLowerCase()));
+
+  // 6. assets
+  const assetFiles = files.filter(f => f.kind === 'asset');
+  const assetCats = {}, ueTypes = {}, scenes = [];
+  await onProgress({ phase: 'Indexing content', done: 0, total: assetFiles.length });
+  for (const f of assetFiles){
+    const c = comps[f.comp]; c.assets++; totals.assets++;
+    const cat = (ASSET_CAT.find(([s]) => s.has(f.ext)) || [null, 'Other'])[1];
+    c.assetCats[cat] = (c.assetCats[cat] || 0) + 1; assetCats[cat] = (assetCats[cat] || 0) + 1;
+    const base = f.name.replace(/\.[^.]+$/, '');
+    if (f.ext === 'uasset'){ const ut = (UE_PREFIX.find(([re]) => re.test(base)) || [null, 'Other / unprefixed'])[1]; c.ueTypes[ut] = (c.ueTypes[ut] || 0) + 1; ueTypes[ut] = (ueTypes[ut] || 0) + 1; }
+    if (SCENE_EXT.has(f.ext)){ const s = { path: f.path, name: base, comp: f.comp, size: f.size, mtime: f.mtime }; scenes.push(s); c.scenes.push(base); }
+    const words = new Set(), idents = new Set();
+    addSubwords(base, words); identVariants(base, idents);
+    for (const seg of f.dir.split('/').slice(-2)) addSubwords(seg, words);
+    indexFile({ path: f.path, kind: 'asset', comp: f.comp }, words, idents, []);
+  }
+
+  // 7. requirement evidence
+  const N = Math.max(1, idxFiles.length);
+  const idf = df => Math.log((N + 1) / (df + 0.5));
+  const sens = Math.max(0.25, +S.sensitivity || 1);
+  const compNames = new Set(comps.filter(c => c.dir).map(c => c.name.toLowerCase()));
+  const compRes = comps.filter(c => c.dir && c.name.length >= 4).map(c => [c, new RegExp('(^|[^A-Za-z0-9_])' + c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^A-Za-z0-9_])', 'i')]);
+  const LV = { strong: 3, moderate: 2, weak: 1 };
+  await onProgress({ phase: 'Tracing requirements to code', done: 0, total: reqs.length });
+  for (let ri = 0; ri < reqs.length; ri++){
+    const r = reqs[ri];
+    const q = queryTerms(r.raw + ' ' + r.title, compNames);
+    const cand = new Map();
+    const get = fi => { let o = cand.get(fi); if (!o){ o = { s: 0, hits: [], strong: [], id: false }; cand.set(fi, o); } return o; };
+    const wl = [];
+    for (const w of q.words){ const p = wordIdx.get(w); if (p && p.length <= N * 0.2) wl.push([w, p, idf(p.length)]); }
+    wl.sort((a, b) => b[2] - a[2]);
+    const use = wl.slice(0, 14);
+    // words that never appear in the codebase dilute coverage a little (design vocabulary with no implementation)
+    let missing = 0; for (const w of q.words) if (!wordIdx.has(w)) missing++;
+    const qMass = (use.reduce((a, x) => a + x[2], 0) + Math.min(5, missing) * idf(0) * 0.35) || 1;
+    for (const [w, p, v] of use) for (const fi of p){ const o = get(fi); o.s += v; o.hits.push(w); }
+    for (const t of q.strong){ const p = identIdx.get(t); if (p && p.length <= Math.max(25, N * 0.05)) for (const fi of p){ const o = get(fi); if (!o.strong.includes(t)) o.strong.push(t); } }
+    const ownIds = [r.reqId].filter(Boolean);
+    for (const t of ownIds){ const p = idIdx.get(t); if (p) for (const fi of p) get(fi).id = true; }
+    const ev = [];
+    for (const [fi, o] of cand){
+      const cov = o.s / qMass;
+      let lvl = 0;
+      if (o.id || o.strong.length || (cov >= 0.6 / sens && o.hits.length >= 4)) lvl = 3;
+      else if ((cov >= 0.4 / sens && o.hits.length >= 3) || (cov >= 0.5 / sens && o.hits.length >= 2 && o.s >= 6 / sens)) lvl = 2;
+      else if (o.hits.length >= 2 && cov >= 0.25 / sens) lvl = 1;
+      if (!lvl) continue;
+      const f = idxFiles[fi];
+      const exact = o.id || o.strong.length;
+      if (!exact && use.length < 3) lvl = Math.min(lvl, 1);          // too little vocabulary to be confident
+      if (!exact && f.kind === 'config') lvl = Math.min(lvl, 2);     // config files mention everything
+      ev.push({ path: f.path, kind: f.kind, comp: f.comp, level: lvl, score: +(o.s + o.strong.length * 4 + (o.id ? 12 : 0)).toFixed(2), cov: +cov.toFixed(2), hits: o.hits.slice(0, 8), strong: o.strong.slice(0, 5), id: o.id });
+    }
+    ev.sort((a, b) => b.level - a.level || b.score - a.score);
+    const top = (k) => ev.reduce((m, e) => (k(e) && e.level > m ? e.level : m), 0);
+    const tL = top(e => e.kind === 'test'), sL = top(e => e.kind === 'source' || e.kind === 'config'), aL = top(e => e.kind === 'asset');
+    r.inferred = tL === 3 ? 'verified' : sL === 3 ? 'implemented' : (tL === 2 || sL === 2 || aL >= 2) ? 'partial' : (tL || sL || aL) ? 'weak' : 'none';
+    r.evidenceCount = ev.length;
+    r.evidence = ev.slice(0, 8);
+    r.status = (S.trustDocStatus && r.declared) ? r.declared : r.inferred;
+    r.weight = W[r.status] ?? 0;
+    const cs = new Set();
+    for (const [c, re] of compRes) if (re.test(r.raw)) cs.add(c.id);
+    for (const e of ev.slice(0, 4)) if (e.level >= 2) cs.add(e.comp);
+    r.components = [...cs];
+    r.flags = [];
+    if (r.declared === 'done' && r.inferred === 'none') r.flags.push('Declared done but no code evidence found');
+    if ((r.declared === 'planned' || r.declared === 'blocked') && (r.inferred === 'verified' || r.inferred === 'implemented')) r.flags.push('Declared not started, but strong code evidence exists — doc may be stale');
+    if (r.priority === 'MUST' && r.status === 'none') r.flags.push('MUST requirement without any evidence');
+    if (ri % 40 === 0) await onProgress({ phase: 'Tracing requirements to code', done: ri, total: reqs.length, path: r.doc });
+  }
+
+  // 8. aggregation
+  const mean = (arr, f) => arr.length ? arr.reduce((a, x) => a + f(x), 0) / arr.length : null;
+  const countBy = (arr, f) => { const o = {}; for (const x of arr){ const k = f(x); o[k] = (o[k] || 0) + 1; } return o; };
+  for (const r of reqs) for (const ci of r.components) comps[ci].reqs.push(r.idx);
+  for (const c of comps){
+    const rs = c.reqs.map(i => reqs[i]);
+    c.reqProgress = mean(rs, r => r.weight);
+    c.reqStatus = countBy(rs, r => r.status);
+    const codeS = c.loc > 0 ? Math.min(1, Math.log10(c.loc + 1) / 4) : 0;
+    const testS = c.tests > 0 ? Math.min(1, c.tests / Math.max(3, c.loc / 800)) : 0;
+    const debtD = (c.todos + c.stubs * 2) / Math.max(1, c.loc / 1000);
+    const debtS = c.loc > 0 ? 1 - Math.min(1, debtD / 10) : 0;
+    const contS = c.assets > 0 ? Math.min(1, Math.log10(c.assets + 1) / 2.5) : 0;
+    let score, parts;
+    if (c.loc === 0 && c.assets > 0){ parts = { content: contS, requirements: c.reqProgress }; score = c.reqProgress == null ? contS : 0.5 * contS + 0.5 * c.reqProgress; }
+    else if (c.reqProgress == null){ parts = { code: codeS, tests: testS, debt: debtS }; score = 0.4 * codeS + 0.4 * testS + 0.2 * debtS; }
+    else { parts = { code: codeS, tests: testS, requirements: c.reqProgress, debt: debtS }; score = 0.3 * codeS + 0.25 * testS + 0.3 * c.reqProgress + 0.15 * debtS; }
+    c.score = Math.round(score * 100); c.scoreParts = parts;
+  }
+  const byDoc = new Map(docs.map(d => [d.path, d]));
+  for (const d of docs){
+    const rs = reqs.filter(r => r.doc === d.path);
+    d.progress = mean(rs, r => r.weight); d.status = countBy(rs, r => r.status);
+    d.declaredProgress = mean(rs.filter(r => r.declared), r => W[r.declared] ?? 0);
+  }
+  // link spec docs to declared rows elsewhere (e.g. a feature ledger row with the same ID)
+  for (const d of docs){
+    if (!d.specId) continue;
+    const row = reqs.find(r => r.reqId === d.specId && r.declared && r.doc !== d.path);
+    if (row){ d.ledger = { status: row.declared, raw: row.declaredRaw, doc: row.doc, line: row.line }; }
+  }
+  const areaMap = new Map();
+  for (const r of reqs){ const a = byDoc.get(r.doc).area; if (!areaMap.has(a)) areaMap.set(a, []); areaMap.get(a).push(r); }
+  const areas = [...areaMap].map(([name, rs]) => ({ name, count: rs.length, progress: mean(rs, r => r.weight), status: countBy(rs, r => r.status), docs: new Set(rs.map(r => r.doc)).size })).sort((a, b) => a.name.localeCompare(b.name));
+  const metaCounts = {};
+  for (const r of reqs) for (const k of Object.keys(r.meta)) metaCounts[k] = (metaCounts[k] || 0) + 1;
+  const metaKeys = Object.entries(metaCounts).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k]) => k);
+
+  const now = Date.now(), weeks = [];
+  const w0 = weekStart(now);
+  for (let k = 15; k >= 0; k--) weeks.push({ t: w0 - k * 7 * 864e5, files: 0, commits: 0 });
+  for (const f of files){ if (f.kind === 'asset' || f.kind === 'other' || !f.mtime) continue; const ws = weekStart(f.mtime); const b = weeks.find(w => w.t === ws); if (b) b.files++; }
+  const commits = parseGitLog(gitLog);
+  for (const c of commits){ const ws = weekStart(c.t); const b = weeks.find(w => w.t === ws); if (b) b.commits++; }
+
+  fileStats.sort((a, b) => b.loc - a.loc);
+  const progress = {
+    overall: mean(reqs, r => r.weight),
+    declared: mean(reqs.filter(r => r.declared), r => W[r.declared] ?? 0),
+    evidence: mean(reqs, r => W[r.inferred] ?? 0),
+    declaredCount: reqs.filter(r => r.declared).length,
+    byStatus: countBy(reqs, r => r.status),
+    byInferred: countBy(reqs, r => r.inferred),
+    byKind: countBy(reqs, r => r.kind),
+    byPriority: countBy(reqs, r => r.priority || '—'),
+    flagged: reqs.filter(r => r.flags.length).length,
+  };
+  const codeComps = comps.filter(c => c.loc > 0);
+  const health = {
+    testedComps: codeComps.filter(c => c.tests > 0).length, codeComps: codeComps.length,
+    testsPerKLOC: totals.loc ? totals.tests / (totals.loc / 1000) : 0,
+    debtPerKLOC: totals.loc ? (totals.todos + totals.stubs) / (totals.loc / 1000) : 0,
+    avgScore: comps.length ? Math.round(mean(comps.filter(c => c.loc > 0 || c.assets > 0), c => c.score) || 0) : 0,
+  };
+  for (const r of reqs) delete r.raw;
+  return {
+    version: 1, project, scannedAt: new Date().toISOString(), durationMs: Date.now() - started, settings: S,
+    totals, progress, health, comps: comps.map(c => { const o = Object.assign({}, c); delete o.descPath; o.descriptor = c.descPath; return o; }),
+    docs, reqs, areas, metaKeys, todos, largestFiles: fileStats.slice(0, 60), assetCats, ueTypes, scenes: scenes.sort((a, b) => a.path.localeCompare(b.path)),
+    activity: { weeks, commits: commits.slice(0, 40), totalCommits: commits.length }, externalPlugins, skipped,
+  };
+}
+
+return { DEFAULTS, STATUS, STATUS_ORDER, analyze, mergeSettings, prepare, isExcludedDir, isExcludedPath, parseDoc, mapStatus, lenientJSON };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;
+</script>
+
+<!-- ======================================================================
+     UI
+     ====================================================================== -->
+<script>
+(() => {
+'use strict';
+const { STATUS, STATUS_ORDER } = Engine;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const pct = x => (x == null || isNaN(x)) ? '—' : Math.round(x * 100) + '%';
+const fmt = n => Number(n || 0).toLocaleString();
+const fmtBytes = b => b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : b > 1e6 ? (b / 1e6).toFixed(1) + ' MB' : b > 1e3 ? (b / 1e3).toFixed(0) + ' KB' : b + ' B';
+const ago = t => { if (!t) return '—'; const d = (Date.now() - t) / 864e5; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 30 ? Math.floor(d) + ' days ago' : d < 365 ? Math.floor(d / 30) + ' mo ago' : Math.floor(d / 365) + ' yr ago'; };
+const scoreColor = x => x >= .75 ? 'var(--done)' : x >= .5 ? 'var(--implemented)' : x >= .3 ? 'var(--progress)' : x >= .15 ? 'var(--partial)' : 'var(--blocked)';
+const bar = (f, c) => `<div class="bar"><span style="width:${Math.max(0, Math.min(100, (f || 0) * 100)).toFixed(1)}%;background:${c || scoreColor(f || 0)}"></span></div>`;
+const stack = counts => `<div class="stack">${STATUS_ORDER.filter(k => counts && counts[k]).map(k => `<span title="${esc(STATUS[k].label)}: ${counts[k]}" style="flex:${counts[k]};background:${STATUS[k].color}"></span>`).join('')}</div>`;
+const pill = k => `<span class="pill" style="--c:${STATUS[k].color}" title="${esc(STATUS[k].label)}">${STATUS[k].short}</span>`;
+const legend = counts => `<div class="legend">${STATUS_ORDER.filter(k => !counts || counts[k]).map(k => `<span><i style="background:${STATUS[k].color}"></i>${STATUS[k].label}${counts ? ' · ' + counts[k] : ''}</span>`).join('')}</div>`;
+function ring(f, size = 148, label = 'overall'){
+  const r = size / 2 - 10, C = 2 * Math.PI * r, v = Math.max(0, Math.min(1, f || 0));
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="var(--panel2)" stroke-width="12" fill="none"/>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${scoreColor(v)}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${(C * v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/>
+  <text x="50%" y="48%" text-anchor="middle" style="font-size:30px;font-weight:700;fill:var(--text)">${pct(f)}</text><text x="50%" y="64%" text-anchor="middle" style="font-size:11px">${label}</text></svg>`;
+}
+const toast = msg => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); };
+
+// ---------- state ----------
+const LS_SET = 'pps.settings.v1';
+const UI = {
+  result: null, root: null, fallback: null, rootName: '', projectConfig: null, tab: 'overview',
+  settings: loadSettings(),
+  rf: { q: '', status: new Set(), doc: '', kind: '', comp: '', priority: '', flagged: false, group: 'area', gkey: null, gval: null },
+  reqLimit: 250, compSort: ['score', -1], todoFilter: { tag: '', comp: '', q: '' }, docSort: 'path',
+};
+function loadSettings(){ try { return Engine.mergeSettings(JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch { return Engine.mergeSettings({}); } }
+function effectiveSettings(){ return Engine.mergeSettings(Object.assign({}, UI.settings, UI.projectConfig || {}, { weights: Object.assign({}, UI.settings.weights, (UI.projectConfig || {}).weights || {}) })); }
+
+// ---------- IndexedDB handle persistence ----------
+const idb = (mode, fn) => new Promise((res, rej) => {
+  const o = indexedDB.open('pps', 1);
+  o.onupgradeneeded = () => o.result.createObjectStore('kv');
+  o.onsuccess = () => { const tx = o.result.transaction('kv', mode); const st = tx.objectStore('kv'); const r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); };
+  o.onerror = () => rej(o.error);
+});
+const saveHandle = h => idb('readwrite', st => st.put(h, 'root')).catch(() => {});
+const loadHandle = () => idb('readonly', st => st.get('root')).catch(() => null);
+
+// ---------- scanning ----------
+const hasFSA = 'showDirectoryPicker' in window;
+function showView(v){ $('#landing').classList.toggle('hidden', v !== 'landing'); $('#scanning').classList.toggle('hidden', v !== 'scanning'); $('#app').classList.toggle('hidden', v !== 'app'); $('#tabs').classList.toggle('hidden', v !== 'app'); }
+const yieldUI = () => new Promise(r => setTimeout(r, 0));
+async function progressCb(p){
+  $('#scanPhase').textContent = p.phase + '…';
+  $('#scanBar').style.width = (p.total ? (p.done / p.total * 100) : 0).toFixed(1) + '%';
+  $('#scanCount').textContent = p.total ? `${fmt(p.done)} / ${fmt(p.total)}` : fmt(p.done);
+  $('#scanPath').textContent = p.path || '';
+  await yieldUI();
+}
+
+async function pickFolder(){
+  if (!hasFSA){ $('#fallbackInput').click(); return; }
+  try { const h = await window.showDirectoryPicker({ id: 'pps-project', mode: 'read' }); await scanHandle(h); }
+  catch (e){ if (e.name !== 'AbortError') { console.error(e); toast('Could not open folder: ' + e.message); } }
+}
+
+async function scanHandle(handle){
+  UI.root = handle; UI.fallback = null; UI.rootName = handle.name; saveHandle(handle);
+  showView('scanning');
+  const S = Engine.mergeSettings(UI.settings);
+  // project config
+  UI.projectConfig = null;
+  try { const fh = await handle.getFileHandle('.progress-scanner.json'); UI.projectConfig = Engine.lenientJSON(await (await fh.getFile()).text()); } catch {}
+  const ES = effectiveSettings(); const P = Engine.prepare(ES);
+  const handles = []; let dirs = 0;
+  async function walk(dh, prefix){
+    for await (const [name, h] of dh.entries()){
+      const path = prefix + name;
+      if (h.kind === 'directory'){ if (Engine.isExcludedDir(name, path, P)) continue; dirs++; if (dirs % 50 === 0) await progressCb({ phase: 'Enumerating folders', done: handles.length, total: 0, path }); await walk(h, path + '/'); }
+      else handles.push([path, h]);
+    }
+  }
+  await walk(handle, '');
+  const entries = [];
+  for (let i = 0; i < handles.length; i += 128){
+    const chunk = handles.slice(i, i + 128);
+    const files = await Promise.all(chunk.map(([p, h]) => h.getFile().catch(() => null)));
+    files.forEach((f, k) => { if (f) entries.push({ path: chunk[k][0], size: f.size, mtime: f.lastModified, file: f }); });
+    await progressCb({ phase: 'Reading file metadata', done: Math.min(i + 128, handles.length), total: handles.length, path: chunk[0][0] });
+  }
+  let gitLog = null;
+  try { const g = await handle.getDirectoryHandle('.git'); const l = await g.getDirectoryHandle('logs'); gitLog = await (await (await l.getFileHandle('HEAD')).getFile()).text(); } catch {}
+  await runAnalysis(entries, gitLog);
+}
+
+async function scanFallback(fileList){
+  const arr = [...fileList]; if (!arr.length) return;
+  UI.root = null; UI.fallback = arr; showView('scanning');
+  UI.rootName = (arr[0].webkitRelativePath || '').split('/')[0] || 'Project';
+  const entries = []; let gitFile = null, cfg = null;
+  for (const f of arr){
+    const p = (f.webkitRelativePath || f.name).split('/').slice(1).join('/');
+    if (p === '.git/logs/HEAD') gitFile = f;
+    if (p === '.progress-scanner.json') cfg = f;
+    entries.push({ path: p, size: f.size, mtime: f.lastModified, file: f });
+  }
+  UI.projectConfig = cfg ? Engine.lenientJSON(await cfg.text()) : null;
+  await runAnalysis(entries, gitFile ? await gitFile.text() : null);
+}
+
+async function runAnalysis(entries, gitLog){
+  try {
+    const R = await Engine.analyze({ entries, settings: effectiveSettings(), rootName: UI.rootName, gitLog, readText: e => e.file.text(), onProgress: progressCb });
+    R.projectConfig = !!UI.projectConfig;
+    UI.result = R;
+    UI.prev = saveSnapshot(R);
+    UI.rf = Object.assign(UI.rf, { status: new Set(), doc: '', comp: '', gkey: null, gval: null });
+    $('#projLabel').innerHTML = `<b>${esc(R.project.name)}</b> · ${esc(R.project.type)}${R.project.engine ? ' ' + esc(R.project.engine) : ''} · scanned ${new Date(R.scannedAt).toLocaleTimeString()} in ${(R.durationMs / 1000).toFixed(1)}s${R.projectConfig ? ' · <span class="tag">project config</span>' : ''}`;
+    $('#btnRescan').classList.remove('hidden'); $('#exportMenu').classList.remove('hidden');
+    showView('app'); renderAll();
+  } catch (e){ console.error(e); toast('Scan failed: ' + e.message); showView(UI.result ? 'app' : 'landing'); }
+}
+
+async function rescan(){
+  if (UI.root){
+    try { if ((await UI.root.queryPermission({ mode: 'read' })) !== 'granted') await UI.root.requestPermission({ mode: 'read' }); } catch {}
+    return scanHandle(UI.root);
+  }
+  if (UI.fallback) return scanFallback(UI.fallback);
+  pickFolder();
+}
+
+// ---------- history ----------
+function histKey(R){ return 'pps.history.' + R.project.name; }
+function saveSnapshot(R){
+  let h = []; try { h = JSON.parse(localStorage.getItem(histKey(R)) || '[]'); } catch {}
+  const prev = h[h.length - 1] || null;
+  const snap = { t: Date.now(), overall: R.progress.overall, declared: R.progress.declared, evidence: R.progress.evidence, reqs: R.reqs.length,
+    byStatus: R.progress.byStatus, loc: R.totals.loc, tests: R.totals.tests, todos: R.totals.todos, stubs: R.totals.stubs, assets: R.totals.assets, comps: R.comps.length, docs: R.docs.length, health: R.health.avgScore };
+  h.push(snap); if (h.length > 200) h = h.slice(-200);
+  try { localStorage.setItem(histKey(R), JSON.stringify(h)); } catch {}
+  return prev;
+}
+function history(){ try { return JSON.parse(localStorage.getItem(histKey(UI.result)) || '[]'); } catch { return []; } }
+
+// ---------- links ----------
+function fileLink(path, line){
+  const root = (UI.result.settings.editorRoot || '').replace(/\\/g, '/').replace(/\/+$/, '');
+  const label = esc(path) + (line ? ':' + line : '');
+  if (!root) return `<code title="${esc(path)}">${label}</code>`;
+  return `<a href="vscode://file/${encodeURI(root + '/' + path)}${line ? ':' + line : ''}" title="Open in VS Code"><code>${label}</code></a>`;
+}
+const compName = i => UI.result.comps[i] ? UI.result.comps[i].name : '?';
+const delta = (cur, prev, f = v => v, invert = false) => {
+  if (prev == null || cur == null) return '';
+  const d = cur - prev; if (Math.abs(d) < 1e-9) return '<span class="muted">±0</span>';
+  const good = invert ? d < 0 : d > 0;
+  return `<span class="${good ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'} ${f(Math.abs(d))}</span>`;
+};
+
+// ---------- render ----------
+function renderAll(){ renderOverview(); renderReqs(); renderDocs(); renderComps(); renderHealth(); renderAssets(); renderHistory(); switchTab(UI.tab); }
+function switchTab(t){
+  UI.tab = t;
+  $$('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  $$('main > div').forEach(d => d.classList.toggle('hidden', d.id !== 'tab-' + t));
+  window.scrollTo(0, 0);
+}
+
+function renderOverview(){
+  const R = UI.result, p = R.progress, T = R.totals, prev = UI.prev;
+  const kpi = (v, l, d = '') => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ''}</div>`;
+  const ptsFmt = v => Math.round(v * 100) + ' pts';
+  const att = R.reqs.filter(r => r.flags.length);
+  const must = R.reqs.filter(r => r.priority === 'MUST' && (r.status === 'none' || r.status === 'planned')).slice(0, 10);
+  const untested = R.comps.filter(c => c.loc > 300 && c.tests === 0).sort((a, b) => b.loc - a.loc);
+  const comps = R.comps.filter(c => c.dir && (c.loc || c.assets)).sort((a, b) => b.score - a.score);
+  const topDocs = R.docs.filter(d => !d.dupOf && d.reqCount).sort((a, b) => b.reqCount - a.reqCount).slice(0, 12);
+  const noReqs = !R.reqs.length;
+  $('#tab-overview').innerHTML = `
+  <div class="grid g2">
+    <div class="card"><h2>Requirement progress <span class="right muted small">${fmt(R.reqs.length)} requirements from ${fmt(R.docs.filter(d => !d.dupOf).length)} documents</span></h2>
+      ${noReqs ? `<div class="empty">No requirements were detected in the scanned documents.<br>Check <b>Settings → Documentation roots / extensions</b>, or add status tables, checkboxes or MUST/SHALL statements to your docs.</div>` : `
+      <div class="ringwrap">${ring(p.overall)}
+        <div class="sub">
+          <div class="r"><span>Blended (final status)</span>${bar(p.overall)}<b class="num">${pct(p.overall)}</b></div>
+          <div class="r"><span title="Only requirements whose documents state a status">Declared in docs <span class="muted small">(${fmt(p.declaredCount)})</span></span>${bar(p.declared)}<b class="num">${pct(p.declared)}</b></div>
+          <div class="r"><span title="Ignoring document statuses — code/test/content evidence only">Evidence in code</span>${bar(p.evidence)}<b class="num">${pct(p.evidence)}</b></div>
+          ${prev ? `<div class="small muted">Since last scan (${ago(prev.t)}): ${delta(p.overall, prev.overall, ptsFmt)} overall · ${delta(R.reqs.length, prev.reqs, fmt)} requirements</div>` : '<div class="small muted">First scan of this project in this browser — future scans will show deltas.</div>'}
+        </div></div>
+      <div style="margin-top:14px">${stack(p.byStatus)}</div>${legend(p.byStatus)}`}
+    </div>
+    <div class="grid kpis" style="align-content:start">
+      ${kpi(fmt(R.comps.length - 1), 'Plugins / modules', R.externalPlugins.length ? `+${R.externalPlugins.length} external referenced` : '')}
+      ${kpi(fmt(T.loc), 'Lines of code', prev ? delta(T.loc, prev.loc, fmt) : `${fmt(T.srcFiles)} source files`)}
+      ${kpi(fmt(T.tests), 'Test cases', prev ? delta(T.tests, prev.tests, fmt) : `${fmt(T.testFiles)} test files`)}
+      ${kpi(fmt(T.todos + T.stubs), 'TODO / stubs', prev ? delta(T.todos + T.stubs, prev.todos + prev.stubs, fmt, true) : `${R.health.debtPerKLOC.toFixed(1)} per kLOC`)}
+      ${kpi(fmt(T.assets), 'Content assets', `${fmt(R.scenes.length)} scenes / maps`)}
+      ${kpi(R.health.avgScore, 'Avg. module maturity', `${R.health.testedComps}/${R.health.codeComps} code modules tested`)}
+      ${kpi(fmt(p.flagged), 'Flagged requirements', 'doc ↔ code mismatches')}
+      ${kpi(fmtBytes(T.bytes), 'Scanned size', `${fmt(T.files)} files`)}
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>Progress by documentation area <span class="right small muted">click to drill in</span></h2>
+      ${R.areas.length ? R.areas.map(a => `<div class="barrow click" data-area="${esc(a.name)}"><span class="n" title="${esc(a.name)}">${esc(a.name.split('/').slice(-2).join('/'))}</span>${stack(a.status)}<b class="num">${pct(a.progress)}</b><span class="num muted small">${a.count} req</span></div>`).join('') : '<div class="empty">No areas</div>'}
+    </div>
+    <div class="card"><h2>Plugin / module maturity <span class="right small muted">score 0–100</span></h2>
+      <div style="max-height:420px;overflow:auto">${comps.map(c => `<div class="barrow click" data-comp="${c.id}"><span class="n" title="${esc(c.dir)}">${esc(c.name)}</span>${bar(c.score / 100)}<b class="num">${c.score}</b><span class="num muted small">${c.loc ? fmt(c.loc) + ' loc' : fmt(c.assets) + ' assets'}</span></div>`).join('') || '<div class="empty">No modules detected</div>'}</div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h2>Needs attention <span class="right small muted">${att.length}</span></h2>
+      ${att.length ? `<ul class="list small">${att.slice(0, 10).map(r => `<li><a href="#" data-req="${r.idx}">${esc(r.reqId ? r.reqId + ' — ' : '')}${esc(r.title.slice(0, 90))}</a><div class="flag">${esc(r.flags[0])}</div></li>`).join('')}</ul>${att.length > 10 ? `<a href="#" data-flagged="1" class="small">View all ${att.length} →</a>` : ''}` : '<div class="empty">Nothing flagged 🎉</div>'}
+    </div>
+    <div class="card"><h2>Untraced MUST requirements</h2>
+      ${must.length ? `<ul class="list small">${must.map(r => `<li><a href="#" data-req="${r.idx}">${esc(r.title.slice(0, 110))}</a> <span class="muted">${esc(r.doc.split('/').pop())}:${r.line}</span></li>`).join('')}</ul>` : '<div class="empty">None</div>'}
+    </div>
+    <div class="card"><h2>Code without tests</h2>
+      ${untested.length ? `<ul class="list small">${untested.slice(0, 12).map(c => `<li><a href="#" data-comp="${c.id}">${esc(c.name)}</a> <span class="muted">${fmt(c.loc)} loc</span></li>`).join('')}</ul>` : '<div class="empty">Every module with code has tests</div>'}
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Largest requirement documents</h2>
+    <table class="data"><tr><th>Document</th><th>Spec</th><th class="num">Reqs</th><th style="width:30%">Status mix</th><th class="num">Progress</th></tr>
+    ${topDocs.map(d => `<tr class="row" data-doc="${esc(d.path)}"><td>${esc(d.title)}<div class="muted small">${esc(d.path)}</div></td><td>${d.specId ? `<span class="tag">${esc(d.specId)}</span>` : ''}</td><td class="num">${d.reqCount}</td><td>${stack(d.status)}</td><td class="num">${pct(d.progress)}</td></tr>`).join('')}</table>
+  </div>
+  ${skippedNote(R)}`;
+}
+function skippedNote(R){
+  const s = R.skipped; const parts = [];
+  if (s.largeDocs.length) parts.push(`${s.largeDocs.length} oversized docs skipped (&gt;${R.settings.maxDocKB} KB): ${s.largeDocs.slice(0, 5).map(esc).join(', ')}${s.largeDocs.length > 5 ? '…' : ''}`);
+  if (s.largeSources.length) parts.push(`${s.largeSources.length} oversized source files skipped`);
+  if (s.unreadable.length) parts.push(`${s.unreadable.length} unreadable files`);
+  if (s.dataTxt) parts.push(`${s.dataTxt} .txt files skipped as data (not prose)`);
+  const dups = R.docs.filter(d => d.dupOf);
+  if (dups.length) parts.push(`${dups.length} duplicate documents ignored (identical content)`);
+  return parts.length ? `<p class="note">ℹ ${parts.join(' · ')}</p>` : '';
+}
+
+// ----- requirements tab -----
+function groupValue(r, g){
+  const R = UI.result;
+  switch (g){
+    case 'area': return [R.docs.find(d => d.path === r.doc).area];
+    case 'doc': return [r.doc];
+    case 'status': return [STATUS[r.status].label];
+    case 'kind': return [r.kind];
+    case 'priority': return [r.priority || '(none)'];
+    case 'component': return r.components.length ? r.components.map(compName) : ['(unlinked)'];
+    case 'section': return [r.section.split(' › ').slice(0, 2).join(' › ') || '(none)'];
+    default: if (g.startsWith('meta:')){ const v = r.meta[g.slice(5)]; return [v ? v.slice(0, 60) : '(blank)']; } return ['all'];
+  }
+}
+function filteredReqs(){
+  const f = UI.rf, q = f.q.trim().toLowerCase();
+  return UI.result.reqs.filter(r => {
+    if (f.status.size && !f.status.has(r.status)) return false;
+    if (f.doc && r.doc !== f.doc) return false;
+    if (f.kind && r.kind !== f.kind) return false;
+    if (f.priority && (r.priority || '') !== f.priority) return false;
+    if (f.comp !== '' && !r.components.includes(+f.comp)) return false;
+    if (f.flagged && !r.flags.length) return false;
+    if (f.gkey && !groupValue(r, f.gkey).includes(f.gval)) return false;
+    if (q && !((r.reqId || '') + ' ' + r.title + ' ' + r.text + ' ' + r.doc + ' ' + r.section).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function renderReqs(){
+  const R = UI.result, f = UI.rf;
+  if (!R.reqs.length){ $('#tab-reqs').innerHTML = '<div class="card empty">No requirements detected.</div>'; return; }
+  const kinds = Object.keys(R.progress.byKind);
+  const groupOpts = [['area','Doc area'],['doc','Document'],['component','Plugin / module'],['status','Status'],['priority','Priority'],['kind','Extraction type'],['section','Section'], ...R.metaKeys.map(k => ['meta:' + k, 'Column: ' + k])];
+  $('#tab-reqs').innerHTML = `
+  <div class="card" style="margin-bottom:14px"><h2>Breakdown by
+    <select id="rfGroup">${groupOpts.map(([v, l]) => `<option value="${esc(v)}" ${f.group === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+    <span class="right small muted">click a row to filter the list</span></h2><div id="groupBox" style="max-height:340px;overflow:auto"></div></div>
+  <div class="card">
+    <div class="filters">
+      <input type="search" id="rfQ" placeholder="Search requirements…" value="${esc(f.q)}" style="min-width:260px">
+      <select id="rfDoc"><option value="">All documents</option>${R.docs.filter(d => d.reqCount).map(d => `<option value="${esc(d.path)}" ${f.doc === d.path ? 'selected' : ''}>${esc(d.path)}</option>`).join('')}</select>
+      <select id="rfComp"><option value="">All modules</option>${R.comps.filter(c => c.reqs.length).map(c => `<option value="${c.id}" ${String(f.comp) === String(c.id) ? 'selected' : ''}>${esc(c.name)} (${c.reqs.length})</option>`).join('')}</select>
+      <select id="rfKind"><option value="">All types</option>${kinds.map(k => `<option ${f.kind === k ? 'selected' : ''}>${k}</option>`).join('')}</select>
+      <select id="rfPri"><option value="">Any priority</option><option ${f.priority === 'MUST' ? 'selected' : ''}>MUST</option><option ${f.priority === 'SHOULD' ? 'selected' : ''}>SHOULD</option></select>
+      <label class="small"><input type="checkbox" id="rfFlag" ${f.flagged ? 'checked' : ''}> flagged only</label>
+      <button id="rfClear">Clear filters</button>
+    </div>
+    <div class="chips" id="rfStatus" style="margin-bottom:10px">${STATUS_ORDER.filter(k => R.progress.byStatus[k]).map(k => `<span class="chip ${f.status.has(k) ? 'on' : ''}" data-s="${k}" style="--c:${STATUS[k].color}">${STATUS[k].short} · ${R.progress.byStatus[k]}</span>`).join('')}</div>
+    <div id="reqSummary" class="small muted" style="margin-bottom:8px"></div>
+    <div id="reqTable"></div>
+  </div>`;
+  renderGroups(); renderReqTable();
+  const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
+  on('#rfGroup', 'change', e => { f.group = e.target.value; renderGroups(); });
+  on('#rfQ', 'input', e => { f.q = e.target.value; UI.reqLimit = 250; renderReqTable(); });
+  on('#rfDoc', 'change', e => { f.doc = e.target.value; renderReqTable(); });
+  on('#rfComp', 'change', e => { f.comp = e.target.value; renderReqTable(); });
+  on('#rfKind', 'change', e => { f.kind = e.target.value; renderReqTable(); });
+  on('#rfPri', 'change', e => { f.priority = e.target.value; renderReqTable(); });
+  on('#rfFlag', 'change', e => { f.flagged = e.target.checked; renderReqTable(); });
+  on('#rfClear', 'click', () => { Object.assign(f, { q: '', status: new Set(), doc: '', kind: '', comp: '', priority: '', flagged: false, gkey: null, gval: null }); renderReqs(); });
+  $('#rfStatus').addEventListener('click', e => { const s = e.target.dataset.s; if (!s) return; f.status.has(s) ? f.status.delete(s) : f.status.add(s); e.target.classList.toggle('on'); renderReqTable(); });
+}
+function renderGroups(){
+  const R = UI.result, f = UI.rf, g = f.group, W = R.settings.weights;
+  const m = new Map();
+  for (const r of R.reqs) for (const v of groupValue(r, g)){ if (!m.has(v)) m.set(v, []); m.get(v).push(r); }
+  const rows = [...m].map(([k, rs]) => ({ k, n: rs.length, p: rs.reduce((a, r) => a + (W[r.status] ?? 0), 0) / rs.length, st: rs.reduce((o, r) => (o[r.status] = (o[r.status] || 0) + 1, o), {}) }))
+    .sort((a, b) => g === 'status' ? STATUS_ORDER.findIndex(s => STATUS[s].label === a.k) - STATUS_ORDER.findIndex(s => STATUS[s].label === b.k) : b.n - a.n);
+  $('#groupBox').innerHTML = rows.map(x => `<div class="barrow click" data-gv="${esc(x.k)}" style="${f.gkey === g && f.gval === x.k ? 'background:var(--panel2)' : ''}"><span class="n" title="${esc(x.k)}">${esc(x.k)}</span>${stack(x.st)}<b class="num">${pct(x.p)}</b><span class="num muted small">${x.n}</span></div>`).join('');
+  $('#groupBox').onclick = e => { const el = e.target.closest('[data-gv]'); if (!el) return; const v = el.dataset.gv; if (f.gkey === g && f.gval === v){ f.gkey = f.gval = null; } else { f.gkey = g; f.gval = v; } renderGroups(); renderReqTable(); };
+}
+function reqDetail(r){
+  const R = UI.result;
+  const meta = Object.entries(r.meta);
+  return `<div class="grid g2"><div>
+    <div class="kv">
+      <div>Source</div><div>${fileLink(r.doc, r.line)}</div>
+      <div>Section</div><div>${esc(r.section || '—')}</div>
+      <div>Extraction</div><div>${esc(r.kind)}${r.priority ? ' · ' + r.priority : ''}</div>
+      <div>Declared status</div><div>${r.declared ? pill(r.declared) + ' <span class="muted">' + esc(r.declaredRaw) + '</span>' : '<span class="muted">none stated</span>'}</div>
+      <div>Inferred from code</div><div>${pill(r.inferred)} <span class="muted small">${r.evidenceCount} matching files</span></div>
+      <div>Modules</div><div>${r.components.map(i => `<span class="tag">${esc(compName(i))}</span>`).join('') || '—'}</div>
+      ${meta.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}
+    </div>
+    ${r.flags.map(x => `<div class="flag" style="margin-top:6px">⚠ ${esc(x)}</div>`).join('')}
+    <p style="white-space:pre-wrap;margin-bottom:0">${esc(r.text)}</p></div>
+    <div><b class="small">Evidence</b>${r.evidence.length ? `<div class="ev">${r.evidence.map(e => `<span class="tag">${e.kind}</span><span>${fileLink(e.path)}<div class="muted small">${e.id ? '<b>ID match</b> · ' : ''}${e.strong.length ? 'identifiers: ' + esc(e.strong.join(', ')) + ' · ' : ''}${e.hits.length ? 'terms: ' + esc(e.hits.join(', ')) : ''}</div></span><span class="muted small">${['', 'weak', 'moderate', 'strong'][e.level]}</span>`).join('')}</div>` : '<div class="muted small">No matching code, tests or content found.</div>'}</div></div>`;
+}
+function renderReqTable(){
+  const list = filteredReqs(), W = UI.result.settings.weights;
+  const prog = list.length ? list.reduce((a, r) => a + (W[r.status] ?? 0), 0) / list.length : 0;
+  $('#reqSummary').innerHTML = `${fmt(list.length)} requirements match · progress of selection <b>${pct(prog)}</b>${UI.rf.gkey ? ` · group filter: <span class="tag">${esc(UI.rf.gval)}</span>` : ''}`;
+  const shown = list.slice(0, UI.reqLimit);
+  $('#reqTable').innerHTML = `<table class="data"><thead><tr><th>Status</th><th>ID</th><th>Requirement</th><th>Source</th><th>Modules</th><th class="num">Evidence</th></tr></thead><tbody>
+    ${shown.map(r => `<tr class="row" data-ri="${r.idx}"><td>${pill(r.status)}${r.flags.length ? ' <span class="flag" title="' + esc(r.flags.join('\n')) + '">⚠</span>' : ''}</td>
+      <td class="mono">${esc(r.reqId || '')}</td><td class="trunc">${esc(r.title)}${r.priority ? ` <span class="tag">${r.priority}</span>` : ''}</td>
+      <td class="small muted" title="${esc(r.doc)}">${esc(r.doc.split('/').pop())}:${r.line}</td>
+      <td class="small">${r.components.slice(0, 3).map(i => esc(compName(i))).join(', ')}${r.components.length > 3 ? '…' : ''}</td><td class="num">${r.evidenceCount}</td></tr>`).join('')}
+    </tbody></table>${list.length > shown.length ? `<div style="text-align:center;margin-top:10px"><button id="reqMore">Show more (${fmt(list.length - shown.length)} remaining)</button></div>` : ''}`;
+  const more = $('#reqMore'); if (more) more.onclick = () => { UI.reqLimit += 500; renderReqTable(); };
+  $('#reqTable tbody').onclick = e => {
+    const tr = e.target.closest('tr.row'); if (!tr || e.target.closest('a')) return;
+    const nx = tr.nextElementSibling;
+    if (nx && nx.classList.contains('detail')){ nx.remove(); return; }
+    const r = UI.result.reqs[+tr.dataset.ri];
+    tr.insertAdjacentHTML('afterend', `<tr class="detail"><td colspan="6">${reqDetail(r)}</td></tr>`);
+  };
+}
+function openReq(idx){
+  const r = UI.result.reqs[idx];
+  Object.assign(UI.rf, { q: '', status: new Set(), doc: r.doc, kind: '', comp: '', priority: '', flagged: false, gkey: null, gval: null });
+  renderReqs(); switchTab('reqs');
+  const tr = document.querySelector(`tr.row[data-ri="${idx}"]`);
+  if (tr){ tr.click(); tr.scrollIntoView({ block: 'center' }); }
+}
+
+// ----- documents tab -----
+function renderDocs(){
+  const R = UI.result;
+  const docs = [...R.docs].sort((a, b) => UI.docSort === 'progress' ? (a.progress ?? 2) - (b.progress ?? 2) : UI.docSort === 'reqs' ? b.reqCount - a.reqCount : a.path.localeCompare(b.path));
+  $('#tab-docs').innerHTML = `<div class="card"><h2>Documents <span class="right">Sort <select id="docSort"><option value="path">Path</option><option value="reqs">Requirement count</option><option value="progress">Least complete</option></select></span></h2>
+  <table class="data"><thead><tr><th>Document</th><th>Spec</th><th>Declared elsewhere</th><th class="num">Words</th><th class="num">Reqs</th><th style="width:22%">Status mix</th><th class="num">Progress</th><th>Modified</th></tr></thead><tbody>
+  ${docs.map(d => `<tr class="row" data-doc="${esc(d.path)}" style="${d.dupOf ? 'opacity:.5' : ''}"><td>${esc(d.title)}<div class="muted small">${esc(d.path)}${d.dupOf ? ' · duplicate of ' + esc(d.dupOf) : ''}</div></td>
+    <td>${d.specId ? `<span class="tag">${esc(d.specId)}</span>` : ''}</td>
+    <td class="small">${d.ledger ? pill(d.ledger.status) + `<div class="muted small" title="${esc(d.ledger.doc)}:${d.ledger.line}">${esc(d.ledger.raw)}</div>` : ''}</td>
+    <td class="num">${fmt(d.words)}</td><td class="num">${d.reqCount}</td><td>${d.reqCount ? stack(d.status) : ''}</td><td class="num">${d.reqCount ? pct(d.progress) : '—'}</td><td class="small muted">${ago(d.mtime)}</td></tr>`).join('')}
+  </tbody></table>${skippedNote(R)}</div>`;
+  $('#docSort').value = UI.docSort;
+  $('#docSort').onchange = e => { UI.docSort = e.target.value; renderDocs(); };
+}
+
+// ----- components tab -----
+function renderComps(){
+  const R = UI.result, [key, dir] = UI.compSort;
+  const val = c => ({ name: c.name.toLowerCase(), group: c.group, loc: c.loc, tests: c.tests, todos: c.todos + c.stubs, assets: c.assets, reqs: c.reqs.length, reqp: c.reqProgress ?? -1, score: c.score, mod: c.lastModified }[key]);
+  const comps = [...R.comps].sort((a, b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+  const th = (k, l, cls = '') => `<th data-sort="${k}" class="${cls}">${l}${key === k ? (dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+  const enabled = c => c.enabled === true ? '<span class="tag" style="color:var(--done)">enabled</span>' : c.enabled === false ? '<span class="tag" style="color:var(--blocked)">disabled</span>' : '';
+  $('#tab-comps').innerHTML = `<div class="card"><h2>Plugins &amp; modules <span class="right small muted">${R.comps.length} detected · click a row for details</span></h2>
+  <table class="data"><thead><tr>${th('name', 'Name')}${th('group', 'Location')}<th>Type</th>${th('loc', 'LOC', 'num')}${th('tests', 'Tests', 'num')}${th('todos', 'TODO/stub', 'num')}${th('assets', 'Assets', 'num')}${th('reqs', 'Reqs', 'num')}${th('reqp', 'Req progress', 'num')}${th('score', 'Maturity', 'num')}${th('mod', 'Last change')}</tr></thead><tbody>
+  ${comps.map(c => `<tr class="row" data-ci="${c.id}"><td><b>${esc(c.name)}</b> ${enabled(c)}${c.meta.beta ? ' <span class="tag">beta</span>' : ''}${c.depWarnings && c.depWarnings.length ? ' <span class="flag" title="' + esc(c.depWarnings.join('\n')) + '">⚠</span>' : ''}<div class="muted small">${esc(c.meta.friendly && c.meta.friendly !== c.name ? c.meta.friendly : (c.meta.description || '').slice(0, 80))}</div></td>
+    <td class="small muted">${esc(c.group || '/')}</td><td class="small">${esc(c.type)}</td><td class="num">${fmt(c.loc)}</td><td class="num">${fmt(c.tests)}</td><td class="num">${fmt(c.todos + c.stubs)}</td><td class="num">${fmt(c.assets)}</td>
+    <td class="num">${c.reqs.length}</td><td class="num">${c.reqProgress == null ? '—' : pct(c.reqProgress)}</td><td style="min-width:120px"><div style="display:flex;gap:8px;align-items:center">${bar(c.score / 100)}<b class="num">${c.score}</b></div></td><td class="small muted">${ago(c.lastModified)}</td></tr>`).join('')}
+  </tbody></table>
+  ${R.externalPlugins.length ? `<p class="note"><b>Referenced by the project descriptor but not in the project (engine / marketplace):</b> ${R.externalPlugins.map(p => `<span class="tag" style="${p.enabled ? '' : 'text-decoration:line-through'}">${esc(p.name)}</span>`).join(' ')}</p>` : ''}
+  <p class="note">Maturity blends code volume (log-scaled), test density (~1 test per 800 LOC = full marks), linked requirement progress and TODO/stub debt. Content-only modules are scored on content and requirements.</p></div>`;
+  $('#tab-comps thead').onclick = e => { const k = e.target.closest('th')?.dataset.sort; if (!k) return; UI.compSort = [k, key === k ? -dir : (k === 'name' || k === 'group' ? 1 : -1)]; renderComps(); };
+  $('#tab-comps tbody').onclick = e => {
+    const tr = e.target.closest('tr.row'); if (!tr || e.target.closest('a')) return;
+    const nx = tr.nextElementSibling; if (nx && nx.classList.contains('detail')){ nx.remove(); return; }
+    tr.insertAdjacentHTML('afterend', `<tr class="detail"><td colspan="11">${compDetail(R.comps[+tr.dataset.ci])}</td></tr>`);
+  };
+}
+function compDetail(c){
+  const R = UI.result;
+  const rs = c.reqs.map(i => R.reqs[i]);
+  const todos = R.todos.filter(t => t.comp === c.id).slice(0, 12);
+  const parts = Object.entries(c.scoreParts).map(([k, v]) => `<div>${k}</div><div style="display:flex;gap:8px;align-items:center">${bar(v ?? 0)}<span class="num">${pct(v)}</span></div>`).join('');
+  return `<div class="grid g3">
+    <div><div class="kv">
+      <div>Folder</div><div><code>${esc(c.dir || '/')}</code></div>
+      ${c.descriptor ? `<div>Descriptor</div><div>${fileLink(c.descriptor)}</div>` : ''}
+      ${c.meta.description ? `<div>Description</div><div>${esc(c.meta.description)}</div>` : ''}
+      ${c.meta.version ? `<div>Version</div><div>${esc(c.meta.version)}</div>` : ''}
+      ${c.meta.modules && c.meta.modules.length ? `<div>Modules</div><div>${c.meta.modules.map(esc).join(', ')}</div>` : ''}
+      <div>Files</div><div>${fmt(c.files)} (${Object.entries(c.byKind).map(([k, v]) => k + ' ' + v).join(', ')}) · ${fmtBytes(c.bytes)}</div>
+      <div>Source</div><div>${fmt(c.srcFiles)} files · ${fmt(c.loc)} LOC · ${fmt(c.types)} types</div>
+      <div>Tests</div><div>${fmt(c.tests)} cases in ${fmt(c.testFiles)} files</div>
+      <div>Debt</div><div>${Object.entries(c.todoTags).map(([k, v]) => k + ' ' + v).join(', ') || 'no TODOs'}${c.stubs ? ' · ' + c.stubs + ' stubs' : ''}</div>
+      ${c.deps.length ? `<div>Depends on</div><div>${c.deps.map(d => `<span class="tag" style="${c.localDeps.includes(d) ? 'color:var(--text)' : ''}">${esc(d)}</span>`).join('')}</div>` : ''}
+      ${c.dependents.length ? `<div>Used by</div><div>${c.dependents.map(d => `<span class="tag">${esc(d)}</span>`).join('')}</div>` : ''}
+      ${c.assets ? `<div>Content</div><div>${fmt(c.assets)} assets: ${(Object.keys(c.ueTypes).length ? Object.entries(c.ueTypes) : Object.entries(c.assetCats)).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => esc(k) + ' ' + v).join(', ')}</div>` : ''}
+    </div>${(c.depWarnings || []).map(w => `<div class="flag">⚠ ${esc(w)}</div>`).join('')}</div>
+    <div><b class="small">Maturity ${c.score}/100</b><div class="kv" style="grid-template-columns:100px 1fr;margin-top:6px">${parts}</div>
+      ${todos.length ? `<b class="small" style="display:block;margin-top:12px">TODOs</b><ul class="list small">${todos.map(t => `<li><span class="tag">${t.tag}</span>${esc(t.text || '(no text)')} <span class="muted">${fileLink(t.path, t.line)}</span></li>`).join('')}</ul>` : ''}</div>
+    <div><b class="small">Linked requirements (${rs.length})</b> ${rs.length ? stack(c.reqStatus) : ''}
+      <ul class="list small" style="max-height:260px;overflow:auto">${rs.slice(0, 60).map(r => `<li>${pill(r.status)} <a href="#" data-req="${r.idx}">${esc((r.reqId ? r.reqId + ' ' : '') + r.title.slice(0, 80))}</a></li>`).join('') || '<li class="muted">None linked</li>'}</ul>
+      ${c.scenes.length ? `<b class="small">Scenes / maps (${c.scenes.length})</b><div>${c.scenes.slice(0, 30).map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>` : ''}</div></div>`;
+}
+
+// ----- health tab -----
+function renderHealth(){
+  const R = UI.result, T = R.totals, tf = UI.todoFilter;
+  const tags = {}; for (const t of R.todos) tags[t.tag] = (tags[t.tag] || 0) + 1;
+  const comps = R.comps.filter(c => c.loc > 0).sort((a, b) => b.loc - a.loc);
+  $('#tab-health').innerHTML = `
+  <div class="grid kpis">
+    ${[[fmt(T.loc), 'Lines of code'], [fmt(T.srcFiles), 'Source files'], [fmt(T.types), 'Types / classes'], [fmt(T.tests), 'Test cases'], [fmt(T.testFiles), 'Test files'], [R.health.testsPerKLOC.toFixed(2), 'Tests per kLOC'], [fmt(T.todos), 'TODO-style comments'], [fmt(T.stubs), 'Stub / not-implemented markers'], [fmt(T.configLines), 'Config lines']].map(([v, l]) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>Test &amp; debt density by module</h2>
+      <table class="data"><thead><tr><th>Module</th><th class="num">LOC</th><th class="num">Tests</th><th class="num">Tests/kLOC</th><th class="num">Debt/kLOC</th></tr></thead><tbody>
+      ${comps.map(c => { const k = c.loc / 1000; return `<tr><td>${esc(c.name)}</td><td class="num">${fmt(c.loc)}</td><td class="num">${c.tests || '<span class="down">0</span>'}</td><td class="num">${(c.tests / k).toFixed(1)}</td><td class="num">${((c.todos + c.stubs) / k).toFixed(1)}</td></tr>`; }).join('')}
+      </tbody></table></div>
+    <div class="card"><h2>Largest source files</h2>
+      <table class="data"><thead><tr><th>File</th><th>Module</th><th class="num">LOC</th><th class="num">TODO</th></tr></thead><tbody>
+      ${R.largestFiles.slice(0, 30).map(f => `<tr><td>${fileLink(f.path)} ${f.kind === 'test' ? '<span class="tag">test</span>' : ''}</td><td class="small">${esc(compName(f.comp))}</td><td class="num">${fmt(f.loc)}</td><td class="num">${f.todos || ''}</td></tr>`).join('')}
+      </tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>TODO / FIXME / HACK <span class="right small muted">${fmt(R.todos.length)} found</span></h2>
+    <div class="filters">
+      <input type="search" id="tdQ" placeholder="Filter text or path…" value="${esc(tf.q)}">
+      <select id="tdTag"><option value="">All tags</option>${Object.entries(tags).map(([k, v]) => `<option value="${k}" ${tf.tag === k ? 'selected' : ''}>${k} (${v})</option>`).join('')}</select>
+      <select id="tdComp"><option value="">All modules</option>${R.comps.filter(c => c.todos).map(c => `<option value="${c.id}" ${String(tf.comp) === String(c.id) ? 'selected' : ''}>${esc(c.name)} (${c.todos})</option>`).join('')}</select>
+    </div><div id="todoTable"></div></div>`;
+  const draw = () => {
+    const q = tf.q.toLowerCase();
+    const list = R.todos.filter(t => (!tf.tag || t.tag === tf.tag) && (tf.comp === '' || t.comp === +tf.comp) && (!q || (t.text + t.path).toLowerCase().includes(q)));
+    $('#todoTable').innerHTML = `<table class="data"><thead><tr><th>Tag</th><th>Note</th><th>Location</th><th>Module</th></tr></thead><tbody>${list.slice(0, 600).map(t => `<tr><td><span class="tag">${t.tag}</span></td><td>${esc(t.text || '—')}</td><td class="small">${fileLink(t.path, t.line)}</td><td class="small">${esc(compName(t.comp))}</td></tr>`).join('')}</tbody></table>${list.length > 600 ? `<p class="note">Showing 600 of ${list.length}.</p>` : ''}`;
+  };
+  draw();
+  $('#tdQ').oninput = e => { tf.q = e.target.value; draw(); };
+  $('#tdTag').onchange = e => { tf.tag = e.target.value; draw(); };
+  $('#tdComp').onchange = e => { tf.comp = e.target.value; draw(); };
+}
+
+// ----- assets tab -----
+function renderAssets(){
+  const R = UI.result;
+  const cats = Object.entries(R.assetCats).sort((a, b) => b[1] - a[1]);
+  const ue = Object.entries(R.ueTypes).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...cats.map(x => x[1])), umax = Math.max(1, ...ue.map(x => x[1]));
+  const comps = R.comps.filter(c => c.assets).sort((a, b) => b.assets - a.assets);
+  const cmax = Math.max(1, ...comps.map(c => c.assets));
+  $('#tab-assets').innerHTML = `<div class="grid g3">
+    <div class="card"><h2>Content by category <span class="right small muted">${fmt(R.totals.assets)}</span></h2>${cats.map(([k, v]) => `<div class="barrow" style="grid-template-columns:130px 1fr 60px"><span class="n">${esc(k)}</span>${bar(v / max, 'var(--accent)')}<span class="num">${fmt(v)}</span></div>`).join('') || '<div class="empty">No content files</div>'}</div>
+    <div class="card"><h2>Engine asset types <span class="right small muted">by naming prefix</span></h2><div style="max-height:420px;overflow:auto">${ue.map(([k, v]) => `<div class="barrow" style="grid-template-columns:150px 1fr 60px"><span class="n">${esc(k)}</span>${bar(v / umax, 'var(--verified)')}<span class="num">${fmt(v)}</span></div>`).join('') || '<div class="empty">No engine assets</div>'}</div></div>
+    <div class="card"><h2>Content by module</h2><div style="max-height:420px;overflow:auto">${comps.map(c => `<div class="barrow" style="grid-template-columns:150px 1fr 60px"><span class="n">${esc(c.name)}</span>${bar(c.assets / cmax, 'var(--implemented)')}<span class="num">${fmt(c.assets)}</span></div>`).join('') || '<div class="empty">—</div>'}</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Scenes / maps <span class="right small muted">${R.scenes.length}</span></h2>
+    <table class="data"><thead><tr><th>Name</th><th>Path</th><th>Module</th><th class="num">Size</th><th>Modified</th></tr></thead><tbody>
+    ${R.scenes.map(s => `<tr><td><b>${esc(s.name)}</b></td><td class="small muted">${esc(s.path)}</td><td class="small">${esc(compName(s.comp))}</td><td class="num small">${fmtBytes(s.size)}</td><td class="small muted">${ago(s.mtime)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+// ----- history tab -----
+function lineChart(points, series, h = 200){
+  if (points.length < 2) return '<div class="empty">Run at least two scans to see a trend.</div>';
+  const w = 900, pad = 34, xs = i => pad + i * (w - pad * 2) / (points.length - 1), ys = v => h - pad + 4 - v * (h - pad * 2);
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">`;
+  for (const g of [0, .25, .5, .75, 1]) s += `<line x1="${pad}" x2="${w - pad}" y1="${ys(g)}" y2="${ys(g)}" stroke="var(--line)" stroke-width="1"/><text x="4" y="${ys(g) + 3}">${g * 100}%</text>`;
+  for (const [key, color] of series){
+    s += `<polyline fill="none" stroke="${color}" stroke-width="2" points="${points.map((p, i) => xs(i) + ',' + ys(p[key] || 0)).join(' ')}"/>`;
+    points.forEach((p, i) => s += `<circle cx="${xs(i)}" cy="${ys(p[key] || 0)}" r="2.5" fill="${color}"><title>${new Date(p.t).toLocaleString()} — ${key}: ${pct(p[key])}</title></circle>`);
+  }
+  return s + '</svg>';
+}
+function barChart(weeks, key, color, h = 140){
+  const w = 900, pad = 24, max = Math.max(1, ...weeks.map(x => x[key])), bw = (w - pad * 2) / weeks.length;
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}">`;
+  weeks.forEach((x, i) => { const bh = (x[key] / max) * (h - 40); s += `<rect x="${pad + i * bw + 3}" y="${h - 22 - bh}" width="${bw - 6}" height="${bh}" rx="3" fill="${color}"><title>Week of ${new Date(x.t).toLocaleDateString()}: ${x[key]}</title></rect>`; if (i % 2 === 0) s += `<text x="${pad + i * bw + bw / 2}" y="${h - 8}" text-anchor="middle">${new Date(x.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</text>`; });
+  return s + '</svg>';
+}
+function renderHistory(){
+  const R = UI.result, H = history(), A = R.activity;
+  $('#tab-history').innerHTML = `
+  <div class="card"><h2>Progress trend <span class="right small muted">${H.length} snapshots stored in this browser</span></h2>
+    ${lineChart(H, [['overall', 'var(--accent)'], ['declared', 'var(--progress)'], ['evidence', 'var(--verified)']])}
+    <div class="legend"><span><i style="background:var(--accent)"></i>Blended</span><span><i style="background:var(--progress)"></i>Declared</span><span><i style="background:var(--verified)"></i>Evidence</span></div></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h2>Files modified per week <span class="right small muted">source, config &amp; docs (file timestamps)</span></h2>${barChart(A.weeks, 'files', 'var(--implemented)')}</div>
+    <div class="card"><h2>Commits per week <span class="right small muted">${A.totalCommits ? A.totalCommits + ' local commits in reflog' : 'no .git reflog found'}</span></h2>${A.totalCommits ? barChart(A.weeks, 'commits', 'var(--accent)') : '<div class="empty">Git history unavailable (folder-upload mode or no .git directory).</div>'}
+      ${A.commits.length ? `<ul class="list small" style="max-height:180px;overflow:auto">${A.commits.slice(0, 15).map(c => `<li><code>${c.hash}</code> ${esc(c.msg)} <span class="muted">— ${esc(c.author)}, ${ago(c.t)}</span></li>`).join('')}</ul>` : ''}</div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>Snapshots <span class="right"><button id="histClear">Clear history</button></span></h2>
+    <table class="data"><thead><tr><th>When</th><th class="num">Overall</th><th class="num">Declared</th><th class="num">Evidence</th><th class="num">Reqs</th><th class="num">LOC</th><th class="num">Tests</th><th class="num">TODO+stub</th><th class="num">Assets</th></tr></thead><tbody>
+    ${H.slice().reverse().map((s, i, arr) => { const p = arr[i + 1]; return `<tr><td>${new Date(s.t).toLocaleString()}</td><td class="num">${pct(s.overall)} ${p ? delta(s.overall, p.overall, v => Math.round(v * 100) + '') : ''}</td><td class="num">${pct(s.declared)}</td><td class="num">${pct(s.evidence)}</td><td class="num">${fmt(s.reqs)}</td><td class="num">${fmt(s.loc)} ${p ? delta(s.loc, p.loc, fmt) : ''}</td><td class="num">${fmt(s.tests)} ${p ? delta(s.tests, p.tests, fmt) : ''}</td><td class="num">${fmt(s.todos + s.stubs)}</td><td class="num">${fmt(s.assets)}</td></tr>`; }).join('')}
+    </tbody></table></div>`;
+  $('#histClear').onclick = () => { if (confirm('Delete all stored snapshots for this project?')){ localStorage.removeItem(histKey(R)); renderHistory(); } };
+}
+
+// ---------- exports ----------
+function download(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function exportMd(){
+  const R = UI.result, p = R.progress, T = R.totals, L = [];
+  const row = cells => '| ' + cells.map(c => String(c ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')).join(' | ') + ' |';
+  L.push(`# ${R.project.name} — Progress Report`, '', `Generated ${new Date(R.scannedAt).toLocaleString()} by Project Progress Scanner · ${R.project.type}${R.project.engine ? ' ' + R.project.engine : ''}`, '');
+  L.push('## Summary', '', row(['Metric', 'Value']), row(['---', '---']));
+  [['Overall progress (blended)', pct(p.overall)], ['Declared in docs', pct(p.declared) + ` (${p.declaredCount} reqs)`], ['Evidence in code', pct(p.evidence)], ['Requirements', R.reqs.length], ['Documents', R.docs.filter(d => !d.dupOf).length],
+   ['Plugins / modules', R.comps.length - 1], ['Lines of code', fmt(T.loc)], ['Test cases', fmt(T.tests)], ['TODO / stubs', fmt(T.todos) + ' / ' + fmt(T.stubs)], ['Content assets', fmt(T.assets)], ['Flagged requirements', p.flagged]].forEach(r => L.push(row(r)));
+  L.push('', '### Status distribution', '', row(['Status', 'Count']), row(['---', '---:']));
+  STATUS_ORDER.filter(k => p.byStatus[k]).forEach(k => L.push(row([STATUS[k].label, p.byStatus[k]])));
+  L.push('', '## Progress by area', '', row(['Area', 'Reqs', 'Progress']), row(['---', '---:', '---:']));
+  R.areas.forEach(a => L.push(row([a.name, a.count, pct(a.progress)])));
+  L.push('', '## Documents', '', row(['Document', 'Spec', 'Reqs', 'Progress', 'Declared elsewhere']), row(['---', '---', '---:', '---:', '---']));
+  R.docs.filter(d => !d.dupOf && d.reqCount).forEach(d => L.push(row([d.path, d.specId || '', d.reqCount, pct(d.progress), d.ledger ? d.ledger.raw : ''])));
+  L.push('', '## Plugins & modules', '', row(['Module', 'Type', 'LOC', 'Tests', 'TODO/stub', 'Assets', 'Reqs', 'Req progress', 'Maturity']), row(['---', '---', '---:', '---:', '---:', '---:', '---:', '---:', '---:']));
+  [...R.comps].sort((a, b) => b.score - a.score).forEach(c => L.push(row([c.name, c.type, fmt(c.loc), c.tests, c.todos + c.stubs, fmt(c.assets), c.reqs.length, c.reqProgress == null ? '—' : pct(c.reqProgress), c.score])));
+  const fl = R.reqs.filter(r => r.flags.length);
+  if (fl.length){ L.push('', '## Flagged requirements', ''); fl.forEach(r => L.push(`- **${r.reqId || ''}** ${r.title} — _${r.flags.join('; ')}_ (${r.doc}:${r.line})`)); }
+  L.push('', '## All requirements', '', row(['Status', 'ID', 'Requirement', 'Source', 'Declared', 'Inferred']), row(['---', '---', '---', '---', '---', '---']));
+  R.reqs.forEach(r => L.push(row([STATUS[r.status].short, r.reqId || '', r.title, r.doc + ':' + r.line, r.declaredRaw || '', STATUS[r.inferred].short])));
+  return L.join('\n') + '\n';
+}
+function exportCsv(){
+  const R = UI.result, q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const head = ['status', 'declared', 'declared_raw', 'inferred', 'weight', 'id', 'title', 'priority', 'kind', 'doc', 'line', 'section', 'modules', 'evidence_count', 'top_evidence', 'flags'];
+  return [head.join(','), ...R.reqs.map(r => [r.status, r.declared || '', r.declaredRaw, r.inferred, r.weight, r.reqId || '', r.title, r.priority || '', r.kind, r.doc, r.line, r.section, r.components.map(compName).join('; '), r.evidenceCount, (r.evidence[0] || {}).path || '', r.flags.join('; ')].map(q).join(','))].join('\r\n');
+}
+
+// ---------- settings ----------
+function renderSettingsForm(){
+  const s = UI.settings, W = s.weights;
+  const ta = (k, l, hint) => `<div><label>${l}</label><textarea id="s_${k}">${esc(s[k].join('\n'))}</textarea>${hint ? `<div class="note" style="margin-top:2px">${hint}</div>` : ''}</div>`;
+  const chk = (k, l) => `<label class="chk"><input type="checkbox" id="s_${k}" ${s[k] ? 'checked' : ''}> ${l}</label>`;
+  $('#settingsForm').innerHTML = `
+    ${ta('excludeDirs', 'Excluded folder names (any depth)', 'One per line. Case-insensitive.')}
+    ${ta('excludePaths', 'Excluded path globs', 'e.g. <code>Content/Developers/**</code>')}
+    ${ta('docRoots', 'Documentation roots (empty = whole project)', 'e.g. <code>Documentation</code>, <code>docs</code>')}
+    ${ta('docExclude', 'Document exclusions (globs)', 'Patterns without “/” match file names.')}
+    <div><label>Document extensions</label><input type="text" id="s_docExts" value="${esc(s.docExts.join(', '))}" style="width:100%"></div>
+    <div style="display:flex;gap:12px"><div><label>Max doc size (KB)</label><input type="number" id="s_maxDocKB" value="${s.maxDocKB}" style="width:110px"></div><div><label>Max source size (KB)</label><input type="number" id="s_maxSourceKB" value="${s.maxSourceKB}" style="width:110px"></div></div>
+    <div class="full" style="display:flex;flex-wrap:wrap;gap:8px 22px">
+      ${chk('rfcKeywords', 'Extract MUST / SHALL statements from prose')}${chk('includeShould', 'Also extract SHOULD statements')}
+      ${chk('listItemsInReqSections', 'Treat list items under “Requirements / Acceptance / Goals …” headings as requirements')}${chk('trustDocStatus', 'Prefer document-declared status over inferred evidence')}
+    </div>
+    <div><label>Evidence sensitivity: <b id="sensV">${(+s.sensitivity).toFixed(2)}</b> <span class="muted">(higher = looser matching)</span></label><input type="range" id="s_sensitivity" min="0.5" max="2" step="0.05" value="${s.sensitivity}" style="width:100%"></div>
+    <div><label>Absolute project path for editor links (optional)</label><input type="text" id="s_editorRoot" value="${esc(s.editorRoot)}" placeholder="e.g. A:/Projects/MyGame" style="width:100%"></div>
+    <div class="full"><label>Status weights (contribution to progress, 0–1)</label><div class="wgrid">${STATUS_ORDER.map(k => `<label>${STATUS[k].short}<input type="number" step="0.05" min="0" max="1" id="w_${k}" value="${W[k]}"></label>`).join('')}</div></div>`;
+  $('#s_sensitivity').oninput = e => $('#sensV').textContent = (+e.target.value).toFixed(2);
+}
+function readSettingsForm(){
+  const v = id => $('#s_' + id).value, c = id => $('#s_' + id).checked;
+  const lines = id => v(id).split(/[\n,]+/).map(x => x.trim()).filter(Boolean);
+  const w = {}; STATUS_ORDER.forEach(k => w[k] = Math.max(0, Math.min(1, +$('#w_' + k).value || 0)));
+  return Engine.mergeSettings({ excludeDirs: lines('excludeDirs'), excludePaths: lines('excludePaths'), docRoots: lines('docRoots'), docExclude: lines('docExclude'), docExts: lines('docExts'),
+    maxDocKB: +v('maxDocKB') || 400, maxSourceKB: +v('maxSourceKB') || 1024, rfcKeywords: c('rfcKeywords'), includeShould: c('includeShould'), listItemsInReqSections: c('listItemsInReqSections'),
+    trustDocStatus: c('trustDocStatus'), sensitivity: +v('sensitivity') || 1, editorRoot: v('editorRoot').trim(), weights: w });
+}
+
+// ---------- wiring ----------
+$('#btnOpen').onclick = pickFolder; $('#btnOpen2').onclick = pickFolder; $('#btnRescan').onclick = rescan;
+$('#fallbackInput').onchange = e => scanFallback(e.target.files);
+$('#tabs').onclick = e => { const t = e.target.closest('button')?.dataset.tab; if (t) switchTab(t); };
+$('#btnExport').onclick = e => { e.stopPropagation(); $('#exportMenu').classList.toggle('open'); };
+document.addEventListener('click', () => $('#exportMenu').classList.remove('open'));
+$('#exportMenu .items').onclick = e => {
+  const k = e.target.dataset.exp; if (!k || !UI.result) return;
+  const base = UI.result.project.name.replace(/[^\w.-]+/g, '_') + '_progress_' + UI.result.scannedAt.slice(0, 10);
+  if (k === 'md') download(base + '.md', exportMd(), 'text/markdown');
+  if (k === 'csv') download(base + '_requirements.csv', exportCsv(), 'text/csv');
+  if (k === 'json') download(base + '.json', JSON.stringify(UI.result, null, 1), 'application/json');
+};
+$('#btnSettings').onclick = () => { renderSettingsForm(); $('#settingsDlg').showModal(); };
+$('#setCancel').onclick = () => $('#settingsDlg').close();
+$('#setReset').onclick = () => { UI.settings = Engine.mergeSettings({}); renderSettingsForm(); };
+$('#setSave').onclick = () => {
+  UI.settings = readSettingsForm(); localStorage.setItem(LS_SET, JSON.stringify(UI.settings)); $('#settingsDlg').close();
+  if (UI.root || UI.fallback) rescan();
+};
+// delegated navigation links
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-req],[data-comp],[data-area],[data-flagged],tr[data-doc]');
+  if (!a || !UI.result || a.closest('#tab-reqs tbody') && a.matches('tr')) return;
+  if (a.dataset.req !== undefined){ e.preventDefault(); openReq(+a.dataset.req); }
+  else if (a.dataset.comp !== undefined){ e.preventDefault(); switchTab('comps'); const tr = document.querySelector(`#tab-comps tr.row[data-ci="${a.dataset.comp}"]`); if (tr){ const nx = tr.nextElementSibling; if (!nx || !nx.classList.contains('detail')) tr.click(); tr.scrollIntoView({ block: 'center' }); } }
+  else if (a.dataset.area !== undefined){ Object.assign(UI.rf, { group: 'area', gkey: 'area', gval: a.dataset.area, doc: '', status: new Set() }); renderReqs(); switchTab('reqs'); }
+  else if (a.dataset.flagged){ e.preventDefault(); Object.assign(UI.rf, { flagged: true, gkey: null, gval: null, doc: '', status: new Set() }); renderReqs(); switchTab('reqs'); }
+  else if (a.dataset.doc !== undefined){ Object.assign(UI.rf, { doc: a.dataset.doc, gkey: null, gval: null, status: new Set(), q: '' }); renderReqs(); switchTab('reqs'); }
+});
+// drag & drop
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+drop.addEventListener('drop', async e => {
+  e.preventDefault();
+  const item = e.dataTransfer.items && e.dataTransfer.items[0];
+  if (item && item.getAsFileSystemHandle){ const h = await item.getAsFileSystemHandle(); if (h && h.kind === 'directory') return scanHandle(h); }
+  toast('Drop a folder (Chrome / Edge), or use the Choose button.');
+});
+// init
+window.__pps = { UI, renderAll, exportMd, exportCsv, compDetail, reqDetail, saveSnapshot }; // debugging hook
+$('#apiNote').textContent = hasFSA ? 'Read-only access is requested once; you can rescan any time without re-picking.' : 'Your browser lacks the File System Access API, so the folder will be uploaded to this page (locally) via a file input. Chrome or Edge recommended.';
+if (hasFSA) loadHandle().then(h => { if (h){ $('#reopenName').textContent = h.name; $('#reopenWrap').classList.remove('hidden'); $('#btnReopen').onclick = async () => { try { if ((await h.requestPermission({ mode: 'read' })) === 'granted') scanHandle(h); } catch (e){ toast(e.message); } }; } });
+})();
+</script>
+</body>
+</html>
