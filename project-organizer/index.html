@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Progress Tracker</title>
+<style>
+:root{--bg:#0d0f13;--card:#171a21;--bd:#262b36;--fg:#e8eaee;--mut:#8a92a0;--a:#4f9dff;--b:#a06bff;--ok:#3ecf8e;--warn:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1a2240 0,transparent 60%),var(--bg);color:var(--fg);font:14px/1.4 system-ui,Segoe UI,sans-serif;padding:28px;min-height:100vh}
+.wrap{max-width:1300px;margin:auto}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:4px 0 20px}
+.hero{background:linear-gradient(135deg,#1b2133,#171a21);border:1px solid var(--bd);border-radius:16px;padding:20px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.big{font-size:44px;font-weight:700;min-width:110px}
+.hero .grow{flex:1;min-width:240px}
+.track{height:12px;background:#0b0d11;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
+.fill.done{background:var(--ok)}
+.stats{display:flex;gap:18px;margin-top:10px;color:var(--mut);flex-wrap:wrap}
+.stats b{color:var(--fg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.chip,input[type=search],select,button.t{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:99px;padding:7px 14px;cursor:pointer;font:inherit}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+input[type=search]{cursor:text;min-width:200px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s;cursor:pointer}
+.tile:hover{transform:translateY(-3px);border-color:#3a4254}
+.tile.done{border-color:#3ecf8e55}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.id{font:600 11px ui-monospace,monospace;color:var(--a);background:#4f9dff1a;padding:2px 8px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.cat{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile h3{margin:0;font-size:15px}
+.tile p{margin:0;color:var(--mut);font-size:12.5px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
+.pct{font-weight:700;color:var(--fg);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--a)}
+.q{display:flex;gap:6px}
+.q button{flex:1;background:#0f1218;border:1px solid var(--bd);color:var(--mut);border-radius:8px;padding:4px;cursor:pointer;font-size:11px}
+.q button:hover{color:#fff;border-color:var(--a)}
+.st{font-size:11px;padding:2px 8px;border-radius:99px;background:#ffffff12;color:var(--mut)}
+.st.p{color:var(--warn);background:#ffb4541a}.st.d{color:var(--ok);background:#3ecf8e1a}
+.empty{text-align:center;color:var(--mut);padding:80px 20px;border:1px dashed var(--bd);border-radius:16px}
+.ov{position:fixed;inset:0;background:#000a;display:none;justify-content:flex-end;z-index:9}
+.ov.on{display:flex}
+.dr{width:min(520px,100%);background:var(--card);border-left:1px solid var(--bd);padding:24px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.dr h2{margin:0}
+.dr .x{align-self:flex-end;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+.dr textarea,.dr input[type=text]{width:100%;background:#0f1218;border:1px solid var(--bd);color:var(--fg);border-radius:8px;padding:8px;font:inherit}
+.dr textarea{min-height:100px;resize:vertical}
+.dr label{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.tk{display:flex;gap:8px;align-items:center;padding:4px 0}
+.tk span{flex:1}.tk.d span{text-decoration:line-through;color:var(--mut)}
+.tk button{background:none;border:0;color:var(--mut);cursor:pointer}
+.hint{font-size:12px;color:var(--mut)}
+.path{font:12px ui-monospace,monospace;color:var(--mut);word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Project Progress Tracker</h1>
+  <div class="sub" id="sub">Pick any project folder. Markdown specs and TODO checklists become feature tiles. Nothing is uploaded; scanning runs locally in your browser.</div>
+  <div class="tools">
+    <button class="t pri" id="scan">Scan project folder…</button>
+    <button class="t" id="rescan" title="Re-pick the same folder to refresh">Rescan</button>
+    <select id="proj"></select>
+    <button class="t" id="exp">Export</button><button class="t" id="imp">Import</button><button class="t" id="rst">Reset progress</button>
+    <input type="file" id="fi" webkitdirectory multiple hidden>
+  </div>
+  <div id="main"></div>
+</div>
+<div class="ov" id="ov"><div class="dr" id="dr"></div></div>
+<script>
+const IGN=new Set(["node_modules",".git",".svn","Binaries","Intermediate","Saved","DerivedDataCache","Build","dist","out","target","vendor",".venv","venv","__pycache__",".vs",".idea","Library","Temp","obj","bin"]);
+const SKIP=/^(readme|license|changelog|contributing|code_of_conduct|security)(\.|$)/i;
+const KEY="proj-tracker-v2";
+let store=JSON.parse(localStorage.getItem(KEY)||'{"cur":null,"p":{}}');
+let cat="All",term="",showAll=false;
+const tracked=f=>allTasks(f).length>0||(P().prog[f.path]||0)>0;
+const $=s=>document.getElementById(s);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(store));
+const P=()=>store.p[store.cur];
+const D=id=>{const p=P();return p.det[id]||(p.det[id]={notes:"",tasks:[]})};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function allTasks(f){return [...f.docTasks,...D(f.path).tasks]}
+function get(f){const t=allTasks(f);return t.length?Math.round(t.filter(x=>x.done).length/t.length*100):(P().prog[f.path]||0)}
+
+// ---------- scanning ----------
+function parseMd(text,path){
+  const lines=text.split(/\r?\n/);
+  let title=null,desc="",spec=null,status=null,docTasks=[],inCode=false,para=[];
+  for(const l of lines){
+    if(/^\s*(```|~~~)/.test(l)){inCode=!inCode;continue}
+    if(inCode)continue;
+    let m;
+    if(!title&&(m=l.match(/^#\s+(.+)/))){title=m[1].replace(/[*_`]/g,"").trim();continue}
+    if(!spec&&(m=l.match(/\*\*Spec:?\*\*:?\s*`?([A-Za-z0-9._-]+)/)))spec=m[1];
+    if(!status&&(m=l.match(/\*\*Status:?\*\*:?\s*(.+)/)))status=m[1].replace(/\*/g,"").slice(0,80);
+    if((m=l.match(/^\s*[-*+]\s+\[( |x|X)\]\s+(.+)/)))docTasks.push({text:m[2].replace(/[*_`]/g,"").slice(0,140),done:m[1]!=" "});
+    else if(!desc&&title&&l.trim()&&!/^[#>|\-*+\[!]|^\*\*|^\d+\./.test(l.trim()))para.push(l.trim());
+    else if(para.length&&!l.trim()&&!desc)desc=para.join(" ");
+  }
+  if(!desc&&para.length)desc=para.join(" ");
+  const base=path.split("/").pop().replace(/\.md$/i,"");
+  return {path,id:spec||base.slice(0,14),name:title||base,desc:desc.replace(/[*_`]/g,"").slice(0,220),status,docTasks,
+    cat:path.includes("/")?path.split("/").slice(-2,-1)[0]:"(root)"};
+}
+async function scan(files){
+  const arr=[...files];if(!arr.length)return;
+  const root=arr[0].webkitRelativePath.split("/")[0];
+  const feats=[];
+  for(const f of arr){
+    const rel=f.webkitRelativePath.split("/").slice(1).join("/");
+    const parts=rel.split("/");
+    if(parts.slice(0,-1).some(p=>IGN.has(p)||p.startsWith(".")))continue;
+    if(!/\.md$/i.test(f.name)||SKIP.test(f.name)||f.size>400000)continue;
+    try{feats.push(parseMd(await f.text(),rel))}catch{}
+  }
+  feats.sort((a,b)=>a.cat.localeCompare(b.cat)||a.id.localeCompare(b.id,undefined,{numeric:true}));
+  const old=store.p[root]||{prog:{},det:{}};
+  store.p[root]={prog:old.prog,det:old.det,feats,scanned:new Date().toISOString(),count:arr.length};
+  store.cur=root;cat="All";save();render();
+}
+
+// ---------- render ----------
+function render(){
+  const sel=$("proj");sel.innerHTML=Object.keys(store.p).map(k=>`<option ${k==store.cur?"selected":""}>${esc(k)}</option>`).join("")||"<option>No projects</option>";
+  const m=$("main");
+  if(!store.cur||!P()){m.innerHTML='<div class="empty"><h2>No project scanned yet</h2><p>Click <b>Scan project folder…</b> and choose a repo root. Every Markdown file becomes a feature tile; <code>**Spec:** `ID`</code> lines set the tile ID and <code>- [ ]</code> checklists drive progress automatically.</p></div>';return}
+  const p=P(),ALL=p.feats,hasT=ALL.some(tracked),F=hasT?ALL.filter(tracked):ALL,hidden=ALL.length-F.length;
+  const avg=F.length?Math.round(F.reduce((s,f)=>s+get(f),0)/F.length):0;
+  const d=F.filter(f=>get(f)==100).length,ip=F.filter(f=>get(f)>0&&get(f)<100).length;
+  const cats=["All",...new Set((showAll?ALL:F).map(f=>f.cat))];
+  m.innerHTML=`<div class="hero"><div class="big">${avg}%</div><div class="grow"><div class="track"><div class="fill ${avg==100?"done":""}" style="width:${avg}%"></div></div>
+   <div class="stats"><span><b>${esc(store.cur)}</b></span><span><b>${d}</b> done</span><span><b>${ip}</b> in progress</span><span><b>${F.length-d-ip}</b> not started</span><span><b>${F.length}</b> tracked</span><span>${hidden} untracked docs excluded from %</span><span>scanned ${new Date(p.scanned).toLocaleString()}</span></div></div></div>
+   <div class="tools" id="cats"></div><div class="tools"><label><input type="checkbox" id="sa" ${showAll?"checked":""}> Show untracked docs (no checklist)</label><input type="search" id="q" placeholder="Search…" value="${esc(term)}"></div><div class="grid" id="grid"></div>`;
+  const c=$("cats");cats.forEach(n=>{const b=document.createElement("button");b.className="chip"+(n==cat?" on":"");b.textContent=n;b.onclick=()=>{cat=n;render()};c.appendChild(b)});
+  $("q").oninput=e=>{term=e.target.value;grid()};
+  $("sa").onchange=e=>{showAll=e.target.checked;render()};
+  grid();
+}
+function grid(){
+  const g=$("grid"),p=P(),t0=term.toLowerCase();g.innerHTML="";
+  const hasT=p.feats.some(tracked);
+  p.feats.filter(f=>(showAll||!hasT||tracked(f))&&(cat=="All"||f.cat==cat)&&(f.id+f.name+f.desc+f.path).toLowerCase().includes(t0)).forEach(f=>{
+    const v=get(f),t=document.createElement("div"),auto=allTasks(f).length>0;
+    t.className="tile"+(v==100?" done":"");
+    const st=v==100?["d","Done"]:v>0?["p","In progress"]:["","Not started"];
+    t.innerHTML=`<div class="top"><span class="id">${esc(f.id)}</span><span class="cat">${esc(f.cat)}</span></div>
+    <h3>${esc(f.name)}</h3><p>${esc(f.desc||f.path)}</p>
+    <div class="track"><div class="fill ${v==100?"done":""}" style="width:${v}%"></div></div>
+    <div class="row"><span class="st ${st[0]}">${st[1]}${auto?" · "+allTasks(f).filter(x=>x.done).length+"/"+allTasks(f).length:""}</span><span class="pct">${v}%</span></div>
+    ${auto?"":`<input type="range" min="0" max="100" step="5" value="${v}"><div class="q">${[0,25,50,75,100].map(n=>`<button data-v="${n}">${n==100?"Done":n}</button>`).join("")}</div>`}`;
+    const set=n=>{p.prog[f.path]=+n;save();render()};
+    t.onclick=e=>{if(!e.target.closest("input,button"))detail(f)};
+    const r=t.querySelector("input");
+    if(r){r.onclick=e=>e.stopPropagation();
+      r.oninput=e=>{t.querySelector(".fill").style.width=e.target.value+"%";t.querySelector(".pct").textContent=e.target.value+"%"};
+      r.onchange=e=>set(e.target.value)}
+    t.querySelectorAll(".q button").forEach(b=>b.onclick=e=>{e.stopPropagation();set(b.dataset.v)});
+    g.appendChild(t)})}
+
+// ---------- detail ----------
+function detail(f){
+  const d=D(f.path),ov=$("ov"),dr=$("dr"),v=get(f),auto=allTasks(f).length>0;
+  dr.innerHTML=`<button class="x">✕</button><div><span class="id">${esc(f.id)}</span> <span class="cat">${esc(f.cat)}</span></div><h2>${esc(f.name)}</h2>
+   <div class="path">${esc(store.cur+"/"+f.path)}</div>${f.status?`<div class="hint">Status: ${esc(f.status)}</div>`:""}<div class="hint">${esc(f.desc)}</div>
+   <div class="row"><span class="pct">${v}%</span><span class="hint">${auto?"Auto from checklist":"Manual"}</span></div>
+   <div class="track"><div class="fill ${v==100?"done":""}" style="width:${v}%"></div></div>
+   ${auto?"":`<input type="range" min="0" max="100" step="5" value="${v}">`}
+   ${f.docTasks.length?`<label>From document (${f.docTasks.filter(x=>x.done).length}/${f.docTasks.length}) — edit in the file, then rescan</label><div>${f.docTasks.map(t=>`<div class="tk ${t.done?"d":""}"><input type="checkbox" disabled ${t.done?"checked":""}><span>${esc(t.text)}</span></div>`).join("")}</div>`:""}
+   <label>Your sub-tasks</label><div id="tl"></div>
+   <form id="tf"><input type="text" placeholder="Add sub-task…" required></form>
+   <label>Notes</label><textarea placeholder="Notes, blockers, links…"></textarea>`;
+  const tl=dr.querySelector("#tl"),re=()=>{save();render();detail(f)};
+  d.tasks.forEach(t=>{const r=document.createElement("div");r.className="tk"+(t.done?" d":"");r.innerHTML='<input type="checkbox"><span></span><button>✕</button>';
+    r.querySelector("input").checked=t.done;r.querySelector("span").textContent=t.text;
+    r.querySelector("input").onchange=e=>{t.done=e.target.checked;re()};
+    r.querySelector("button").onclick=()=>{d.tasks=d.tasks.filter(x=>x!==t);re()};tl.appendChild(r)});
+  dr.querySelector("#tf").onsubmit=e=>{e.preventDefault();d.tasks.push({text:e.target.querySelector("input").value.trim(),done:false});re()};
+  const ta=dr.querySelector("textarea");ta.value=d.notes;ta.oninput=()=>{d.notes=ta.value;save()};
+  const rg=dr.querySelector("input[type=range]");if(rg)rg.onchange=e=>{P().prog[f.path]=+e.target.value;re()};
+  dr.querySelector(".x").onclick=()=>ov.classList.remove("on");
+  ov.classList.add("on")}
+$("ov").onclick=e=>{if(e.target.id=="ov")e.target.classList.remove("on")};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")$("ov").classList.remove("on")});
+
+// ---------- toolbar ----------
+$("scan").onclick=$("rescan").onclick=()=>$("fi").click();
+$("fi").onchange=async e=>{$("sub").textContent="Scanning…";await scan(e.target.files);$("sub").textContent="Scan complete.";e.target.value=""};
+$("proj").onchange=e=>{store.cur=e.target.value;cat="All";save();render()};
+$("rst").onclick=()=>{if(P()&&confirm("Reset progress, sub-tasks and notes for this project?")){P().prog={};P().det={};save();render()}};
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(store,null,2)],{type:"application/json"}));a.download="progress-tracker.json";a.click()};
+$("imp").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept=".json";i.onchange=async()=>{try{const s=JSON.parse(await i.files[0].text());if(!s.p)throw 0;store=s;save();render()}catch{alert("Invalid file")}};i.click()};
+render();
+</script>
+</body>
+</html>
