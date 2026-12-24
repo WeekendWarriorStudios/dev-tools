@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Empty host that compiles and tests the WWS_* plugins without any Colossus Rising module (CR-GOV-095).",
+	"Plugins": [
+		{
+			"Name": "WWS_ModularAssembly",
+			"Enabled": true
+		},
+		{
+			"Name": "WWS_ActiveGrapple",
+			"Enabled": true
+		},
+		{
+			"Name": "WWS_StructuralDestruction",
+			"Enabled": true
+		},
+		{
+			"Name": "WWS_DirectorCore",
+			"Enabled": true
+		}
+	]
+}

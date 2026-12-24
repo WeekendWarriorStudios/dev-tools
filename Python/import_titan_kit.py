@@ -28,6 +28,8 @@ mel = unreal.MaterialEditingLibrary
 
 
 master_ready = False
+setae_ready = False
+fur_ready = False
 
 
 def fill(target, **values):
@@ -65,9 +67,9 @@ def master_material(textures=None):
     mat = make("M_Titan", DEST + "/Shared", unreal.Material, unreal.MaterialFactoryNew())
     mel.delete_all_material_expressions(mat)
     samplers = {
-        "D": unreal.MaterialSamplerType.SAMPLERTYPE_COLOR,
-        "N": unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL,
-        "ORM": unreal.MaterialSamplerType.SAMPLERTYPE_MASKS,
+        "D": unreal.MaterialSamplerType.SAMPLERTYPE_VIRTUAL_COLOR,
+        "N": unreal.MaterialSamplerType.SAMPLERTYPE_VIRTUAL_NORMAL,
+        "ORM": unreal.MaterialSamplerType.SAMPLERTYPE_VIRTUAL_MASKS,
     }
     nodes = {}
     for row, (name, sampler) in enumerate(samplers.items()):
@@ -80,6 +82,18 @@ def master_material(textures=None):
     for name, output, target in links:
         if not mel.connect_material_property(nodes[name], output, target):
             raise RuntimeError("M_Titan: could not connect " + name)
+    # Lamps: the alpha of the colour map is 1 minus the lamp mask, so organic parts never glow.
+    lamp = mel.create_material_expression(mat, unreal.MaterialExpressionOneMinus, -250, -250)
+    glow = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -120, -250)
+    bright = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, 0, -250)
+    power = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -120, -400)
+    fill(power, parameter_name="LampBrightness", default_value=9.0)
+    mel.connect_material_expressions(nodes["D"], "A", lamp, "")
+    mel.connect_material_expressions(nodes["D"], "RGB", glow, "A")
+    mel.connect_material_expressions(lamp, "", glow, "B")
+    mel.connect_material_expressions(glow, "", bright, "A")
+    mel.connect_material_expressions(power, "", bright, "B")
+    mel.connect_material_property(bright, "", prop.MP_EMISSIVE_COLOR)
     mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH)
     mel.recompile_material(mat)
     assets.save_loaded_asset(mat)
@@ -87,20 +101,77 @@ def master_material(textures=None):
 
 
 def setae_material():
+    global setae_ready
     path = DEST + "/Shared/M_TitanSetae"
-    if assets.does_asset_exist(path):
+    if setae_ready:
         return unreal.load_asset(path)
-    mat = tools.create_asset("M_TitanSetae", DEST + "/Shared", unreal.Material, unreal.MaterialFactoryNew())
-    colour = mel.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -400, 0)
-    colour.set_editor_property("constant", unreal.LinearColor(0.10, 0.032, 0.012, 1.0))
-    rough = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -400, 200)
-    rough.set_editor_property("r", 0.38)
-    mel.connect_material_property(colour, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mat = make("M_TitanSetae", DEST + "/Shared", unreal.Material, unreal.MaterialFactoryNew())
+    mel.delete_all_material_expressions(mat)
+    colour = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -400, 0)
+    fill(colour, parameter_name="Color", default_value=unreal.LinearColor(0.10, 0.032, 0.012, 1.0))
+    rough = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -400, 250)
+    fill(rough, parameter_name="Roughness", default_value=0.45)
+    mel.connect_material_property(colour, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
     mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH)
     mel.recompile_material(mat)
     assets.save_loaded_asset(mat)
+    setae_ready = True
     return mat
+
+
+def fur_material():
+    """Strand cards: a masked lock of hair, two-sided, lit with the skin's normals that the mesh carries."""
+    global fur_ready
+    path = DEST + "/Shared/M_TitanFur"
+    if fur_ready:
+        return unreal.load_asset(path)
+    texture = run_import(os.path.join(KIT, "Export", "_Shared", "T_TitanFur.png"), DEST + "/Shared")
+    fill(texture, compression_settings=unreal.TextureCompressionSettings.TC_DEFAULT, srgb=True, virtual_texture_streaming=False,
+         do_scale_mips_for_alpha_coverage=True, alpha_coverage_thresholds=unreal.Vector4(0.0, 0.0, 0.0, 0.4))
+    assets.save_loaded_asset(texture)
+    mat = make("M_TitanFur", DEST + "/Shared", unreal.Material, unreal.MaterialFactoryNew())
+    mel.delete_all_material_expressions(mat)
+    fill(mat, blend_mode=unreal.BlendMode.BLEND_MASKED, two_sided=True, opacity_mask_clip_value=0.4)
+    strands = mel.create_material_expression(mat, unreal.MaterialExpressionTextureSample, -700, 0)
+    fill(strands, texture=texture, sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+    colour = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -700, 300)
+    fill(colour, parameter_name="Color", default_value=unreal.LinearColor(0.06, 0.048, 0.042, 1.0))
+    tint = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 0)
+    mel.connect_material_expressions(strands, "RGB", tint, "A")
+    mel.connect_material_expressions(colour, "", tint, "B")
+    rough = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 250)
+    fill(rough, parameter_name="Roughness", default_value=0.62)
+    shine = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -300, 350)
+    fill(shine, parameter_name="Specular", default_value=0.3)
+    # Cancels the engine's normal flip on back faces, so a card shades the same from both sides.
+    side = mel.create_material_expression(mat, unreal.MaterialExpressionTwoSidedSign, -700, 500)
+    up = mel.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -700, 600)
+    fill(up, constant=unreal.LinearColor(0.0, 0.0, 1.0, 1.0))
+    normal = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 500)
+    mel.connect_material_expressions(up, "", normal, "A")
+    mel.connect_material_expressions(side, "", normal, "B")
+    prop = unreal.MaterialProperty
+    for node, output, target in ((tint, "", prop.MP_BASE_COLOR), (strands, "A", prop.MP_OPACITY_MASK), (rough, "", prop.MP_ROUGHNESS),
+                                 (shine, "", prop.MP_SPECULAR), (normal, "", prop.MP_NORMAL)):
+        if not mel.connect_material_property(node, output, target):
+            raise RuntimeError("M_TitanFur: could not connect " + str(target))
+    mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH)
+    mel.recompile_material(mat)
+    assets.save_loaded_asset(mat)
+    fur_ready = True
+    return mat
+
+
+def hair_instance(part, folder):
+    """Hair colour is per body type."""
+    hair = make("MI_%s_Hair" % part["body_type"], folder, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+    mel.set_material_instance_parent(hair, fur_material() if part.get("fur") else setae_material())
+    red, green, blue = part.get("hair", (0.10, 0.032, 0.012))
+    mel.set_material_instance_vector_parameter_value(hair, "Color", unreal.LinearColor(red, green, blue, 1.0))
+    mel.update_material_instance(hair)
+    assets.save_loaded_asset(hair)
+    return hair
 
 
 def textures_and_instance(part, folder, source, refresh):
@@ -112,7 +183,7 @@ def textures_and_instance(part, folder, source, refresh):
         if refresh or not assets.does_asset_exist(path):
             texture = run_import(os.path.join(source, filename), folder)
             compression = {"D": unreal.TextureCompressionSettings.TC_DEFAULT, "N": unreal.TextureCompressionSettings.TC_NORMALMAP, "ORM": unreal.TextureCompressionSettings.TC_MASKS}[key]
-            fill(texture, compression_settings=compression, srgb=key == "D")
+            fill(texture, compression_settings=compression, srgb=key == "D", virtual_texture_streaming=True)
             assets.save_loaded_asset(texture)
         loaded[key] = unreal.load_asset(path)
     global master_ready
@@ -160,7 +231,7 @@ def import_mesh(part, source, folder, side, refresh, instance):
                 assets.rename_loaded_asset(created, shared)
                 assets.save_asset(shared)
     mesh = unreal.load_asset(path)
-    slots = [instance, setae_material()]
+    slots = [instance, hair_instance(part, folder)]
     if static:
         for index in range(len(mesh.get_editor_property("static_materials"))):
             mesh.set_material(index, slots[min(index, 1)])
@@ -172,11 +243,33 @@ def import_mesh(part, source, folder, side, refresh, instance):
     return mesh
 
 
+def import_panels(part, source, folder, refresh, instance):
+    """Armour panels are separate static meshes that share the part's textures."""
+    out = []
+    for panel in part.get("panels", []):
+        loaded = {}
+        for side in ("L", "R") if part["family"] in ("Arm", "Leg") else ("L",):
+            stem = "SM_%s_%s_%s" % (part["id"], panel["id"], side)
+            path = folder + "/Panels/" + stem
+            if refresh or not assets.does_asset_exist(path):
+                run_import(os.path.join(source, stem + ".fbx"), folder + "/Panels", static_options())
+            loaded[side] = unreal.load_asset(path)
+            loaded[side].set_material(0, instance)
+            assets.save_loaded_asset(loaded[side])
+        entry = fill(unreal.ColossusPanelDef(), panel_id=panel["id"], bone=panel["bone"], mesh=loaded["L"], eject_direction=panel["eject"],
+                     transform=unreal.Transform(panel["pos"], unreal.Rotator(), [1.0, 1.0, 1.0]))
+        if "R" in loaded:
+            entry.set_editor_property("mesh_right", loaded["R"])
+        out.append(entry)
+    return out
+
+
 def socket_def(entry):
     def pose(pitch):
         return unreal.Transform(entry["pos"], unreal.Rotator(roll=0.0, pitch=pitch, yaw=entry["yaw"]), [1.0, 1.0, 1.0])
     return fill(unreal.ColossusSocketDef(), name=entry["name"], family=FAMILY[entry["family"]], bone=entry["bone"], arm_pose=pose(entry["pitch"]),
-                leg_pose=pose(entry["leg_pitch"]), radius_cm=entry["radius_cm"], right=entry["right"])
+                leg_pose=unreal.Transform(entry.get("leg_pos", entry["pos"]), unreal.Rotator(roll=0.0, pitch=entry["leg_pitch"], yaw=entry.get("leg_yaw", entry["yaw"])),
+                                          [entry.get("leg_scale", 1.0)] * 3), radius_cm=entry["radius_cm"], right=entry["right"], arm_rest=entry.get("arm_rest", [0.32, 0.42, -0.55]))
 
 
 def main():
@@ -188,13 +281,15 @@ def main():
     only = [name for name in os.environ.get("TITAN_ONLY", "").split(",") if name]
 
     meshes = {}
+    panels = {}
     for part in parts:
         folder = "%s/%s" % (DEST, part["body_type"])
         source = os.path.join(KIT, "Export", part["id"])
         refresh = not only or part["body_type"] in only
         instance = textures_and_instance(part, folder, source, refresh)
-        sides = [""] if part.get("static") else (["L", "R"] if part["family"] in ("Arm", "Leg") else ["L"])
+        sides = [""] if part.get("static") else (["L", "R"] if part["family"] in ("Arm", "Leg") or part.get("sided") else ["L"])
         meshes[part["id"]] = [import_mesh(part, source, folder, side, refresh, instance) for side in sides]
+        panels[part["id"]] = import_panels(part, source, folder, refresh, instance)
 
     definitions = []
     for part in parts:
@@ -205,12 +300,15 @@ def main():
              construction=BUILD[part["construction"]], mesh=meshes[part["id"]][0], mass_kg=part["mass_kg"], local_co_g_cm=part["cog"],
              collar_radius_cm=part["collar_cm"], rest_height_cm=part["rest_cm"], sockets=[socket_def(s) for s in part["sockets"]],
              chain_bones=part["chain"], bend_profile=part["bend"], pole=part["pole"], stance_offset=part["stance"], stand_reach=part["reach"],
-             ankle_height_cm=part["ankle_cm"], level_foot=part["level_foot"], curl_per_bone_degrees=part["curl"])
+             ankle_height_cm=part["ankle_cm"], level_foot=part["level_foot"], curl_per_bone_degrees=part["curl"], flap_degrees=part.get("flap", 0.0),
+             biped_arm_limit=part.get("biped_arms", 0),
+             panels=panels[part["id"]], streamlining=part.get("streamlining", 0.0))
         if len(meshes[part["id"]]) > 1:
             asset.set_editor_property("mesh_right", meshes[part["id"]][1])
         if part["family"] == "Torso":
             for suffix, prop in (("Skirt", "skirt_mesh"), ("Cap", "cap_mesh")):
-                name = part["id"].replace("Torso", suffix)
+                # Both armour styles of a mech share one coupling and one stump.
+                name = part["body_type"] + "_" + suffix + "_" + part["construction"]
                 if name in meshes:
                     asset.set_editor_property(prop, meshes[name][0])
         assets.save_loaded_asset(asset)

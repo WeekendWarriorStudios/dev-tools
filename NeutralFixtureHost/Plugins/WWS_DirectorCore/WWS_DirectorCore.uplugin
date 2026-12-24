@@ -1,0 +1,28 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "WWS Director Core",
+	"Description": "Domain-neutral pressure director: decaying threat heat, wave budgets, unit caps, once-per-run escalation and clean cancellation.",
+	"Category": "Weekend Warrior Studios",
+	"CreatedBy": "Weekend Warrior Studios",
+	"CanContainContent": true,
+	"EnabledByDefault": false,
+	"Modules": [
+		{
+			"Name": "WWS_DirectorCore",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "StateTree",
+			"Enabled": true
+		},
+		{
+			"Name": "GameplayStateTree",
+			"Enabled": true
+		}
+	]
+}

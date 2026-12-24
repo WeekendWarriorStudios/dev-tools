@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "WWS Active Grapple",
+	"Description": "Domain-neutral, server-owned physics grips: reservation, mass-ratio gate, force-capped drives, stretch monitoring and safe release.",
+	"Category": "Weekend Warrior Studios",
+	"CreatedBy": "Weekend Warrior Studios",
+	"CanContainContent": true,
+	"EnabledByDefault": false,
+	"Modules": [
+		{
+			"Name": "WWS_ActiveGrapple",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

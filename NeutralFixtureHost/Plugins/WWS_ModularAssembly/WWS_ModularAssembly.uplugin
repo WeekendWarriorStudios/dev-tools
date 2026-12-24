@@ -1,0 +1,18 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "WWS Modular Assembly",
+	"Description": "Domain-neutral socket-graph validation, collar-fit scaling and mass, centre-of-gravity, inertia and support resolution.",
+	"Category": "Weekend Warrior Studios",
+	"CreatedBy": "Weekend Warrior Studios",
+	"CanContainContent": true,
+	"EnabledByDefault": false,
+	"Modules": [
+		{
+			"Name": "WWS_ModularAssembly",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

@@ -9,3 +9,17 @@ venv/
 
 # Generated engine-plugin inventory
 /EnginePlugins.json
+
+# Unreal Engine generated project and plugin outputs
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.VC.db
+*.opensdf
+*.sdf
+*.sln
+*.suo
+*.xcodeproj/
+*.xcworkspace/

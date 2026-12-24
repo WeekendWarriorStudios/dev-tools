@@ -6,6 +6,9 @@ Combines:
   - Parallax Occlusion / Height Offset driven by Megascans 4K Displacement
   - Dedicated Ambient Occlusion & Roughness control
   - Fluid Ninja Live RT_VelocityDensity wetness / darkening / roughness response
+
+After running this, open a voxel map once in the full editor. Voxel keeps generated copies of these materials
+(MegaMaterialCache) and only the editor can rebuild them: with stale copies, starting with -game crashes.
 """
 
 import json
@@ -107,6 +110,16 @@ def _make_expr(mat, cls, x, y):
 
 def _connect(src, src_pin, dst, dst_pin):
     unreal.MaterialEditingLibrary.connect_material_expressions(src, src_pin, dst, dst_pin)
+
+
+def _rgb(mat, src, x, y):
+    """Drop the alpha of a collection colour, which cannot be blended with a texture's three channels."""
+    mask = _make_expr(mat, unreal.MaterialExpressionComponentMask, x, y)
+    for channel in ("r", "g", "b"):
+        mask.set_editor_property(channel, True)
+    mask.set_editor_property("a", False)
+    _connect(src, "", mask, "")
+    return mask
 
 
 def build_master_material():
@@ -324,12 +337,12 @@ def build_master_material():
 
         dust_albedo = _make_expr(mat, unreal.MaterialExpressionLinearInterpolate, 280, -260)
         _connect(wet_albedo, "", dust_albedo, "A")
-        _connect(udw_dust_color, "", dust_albedo, "B")
+        _connect(_rgb(mat, udw_dust_color, 180, -720), "", dust_albedo, "B")
         _connect(dust_mask, "", dust_albedo, "Alpha")
 
         snow_albedo = _make_expr(mat, unreal.MaterialExpressionLinearInterpolate, 500, -260)
         _connect(dust_albedo, "", snow_albedo, "A")
-        _connect(udw_snow_color, "", snow_albedo, "B")
+        _connect(_rgb(mat, udw_snow_color, 180, -400), "", snow_albedo, "B")
         _connect(snow_mask, "", snow_albedo, "Alpha")
 
         final_albedo = snow_albedo
