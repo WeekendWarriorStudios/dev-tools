@@ -1,11 +1,17 @@
-"""Build M_Env_VoxelNinjaSurface_POM, 8 core Voxel terrain MaterialInstances,
-matching VoxelSurfaceTypeAssets, and a starter VoxelMegaMaterial.
+"""Build M_Env_VoxelNinjaSurface_POM, the Voxel terrain MaterialInstances (8 core, 4 Broadleaf Forest, 2 Sandstone
+Desert), matching VoxelSurfaceTypeAssets, and the VoxelMegaMaterial that holds them.
 
 Combines:
   - World-space macro-variation UV breakup (anti-tiling)
   - Parallax Occlusion / Height Offset driven by Megascans 4K Displacement
   - Dedicated Ambient Occlusion & Roughness control
   - Fluid Ninja Live RT_VelocityDensity wetness / darkening / roughness response
+
+For the ground to react, the level's NinjaLive component needs RT_VelocityDensity set to FLUID_RT_PATH and
+SetInternalParamsToMaterialParamCollection set to NINJA_MPC_PATH, with the actor at scale 1 and its size in ExtentsXYZ.
+setup_ninja_actor() in build_growth_biomes.py does this. The ground reads the simulation's position and size from there.
+
+The sandstone ground textures are imported from SourceArt, where make_seamless_ground.py writes them.
 
 After running this, open a voxel map once in the full editor. Voxel keeps generated copies of these materials
 (MegaMaterialCache) and only the editor can rebuild them: with stale copies, starting with -game crashes.
@@ -26,7 +32,34 @@ VOXEL_ST_FOLDER = f"{VOXEL_ROOT}/SurfaceTypes"
 
 FLUID_RT_PATH = "/Game/FluidNinjaLive/Textures/TempRenderTargets/RT_VelocityDensity"
 MACRO_NOISE_PATH = "/Game/FluidNinjaLive/Core/Assets/T_NoiseTemplate1"
+NINJA_MPC_PATH = "/Game/FluidNinjaLive/OutputMaterials/MP_NinjaMaterialParamCollection01"
 UDW_MPC_PATH = "/Game/UltraDynamicSky/Materials/Weather/UltraDynamicWeather_Parameters"
+
+SEAMLESS_SOURCE = PROJECT_ROOT / "SourceArt/Environment/SeamlessGround"
+SEAMLESS_FOLDER = "/Game/Environment/TextureLibrary/SeamlessGround"
+
+
+def _save(asset):
+    """Another running Unreal process keeps asset files open, and the save then fails without an exception."""
+    if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
+        raise RuntimeError(f"could not save {asset.get_path_name()}; close other Unreal processes that use this project")
+
+
+def _sandstone(key, scan, tiling, pom_height):
+    base = f"{SEAMLESS_FOLDER}/T_{scan}"
+    return {"key": key, "albedo": f"{base}_Albedo", "normal": f"{base}_Normal", "roughness": f"{base}_Roughness",
+            "displacement": f"{base}_Displacement", "tiling": tiling, "pom_height": pom_height}
+
+
+def _broadleaf(key, name, tile_cm, relief_cm, grey=0.0):
+    """Broadleaf Forest ground: the mask packs height in R, a moss mask in G and occlusion in B. The pack has no
+    roughness map and derives it from the colour, so brighter ground is made slightly smoother here."""
+    base = f"/Game/MWBroadleafForest/Textures/Ground/TEX_BF_Ground{name}"
+    return {"key": key, "albedo": f"{base}_col", "normal": f"{base}_nrm", "roughness": f"{base}_col",
+            "displacement": f"{base}_msk", "ao": f"{base}_msk", "tiling": 1.0 / tile_cm, "pom_height": relief_cm / tile_cm,
+            "vectors": {"AOChannel": (0, 0, 1), "RoughnessChannel": (0.3, 0.59, 0.11)},
+            "scalars": {"RoughnessMin": 0.98, "RoughnessMax": 0.72, "AlbedoDesaturation": grey}}
+
 
 CORE_SURFACES = [
     {
@@ -83,15 +116,8 @@ CORE_SURFACES = [
         "tiling": 0.0035,
         "pom_height": 0.04,
     },
-    {
-        "key": "Sandstone",
-        "albedo": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Albedo",
-        "normal": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_NormalLOD0",
-        "roughness": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Roughness",
-        "displacement": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Displacement",
-        "tiling": 0.0025,
-        "pom_height": 0.045,
-    },
+    # Was a cut-out rock atlas whose empty areas showed as black blotches; now a full-coverage seamless scan.
+    _sandstone("Sandstone", "SandstoneBedrock", 0.0025, 0.03),
     {
         "key": "GraniteRock",
         "albedo": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Albedo",
@@ -101,7 +127,37 @@ CORE_SURFACES = [
         "tiling": 0.0025,
         "pom_height": 0.045,
     },
+    _sandstone("SandstoneGround", "SandstoneGround", 0.0032, 0.02),
+    _sandstone("SandstoneGravel", "SandstoneGravel", 0.0036, 0.025),
+    _broadleaf("ForestLeafLitter", "Forest", 512.0, 5.0, grey=0.25),
+    _broadleaf("ForestMoss", "Moss", 1024.0, 7.0, grey=0.2),
+    _broadleaf("ForestDirt", "Dirt", 2048.0, 8.0),
+    _broadleaf("ForestStones", "Stones", 1024.0, 7.0),
 ]
+
+
+def import_seamless_textures():
+    """Import the sandstone ground maps with the compression each one needs."""
+    settings = {
+        "Albedo": (True, unreal.TextureCompressionSettings.TC_DEFAULT),
+        "Normal": (False, unreal.TextureCompressionSettings.TC_NORMALMAP),
+        "Roughness": (False, unreal.TextureCompressionSettings.TC_GRAYSCALE),
+        "Displacement": (False, unreal.TextureCompressionSettings.TC_GRAYSCALE),
+    }
+    tasks = []
+    for png in sorted(SEAMLESS_SOURCE.glob("T_*.png")):
+        task = unreal.AssetImportTask()
+        for name, value in (("filename", str(png)), ("destination_path", SEAMLESS_FOLDER), ("automated", True),
+                            ("replace_existing", True), ("save", False)):
+            task.set_editor_property(name, value)
+        tasks.append(task)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks(tasks)
+    for png in SEAMLESS_SOURCE.glob("T_*.png"):
+        texture = unreal.load_asset(f"{SEAMLESS_FOLDER}/{png.stem}")
+        srgb, compression = settings[png.stem.rsplit("_", 1)[1]]
+        texture.set_editor_property("compression_settings", compression)
+        texture.set_editor_property("srgb", srgb)
+        _save(texture)
 
 
 def _make_expr(mat, cls, x, y):
@@ -122,6 +178,74 @@ def _rgb(mat, src, x, y):
     return mask
 
 
+def _scalar(mat, name, default, x, y):
+    node = _make_expr(mat, unreal.MaterialExpressionScalarParameter, x, y)
+    node.set_editor_property("parameter_name", name)
+    node.set_editor_property("default_value", default)
+    return node
+
+
+def _channel(mat, sample, name, x, y):
+    """Pick one channel of a packed texture, or a weighted mix. The default reads R, as the Megascans maps need."""
+    choice = _make_expr(mat, unreal.MaterialExpressionVectorParameter, x, y + 120)
+    choice.set_editor_property("parameter_name", name)
+    choice.set_editor_property("default_value", unreal.LinearColor(1, 0, 0, 0))
+    dot = _make_expr(mat, unreal.MaterialExpressionDotProduct, x + 180, y)
+    _connect(sample, "RGB", dot, "A")
+    _connect(choice, "", dot, "B")
+    return dot
+
+
+def _ninja_uv(mat, world_xy):
+    """World XY to simulation UV, as in Ninja's own MF_WetMapFunction, plus a mask that fades out at the edge.
+
+    The render target clamps, so without the mask its border pixels would smear over the rest of the world."""
+    mpc = unreal.load_asset(NINJA_MPC_PATH)
+
+    def param(name, y):
+        node = _make_expr(mat, unreal.MaterialExpressionCollectionParameter, -1600, y)
+        node.set_editor_property("collection", mpc)
+        node.set_editor_property("parameter_name", name)
+        mask = _make_expr(mat, unreal.MaterialExpressionComponentMask, -1420, y)
+        for channel, on in (("r", True), ("g", True), ("b", False), ("a", False)):
+            mask.set_editor_property(channel, on)
+        _connect(node, "", mask, "")
+        return mask
+
+    def binary(cls, a, b, x, y, **props):
+        node = _make_expr(mat, cls, x, y)
+        _connect(a, "", node, "A")
+        if b:
+            _connect(b, "", node, "B")
+        for name, value in props.items():
+            node.set_editor_property(name, value)
+        return node
+
+    centre = binary(unreal.MaterialExpressionAdd, param("TraceMeshPos", 700), param("TraceMeshPosLWCOffset", 800), -1240, 740)
+    size_cm = binary(unreal.MaterialExpressionMultiply, param("TraceMeshSize", 900), None, -1240, 900, const_b=100.0)
+    size_cm = binary(unreal.MaterialExpressionMax, size_cm, None, -1120, 900, const_b=1.0)
+    offset = binary(unreal.MaterialExpressionSubtract, world_xy, centre, -1120, 700)
+    centred = binary(unreal.MaterialExpressionDivide, offset, size_cm, -1000, 760)
+    uv = binary(unreal.MaterialExpressionAdd, centred, None, -880, 700, const_b=0.5)
+
+    distance = _make_expr(mat, unreal.MaterialExpressionAbs, -880, 840)
+    _connect(centred, "", distance, "")
+    inside = _make_expr(mat, unreal.MaterialExpressionSubtract, -760, 840)
+    inside.set_editor_property("const_a", 0.5)
+    _connect(distance, "", inside, "B")
+    ramp = binary(unreal.MaterialExpressionMultiply, inside, None, -640, 840, const_b=12.0)
+    ramp_clamped = _make_expr(mat, unreal.MaterialExpressionSaturate, -520, 840)
+    _connect(ramp, "", ramp_clamped, "")
+    sides = []
+    for index, channel in enumerate(("r", "g")):
+        side = _make_expr(mat, unreal.MaterialExpressionComponentMask, -400, 800 + index * 90)
+        for c in ("r", "g", "b", "a"):
+            side.set_editor_property(c, c == channel)
+        _connect(ramp_clamped, "", side, "")
+        sides.append(side)
+    return uv, binary(unreal.MaterialExpressionMultiply, sides[0], sides[1], -280, 840)
+
+
 def build_master_material():
     asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
     mat_lib = unreal.MaterialEditingLibrary
@@ -129,7 +253,13 @@ def build_master_material():
 
     if unreal.EditorAssetLibrary.does_asset_exist(master_path):
         mat = unreal.load_asset(master_path)
-        mat_lib.delete_all_material_expressions(mat)
+        # One call can leave some behind, and leftovers from earlier builds keep dead parameters in the material.
+        for _ in range(20):
+            before = mat_lib.get_num_material_expressions(mat)
+            if not before:
+                break
+            mat_lib.delete_all_material_expressions(mat)
+            unreal.log_warning(f"VoxelNinjaSurface: expressions {before} -> {mat_lib.get_num_material_expressions(mat)}")
     else:
         unreal.EditorAssetLibrary.make_directory(MASTER_FOLDER)
         mat = asset_tools.create_asset(
@@ -194,7 +324,7 @@ def build_master_material():
     bump = _make_expr(mat, unreal.MaterialExpressionBumpOffset, -760, -220)
     bump.set_editor_property("reference_plane", 0.5)
     _connect(uv_mult, "", bump, "Coordinate")
-    _connect(disp_sample_uv, "R", bump, "Height")
+    _connect(_channel(mat, disp_sample_uv, "HeightChannel", -980, -480), "", bump, "Height")
     _connect(pom_height, "", bump, "HeightRatioInput")
 
     # Albedo (sampled at POM-offset UV, modulated by macro variation)
@@ -221,17 +351,21 @@ def build_master_material():
     _connect(macro_strength, "", macro_factor, "Alpha")
 
     albedo_macro = _make_expr(mat, unreal.MaterialExpressionMultiply, -280, -260)
-    _connect(albedo, "RGB", albedo_macro, "A")
+    # Colour controls, neutral by default
+    tint = _make_expr(mat, unreal.MaterialExpressionVectorParameter, -520, -640)
+    tint.set_editor_property("parameter_name", "AlbedoTint")
+    tint.set_editor_property("default_value", unreal.LinearColor(1, 1, 1, 1))
+    desaturate = _make_expr(mat, unreal.MaterialExpressionDesaturation, -400, -520)
+    _connect(albedo, "RGB", desaturate, "")
+    _connect(_scalar(mat, "AlbedoDesaturation", 0.0, -520, -460), "", desaturate, "Fraction")
+    tinted = _make_expr(mat, unreal.MaterialExpressionMultiply, -300, -480)
+    _connect(desaturate, "", tinted, "A")
+    _connect(tint, "", tinted, "B")
+    _connect(tinted, "", albedo_macro, "A")
     _connect(macro_factor, "", albedo_macro, "B")
 
-    # Fluid Ninja Live RT_VelocityDensity wetness overlay (world-scaled)
-    fluid_scale = _make_expr(mat, unreal.MaterialExpressionScalarParameter, -980, 740)
-    fluid_scale.set_editor_property("parameter_name", "FluidWorldScale")
-    fluid_scale.set_editor_property("default_value", 0.0001)
-
-    fluid_uv = _make_expr(mat, unreal.MaterialExpressionMultiply, -760, 680)
-    _connect(wp_mask, "", fluid_uv, "A")
-    _connect(fluid_scale, "", fluid_uv, "B")
+    # Fluid Ninja Live RT_VelocityDensity: B is the fluid's density, A its slowly drying wet map
+    fluid_uv, fluid_mask = _ninja_uv(mat, wp_mask)
 
     fluid_sample = _make_expr(mat, unreal.MaterialExpressionTextureSampleParameter2D, -520, 640)
     fluid_sample.set_editor_property("parameter_name", "FluidVelocityDensityMap")
@@ -244,7 +378,15 @@ def build_master_material():
     wet_strength.set_editor_property("default_value", 0.75)
 
     wet_mask = _make_expr(mat, unreal.MaterialExpressionMultiply, -280, 640)
-    _connect(fluid_sample, "B", wet_mask, "A")
+    fluid_wet = _make_expr(mat, unreal.MaterialExpressionMax, -400, 640)
+    _connect(fluid_sample, "B", fluid_wet, "A")
+    _connect(fluid_sample, "A", fluid_wet, "B")
+    fluid_wet_clamped = _make_expr(mat, unreal.MaterialExpressionSaturate, -360, 700)
+    _connect(fluid_wet, "", fluid_wet_clamped, "")
+    fluid_wet_inside = _make_expr(mat, unreal.MaterialExpressionMultiply, -320, 760)
+    _connect(fluid_wet_clamped, "", fluid_wet_inside, "A")
+    _connect(fluid_mask, "", fluid_wet_inside, "B")
+    _connect(fluid_wet_inside, "", wet_mask, "A")
     _connect(wet_strength, "", wet_mask, "B")
 
     # Combine Fluid Ninja Live wetness with Ultra Dynamic Weather (MPC)
@@ -362,7 +504,11 @@ def build_master_material():
     _connect(bump, "", rough, "UVs")
 
     wet_rough_lerp = _make_expr(mat, unreal.MaterialExpressionLinearInterpolate, 80, 340)
-    _connect(rough, "R", wet_rough_lerp, "A")
+    rough_range = _make_expr(mat, unreal.MaterialExpressionLinearInterpolate, -60, 340)
+    _connect(_scalar(mat, "RoughnessMin", 0.0, -240, 300), "", rough_range, "A")
+    _connect(_scalar(mat, "RoughnessMax", 1.0, -240, 340), "", rough_range, "B")
+    _connect(_channel(mat, rough, "RoughnessChannel", -400, 480), "", rough_range, "Alpha")
+    _connect(rough_range, "", wet_rough_lerp, "A")
     _connect(wet_rough, "", wet_rough_lerp, "B")
     _connect(wet_clamp, "", wet_rough_lerp, "Alpha")
 
@@ -388,7 +534,7 @@ def build_master_material():
 
     final_ao = _make_expr(mat, unreal.MaterialExpressionLinearInterpolate, 80, 140)
     _connect(const_one, "", final_ao, "A")
-    _connect(ao, "R", final_ao, "B")
+    _connect(_channel(mat, ao, "AOChannel", -160, 220), "", final_ao, "B")
     _connect(ao_strength, "", final_ao, "Alpha")
 
     # Wire outputs
@@ -400,7 +546,7 @@ def build_master_material():
     # Recompile and save
     mat_lib.layout_material_expressions(mat)
     mat_lib.recompile_material(mat)
-    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    _save(mat)
     return mat
 
 
@@ -429,16 +575,23 @@ def create_voxel_material_instances(master_mat):
             ("NormalMap", spec["normal"]),
             ("RoughnessMap", spec["roughness"]),
             ("DisplacementMap", spec["displacement"]),
+            ("AOMap", spec.get("ao")),
         ):
             if asset_path:
                 tex = unreal.load_asset(asset_path)
-                if tex:
+                if not tex:
+                    raise RuntimeError(f"{name}: texture not found: {asset_path}")
+                else:
                     mat_lib.set_material_instance_texture_parameter_value(mi, param, tex)
 
         mat_lib.set_material_instance_scalar_parameter_value(mi, "TilingScale", spec["tiling"])
         mat_lib.set_material_instance_scalar_parameter_value(mi, "POMHeightRatio", spec["pom_height"])
+        for param, value in spec.get("scalars", {}).items():
+            mat_lib.set_material_instance_scalar_parameter_value(mi, param, value)
+        for param, value in spec.get("vectors", {}).items():
+            mat_lib.set_material_instance_vector_parameter_value(mi, param, unreal.LinearColor(*value, 0))
         mat_lib.update_material_instance(mi)
-        unreal.EditorAssetLibrary.save_loaded_asset(mi)
+        _save(mi)
         created_mis[spec["key"]] = mi
 
     return created_mis
@@ -495,7 +648,7 @@ def create_voxel_surface_assets(created_mis):
                     break
                 except Exception:
                     pass
-            unreal.EditorAssetLibrary.save_loaded_asset(st)
+            _save(st)
             created_sts.append(st)
             report["surface_types_created"].append(st_path)
 
@@ -513,7 +666,7 @@ def create_voxel_surface_assets(created_mis):
                     break
                 except Exception as exc:
                     report["notes"].append(f"Could not set {prop} on MegaMaterial: {exc}")
-            unreal.EditorAssetLibrary.save_loaded_asset(mm)
+            _save(mm)
             report["mega_material_created"] = mm_path
 
     return report
@@ -540,6 +693,7 @@ def inspect_udw_functions():
 
 
 def run():
+    import_seamless_textures()
     master = build_master_material()
     mis = create_voxel_material_instances(master)
     voxel_report = create_voxel_surface_assets(mis)

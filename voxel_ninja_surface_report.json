@@ -8,7 +8,13 @@
     "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_WastelandSand",
     "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_WastelandRoughSoil",
     "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_Sandstone",
-    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_GraniteRock"
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_GraniteRock",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_SandstoneGround",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_SandstoneGravel",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_ForestLeafLitter",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_ForestMoss",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_ForestDirt",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_ForestStones"
   ],
   "voxel": {
     "discovered_voxel_classes": [
@@ -35,7 +41,13 @@
       "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_WastelandSand",
       "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_WastelandRoughSoil",
       "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_Sandstone",
-      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_GraniteRock"
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_GraniteRock",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_SandstoneGround",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_SandstoneGravel",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_ForestLeafLitter",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_ForestMoss",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_ForestDirt",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_ForestStones"
     ],
     "mega_material_created": "/Game/Environment/TextureLibrary/VoxelSurfaces/VMM_ColossusEnv",
     "notes": []

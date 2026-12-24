@@ -197,7 +197,7 @@ def main():
              collar_radius_cm=part["collar_cm"], rest_height_cm=part["rest_cm"], sockets=[socket_def(s) for s in part["sockets"]],
              chain_bones=part["chain"], bend_profile=part["bend"], pole=part["pole"], stance_offset=part["stance"], stand_reach=part["reach"],
              ankle_height_cm=part["ankle_cm"], level_foot=part["level_foot"], curl_per_bone_degrees=part["curl"], flap_degrees=part["flap"],
-             features=part.get("features", {}), ability=part.get("ability", "None"), base_health=part.get("health", 0.0), base_stamina=part.get("stamina", 0.0),
+             features=part.get("features", {}), ability=part.get("ability", "None"), facing_pitch_degrees=part.get("facing", 0.0), base_health=part.get("health", 0.0), base_stamina=part.get("stamina", 0.0),
              panels=panels[part["id"]], streamlining=part["streamlining"], **part["moves"])
         if len(meshes[part["id"]]) > 1:
             asset.set_editor_property("mesh_right", meshes[part["id"]][1])
