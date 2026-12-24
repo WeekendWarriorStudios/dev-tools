@@ -1,0 +1,859 @@
+{
+  "total_mi_processed": 59,
+  "total_ghost_and_old_overrides_cleared": 761,
+  "total_verified_texture_bindings": 205,
+  "total_static_switches_enabled": 131,
+  "missing_from_manifest": [],
+  "details": [
+    {
+      "asset": "MI_Env_Meadow_Clovers_01_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Albedo.qlskx_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Normal.qlskx_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Opacity.qlskx_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Clovers_02_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Albedo.qlsjA_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Normal.qlsjA_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Opacity.qlsjA_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Dandelion_01_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Albedo.qlCc6_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Normal.qlCc6_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Opacity.qlCc6_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Grass_01_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Albedo.rbikD_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Normal.rbikD_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Opacity.rbikD_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Grass_02_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Albedo.rbjkK_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Normal.rbjkK_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Opacity.rbjkK_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Grass_03_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Albedo.qheqG_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Normal.qheqG_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Opacity.qheqG_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Grass_04_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Albedo.qheqG_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Normal.qheqG_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Opacity.qheqG_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Ground_Material_4K",
+      "parent": "MI_Mud1_WorldSpace",
+      "cleared_overrides": 10,
+      "bound_textures": {
+        "TileMap1": "/Game/MegascansMeadowPack/Showcase/Ground_Material/oilpg_4K_Albedo.oilpg_4K_Albedo",
+        "RoughnessMap": "/Game/MegascansMeadowPack/Showcase/Ground_Material/oilpg_4K_Roughness.oilpg_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Meadow_Leaf_Pile_01_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Albedo.omek3_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Normal.omek3_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Opacity.omek3_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Leaf_Pile_02_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Albedo.pjxvi_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Normal.pjxvi_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Opacity.pjxvi_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Leaf_Pile_03_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Albedo.pcojx_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Normal.pcojx_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Opacity.pcojx_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Tall_Grass_01_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Albedo.rbtic_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Normal.rbtic_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Opacity.rbtic_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Tall_Grass_02_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Albedo.rbtjS_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Normal.rbtjS_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Opacity.rbtjS_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Tall_Grass_03_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Albedo.rbkiP_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Normal.rbkiP_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Opacity.rbkiP_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Weed_01_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Albedo.rbjcX_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Normal.rbjcX_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Opacity.rbjcX_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Weed_02_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Albedo.qlgdp_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Normal.qlgdp_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Opacity.qlgdp_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Weed_03_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Albedo.qghrn_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Normal.qghrn_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Opacity.qghrn_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Meadow_Weed_04_4K",
+      "parent": "MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Albedo.rbkie_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Normal.rbkie_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Opacity.rbkie_4K_Opacity"
+      },
+      "enabled_switches": {}
+    },
+    {
+      "asset": "MI_Env_Wasteland_010_Granite_Rock_pdcgj_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Albedo.pdcgj_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Displacement.pdcgj_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Displacement.pdcgj_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Roughness.pdcgj_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_010_Soil_Clay_pjDvY0_4K",
+      "parent": "MI_Mud_SwampLands",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "2ndLayerAlbedo": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Albedo.pjDvY0_4K_Albedo",
+        "2ndLayerNormals": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Normal.pjDvY0_4K_Normal",
+        "TileMap1": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Displacement.pjDvY0_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Roughness.pjDvY0_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true,
+        "2ndLayerUseTexture": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_01_Rock_Sandstone_ogyvN_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Albedo.ogyvN_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Displacement.ogyvN_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Displacement.ogyvN_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Roughness.ogyvN_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_01_Soil_Dirt_pjEvh20_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Ash",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Albedo.pjEvh20_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Displacement.pjEvh20_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Displacement.pjEvh20_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Roughness.pjEvh20_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_01_Twigs_qhxjsD_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 12,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Albedo.qhxjsD_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Displacement.qhxjsD_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Displacement.qhxjsD_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Roughness.qhxjsD_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_02_Dry_Bark_Chips_pecwy_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_Albedo.pecwy_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_Displacement.pecwy_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_Displacement.pecwy_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_Roughness.pecwy_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_02_Soil_Clay_pjEm30_4K",
+      "parent": "MI_Mud_SwampLands",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "2ndLayerAlbedo": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Albedo.pjEm30_4K_Albedo",
+        "2ndLayerNormals": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Normal.pjEm30_4K_Normal",
+        "TileMap1": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Displacement.pjEm30_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Roughness.pjEm30_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true,
+        "2ndLayerUseTexture": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_02_Tree_Log_pcwqs_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_Albedo.pcwqs_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_Displacement.pcwqs_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_Displacement.pcwqs_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_Roughness.pcwqs_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_03_Dry_Branches_pdye3_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_Albedo.pdye3_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_Displacement.pdye3_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_Displacement.pdye3_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_Roughness.pdye3_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_03_Soil_Clay_pjDt40_4K",
+      "parent": "MI_Mud_SwampLands",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "2ndLayerAlbedo": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Albedo.pjDt40_4K_Albedo",
+        "2ndLayerNormals": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Normal.pjDt40_4K_Normal",
+        "TileMap1": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Displacement.pjDt40_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Roughness.pjDt40_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true,
+        "2ndLayerUseTexture": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_03_Tree_Branch_pbbaz_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_Albedo.pbbaz_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_Displacement.pbbaz_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_Displacement.pbbaz_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_Roughness.pbbaz_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_04_Soil_Mud_pkbch0_4K",
+      "parent": "MI_Mud1_WorldSpace",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "TileMap1": "/Game/Megascans_4k/Surface/04_Soil_Mud_pkbch0/pkbch0_4K_Displacement.pkbch0_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/04_Soil_Mud_pkbch0/pkbch0_4K_Roughness.pkbch0_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_04_Tree_Branch_pcssw_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_Albedo.pcssw_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_Displacement.pcssw_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_Displacement.pcssw_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_Roughness.pcssw_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_04_Wooden_Sticks_And_Twigs_phyml_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_Albedo.phyml_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_Displacement.phyml_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_Displacement.phyml_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_Roughness.phyml_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_05_Soil_Clay_pkbdj0_4K",
+      "parent": "MI_Mud_SwampLands",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "2ndLayerAlbedo": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Albedo.pkbdj0_4K_Albedo",
+        "2ndLayerNormals": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Normal.pkbdj0_4K_Normal",
+        "TileMap1": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Displacement.pkbdj0_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Roughness.pkbdj0_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true,
+        "2ndLayerUseTexture": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_05_Tree_Branch_pcyeE_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_Albedo.pcyeE_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_Displacement.pcyeE_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_Displacement.pcyeE_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_Roughness.pcyeE_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_05_Wooden_Sticks_And_Twigs_qhxmOD_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 12,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Albedo.qhxmOD_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Displacement.qhxmOD_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Displacement.qhxmOD_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Roughness.qhxmOD_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_06_Granite_Rocks_oheuu_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_Albedo.oheuu_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_Displacement.oheuu_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_Displacement.oheuu_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_Roughness.oheuu_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_06_Soil_Clay_pkbdj20_4K",
+      "parent": "MI_Mud_SwampLands",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "2ndLayerAlbedo": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Albedo.pkbdj20_4K_Albedo",
+        "2ndLayerNormals": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Normal.pkbdj20_4K_Normal",
+        "TileMap1": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Displacement.pkbdj20_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Roughness.pkbdj20_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true,
+        "2ndLayerUseTexture": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_06_Tree_Branch_Twig_pdseq_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_Albedo.pdseq_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_Displacement.pdseq_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_Displacement.pdseq_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_Roughness.pdseq_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_07_Dry_Root_pbpxR_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_Albedo.pbpxR_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_Displacement.pbpxR_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_Displacement.pbpxR_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_Roughness.pbpxR_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_07_Soil_Mud_pjEon20_4K",
+      "parent": "MI_Mud1_WorldSpace",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "TileMap1": "/Game/Megascans_4k/Surface/07_Soil_Mud_pjEon20/pjEon20_4K_Displacement.pjEon20_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/07_Soil_Mud_pjEon20/pjEon20_4K_Roughness.pjEon20_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_07_Wooden_Sticks_And_Twigs_ojDlND_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 12,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Albedo.ojDlND_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Displacement.ojDlND_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Displacement.ojDlND_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Roughness.ojDlND_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_08_Soil_Mud_pjEo50_4K",
+      "parent": "MI_Mud1_WorldSpace",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "TileMap1": "/Game/Megascans_4k/Surface/08_Soil_Mud_pjEo50/pjEo50_4K_Displacement.pjEo50_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/08_Soil_Mud_pjEo50/pjEo50_4K_Roughness.pjEo50_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_08_Tree_Branch_paFru_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_Albedo.paFru_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_Displacement.paFru_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_Displacement.paFru_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_Roughness.paFru_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_09_Muddy_Ground_pjDto20_4K",
+      "parent": "MI_Mud1_WorldSpace",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "TileMap1": "/Game/Megascans_4k/Surface/09_Muddy_Ground_pjDto20/pjDto20_4K_Displacement.pjDto20_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/09_Muddy_Ground_pjDto20/pjDto20_4K_Roughness.pjDto20_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_09_Tree_Branch_paEdj_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_Albedo.paEdj_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_Displacement.paEdj_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_Displacement.paEdj_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_Roughness.paEdj_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_11_Grey_Sandstone_ogAwj_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_Albedo.ogAwj_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_Displacement.ogAwj_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_Displacement.ogAwj_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_Roughness.ogAwj_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_11_Soil_Dirt_pjExP0_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Ash",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Albedo.pjExP0_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Displacement.pjExP0_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Displacement.pjExP0_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Roughness.pjExP0_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_12_Granite_Rock_ohlx3_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_Albedo.ohlx3_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_Displacement.ohlx3_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_Displacement.ohlx3_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_Roughness.ohlx3_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_12_Soil_Mud_pjEoR0_4K",
+      "parent": "MI_Mud1_WorldSpace",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "TileMap1": "/Game/Megascans_4k/Surface/12_Soil_Mud_pjEoR0/pjEoR0_4K_Displacement.pjEoR0_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/12_Soil_Mud_pjEoR0/pjEoR0_4K_Roughness.pjEoR0_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_13_Granite_Rocks_ohhaY_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_Albedo.ohhaY_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_Displacement.ohhaY_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_Displacement.ohhaY_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_Roughness.ohhaY_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_13_Soil_Sand_pkbgK20_4K",
+      "parent": "MI_Sand_Desert3",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "TileMap1": "/Game/Megascans_4k/Surface/13_Soil_Sand_pkbgK20/pkbgK20_4K_Displacement.pkbgK20_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/13_Soil_Sand_pkbgK20/pkbgK20_4K_Roughness.pkbgK20_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_14_Dead_Tree_Root_phyr1_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_Albedo.phyr1_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_Displacement.phyr1_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_Displacement.phyr1_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_Roughness.phyr1_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_14_Soil_Rough_pjEvh0_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Ash",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Albedo.pjEvh0_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Displacement.pjEvh0_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Displacement.pjEvh0_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Roughness.pjEvh0_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_15_Rocks_ohdbf_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_Albedo.ohdbf_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_Displacement.ohdbf_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_Displacement.ohdbf_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_Roughness.ohdbf_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_16_Bleached_Branch_paFrs_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_Albedo.paFrs_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_Displacement.paFrs_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_Displacement.paFrs_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_Roughness.paFrs_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_17_Tree_Branch_pbci2_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_Albedo.pbci2_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_Displacement.pbci2_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_Displacement.pbci2_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_Roughness.pbci2_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_18_Tree_Log_phyqK_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_Albedo.phyqK_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_Displacement.phyqK_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_Displacement.phyqK_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_Roughness.phyqK_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_19_Tree_Branch_pcsvQ_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_Albedo.pcsvQ_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_Displacement.pcsvQ_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_Displacement.pcsvQ_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_Roughness.pcsvQ_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    },
+    {
+      "asset": "MI_Env_Wasteland_20_Tree_Branch_pbbau_4K",
+      "parent": "MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "cleared_overrides": 13,
+      "bound_textures": {
+        "Texture": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_Albedo.pbbau_4K_Albedo",
+        "TileMap1": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_Displacement.pbbau_4K_Displacement",
+        "TileMap2": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_Displacement.pbbau_4K_Displacement",
+        "RoughnessMap": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_Roughness.pbbau_4K_Roughness"
+      },
+      "enabled_switches": {
+        "TilingInWorldSpace": true,
+        "ParallaxMapping": true,
+        "UseDedicatedTextureForRoughness": true
+      }
+    }
+  ]
+}

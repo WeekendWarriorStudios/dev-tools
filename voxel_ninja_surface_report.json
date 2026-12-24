@@ -1,0 +1,108 @@
+{
+  "master_material": "/Game/Environment/TextureLibrary/MasterMaterials/M_Env_VoxelNinjaSurface_POM",
+  "material_instances_created": [
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_MeadowTurf",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_WastelandMud",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_WastelandClay",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_WastelandDirt",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_WastelandSand",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_WastelandRoughSoil",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_Sandstone",
+    "/Game/Environment/TextureLibrary/VoxelSurfaces/Materials/MI_Voxel_GraniteRock"
+  ],
+  "voxel": {
+    "discovered_voxel_classes": [
+      "MaterialExpressionVoxelMegaMaterialInternalSwitch",
+      "MaterialExpressionVoxelMegaMaterialSwitch",
+      "VoxelHeightmapStampWeightmapSurfaceType",
+      "VoxelMegaMaterial",
+      "VoxelMegaMaterialGenerationType",
+      "VoxelMegaMaterialTarget",
+      "VoxelSmartSurfaceGraph",
+      "VoxelSmartSurfaceType",
+      "VoxelSmartSurfaceTypeGraph",
+      "VoxelSmartSurfaceTypeGraphFactory",
+      "VoxelSurfaceTypeAsset",
+      "VoxelSurfaceTypeGraph",
+      "VoxelSurfaceTypeInterface",
+      "VoxelSurfaceTypePicker"
+    ],
+    "surface_types_created": [
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_MeadowTurf",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_WastelandMud",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_WastelandClay",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_WastelandDirt",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_WastelandSand",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_WastelandRoughSoil",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_Sandstone",
+      "/Game/Environment/TextureLibrary/VoxelSurfaces/SurfaceTypes/VST_Env_GraniteRock"
+    ],
+    "mega_material_created": "/Game/Environment/TextureLibrary/VoxelSurfaces/VMM_ColossusEnv",
+    "notes": []
+  },
+  "udw_probe": {
+    "/Game/UltraDynamicSky/Materials/Weather/Surface_Weather_Effects": {
+      "class": "MaterialFunction"
+    },
+    "/Game/UltraDynamicSky/Materials/Weather/Dynamic_Landscape_Weather_Effects_V3": {
+      "class": "MaterialFunction"
+    },
+    "/Game/UltraDynamicSky/Materials/Weather/UltraDynamicWeather_Parameters": {
+      "class": "MaterialParameterCollection",
+      "scalar_params": [
+        "Wet",
+        "Raining",
+        "Dusty",
+        "Snowy",
+        "Wind Intensity",
+        "Wind Angle",
+        "Water Roughness",
+        "Dust or Snow",
+        "Cloud Main Layer Bottom Altitude",
+        "Tiling Ripples Scale",
+        "Water Level",
+        "Global Occlusion",
+        "Water Level Falloff",
+        "Fog",
+        "Cloud Coverage",
+        "DLWE_Base Wetness",
+        "Snow Depth",
+        "DLWE_Snow/Dust Texture Scale",
+        "Large Variation Scale",
+        "Puddle Coverage",
+        "DLWE Puddle Sharpness",
+        "Weather Uses Water Level",
+        "Tiling Ripples Framerate",
+        "Snow/Dust Wind Shift",
+        "Snow/Dust Interaction Depth",
+        "Time of Day",
+        "Snowing",
+        "Dbuffer Supported",
+        "Weather Particle Collision Channel",
+        "Sand/Dust",
+        "Last Frame Wind Intensity",
+        "DLWE_Parallax Sample Scale",
+        "Dust Depth",
+        "Global Temperature (C)"
+      ],
+      "vector_params": [
+        "Wind Force",
+        "Trails Render Target Mapping",
+        "Sun Vector",
+        "Moon Vector",
+        "Weather Mask Target Mapping",
+        "Ambient Fog Color",
+        "UDW Seasons",
+        "DLWE Cutoff/Falloff",
+        "WOV Target Mapping",
+        "Directional Occlusion",
+        "Snow Color",
+        "Dust Color",
+        "Lightning Color",
+        "Sparse Weather Occlusion Mapping",
+        "Kill Sphere Location and Radius",
+        "Water Level Target Mapping"
+      ]
+    }
+  }
+}

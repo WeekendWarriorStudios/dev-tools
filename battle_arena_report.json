@@ -1,0 +1,67 @@
+{
+  "level_path": "/Game/Environment/Maps/BattleArena",
+  "arena_diameter_m": 120.0,
+  "atmosphere": [
+    "Ultra_Dynamic_Sky",
+    "Ultra_Dynamic_Weather",
+    "ArenaCanyonMist_Fog"
+  ],
+  "voxel": {
+    "voxel_world_spawned": true,
+    "mega_material_assigned": true,
+    "voxel_world_class": "<class 'VoxelWorld'>"
+  },
+  "fluid_ninja_live": {
+    "spawned": true,
+    "label": "NinjaLive_ArenaFloor"
+  },
+  "creek": {
+    "water_body_river": true,
+    "water_zone": true,
+    "fallback_spline": false
+  },
+  "splines_and_pcg": {
+    "perimeter_spline": true,
+    "ravine_spline": true,
+    "pcg_graph": "/Game/Environment/PCG/PCG_BattleArena_Scatter",
+    "pcg_volume": true,
+    "pcgex_classes_found": 1630
+  },
+  "geometry": {
+    "rim_rocks_placed": 45,
+    "fallen_logs_placed": 6,
+    "interactable_boulders": 8,
+    "los_rock_features": 4,
+    "trees_placed": 24,
+    "distant_peaks_placed": 5,
+    "grass_clusters_placed": 50,
+    "player_starts": 2
+  },
+  "available_voxel_stamp_classes": [
+    "K2Node_GetVoxelHeightGraphParameter",
+    "K2Node_GetVoxelVolumeGraphParameter",
+    "K2Node_SetVoxelHeightGraphParameter",
+    "K2Node_SetVoxelVolumeGraphParameter",
+    "PCGManagedVoxelInstancedStampComponent",
+    "PCGVoxelStampSpawnerSettings",
+    "VoxelDeprecatedHeightStamp",
+    "VoxelDeprecatedVolumeStamp",
+    "VoxelHeightGraph",
+    "VoxelHeightGraphBlueprintLibrary",
+    "VoxelHeightGraphBlueprintLibrary_K2",
+    "VoxelHeightGraphFactory",
+    "VoxelHeightGraphInstancedStampRef",
+    "VoxelHeightGraphStampRef",
+    "VoxelHeightGraphStamp_K2",
+    "VoxelHeightInstancedStampRef",
+    "VoxelHeightSculptInstancedStampRef",
+    "VoxelHeightSculptStampRef",
+    "VoxelHeightSculptStamp_K2",
+    "VoxelHeightSplineInstancedStampRef",
+    "VoxelHeightSplineStampRef",
+    "VoxelHeightSplineStamp_K2",
+    "VoxelHeightStampRef",
+    "VoxelHeightStampToolkitGizmoActor",
+    "VoxelHeightStamp_Graph"
+  ]
+}

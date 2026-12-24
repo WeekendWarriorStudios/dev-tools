@@ -1,0 +1,1387 @@
+{
+  "schema_version": 1,
+  "library_root_ue": "/Game/Environment/TextureLibrary",
+  "detected_packs": {
+    "Wasteland": [
+      "Megascans_4k"
+    ],
+    "Meadow": [
+      "MegascansMeadowPack"
+    ]
+  },
+  "pending_packs": [],
+  "summary": {
+    "Meadow": {
+      "total_sets": 35,
+      "4K": 35,
+      "2K": 0,
+      "other": 0
+    },
+    "Wasteland": {
+      "total_sets": 42,
+      "4K": 41,
+      "2K": 0,
+      "other": 1
+    }
+  },
+  "total_texture_sets": 77,
+  "texture_sets": [
+    {
+      "id": "Billboard",
+      "name": "Clovers_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Clovers_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Clovers_01/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Clovers_01/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Clovers_01/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Clovers_01/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Clovers_01/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Clovers_01/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Clovers_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Clovers_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Clovers_02/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Clovers_02/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Clovers_02/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Clovers_02/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Clovers_02/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Clovers_02/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Dandelion_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Dandelion_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Grass_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_01/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Grass_01/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Grass_01/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_01/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_01/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_01/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Grass_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_02/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Grass_02/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Grass_02/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_02/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_02/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_02/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Grass_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_03/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Grass_03/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Grass_03/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_03/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_03/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_03/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Grass_04",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_04_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_04/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Grass_04/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Grass_04/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_04/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_04/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_04/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Leaf_Pile_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Leaf_Pile_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Leaf_Pile_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Leaf_Pile_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Leaf_Pile_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Leaf_Pile_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Tall_Grass_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Tall_Grass_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Tall_Grass_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Tall_Grass_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Tall_Grass_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Tall_Grass_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Weed_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_01/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Weed_01/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Weed_01/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_01/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_01/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_01/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Weed_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_02/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Weed_02/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Weed_02/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_02/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_02/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_02/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Weed_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_03/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Weed_03/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Weed_03/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_03/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_03/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_03/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "Billboard",
+      "name": "Weed_04",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Billboard",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_04_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_04/Textures/Billboard/Billboard_4K_Albedo.Billboard_4K_Albedo",
+        "AO": "/Game/MegascansMeadowPack/Weed_04/Textures/Billboard/Billboard_4K_AO.Billboard_4K_AO",
+        "Normal": "/Game/MegascansMeadowPack/Weed_04/Textures/Billboard/Billboard_4K_Normal.Billboard_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_04/Textures/Billboard/Billboard_4K_Opacity.Billboard_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_04/Textures/Billboard/Billboard_4K_Roughness.Billboard_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_04/Textures/Billboard/Billboard_4K_Translucency.Billboard_4K_Translucency"
+      }
+    },
+    {
+      "id": "qlskx",
+      "name": "Clovers_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Clovers_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Albedo.qlskx_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Normal.qlskx_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Opacity.qlskx_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Roughness.qlskx_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Clovers_01/Textures/Atlas/qlskx_4K_Translucency.qlskx_4K_Translucency"
+      }
+    },
+    {
+      "id": "qlsjA",
+      "name": "Clovers_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Clovers_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Albedo.qlsjA_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Normal.qlsjA_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Opacity.qlsjA_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Roughness.qlsjA_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Clovers_02/Textures/Atlas/qlsjA_4K_Translucency.qlsjA_4K_Translucency"
+      }
+    },
+    {
+      "id": "qlCc6",
+      "name": "Dandelion_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Dandelion_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Albedo.qlCc6_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Normal.qlCc6_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Opacity.qlCc6_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Roughness.qlCc6_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Dandelion_01/Textures/Atlas/qlCc6_4K_Translucency.qlCc6_4K_Translucency"
+      }
+    },
+    {
+      "id": "rbikD",
+      "name": "Grass_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Albedo.rbikD_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Normal.rbikD_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Opacity.rbikD_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Roughness.rbikD_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_01/Textures/Atlas/rbikD_4K_Translucency.rbikD_4K_Translucency"
+      }
+    },
+    {
+      "id": "rbjkK",
+      "name": "Grass_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Albedo.rbjkK_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Normal.rbjkK_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Opacity.rbjkK_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Roughness.rbjkK_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_02/Textures/Atlas/rbjkK_4K_Translucency.rbjkK_4K_Translucency"
+      }
+    },
+    {
+      "id": "qheqG",
+      "name": "Grass_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Albedo.qheqG_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Normal.qheqG_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Opacity.qheqG_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Roughness.qheqG_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_03/Textures/Atlas/qheqG_4K_Translucency.qheqG_4K_Translucency"
+      }
+    },
+    {
+      "id": "qheqG",
+      "name": "Grass_04",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Grass_04_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Albedo.qheqG_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Normal.qheqG_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Opacity.qheqG_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Roughness.qheqG_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Grass_04/Textures/Atlas/qheqG_4K_Translucency.qheqG_4K_Translucency"
+      }
+    },
+    {
+      "id": "omek3",
+      "name": "Leaf_Pile_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Leaf_Pile_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Albedo.omek3_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Normal.omek3_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Opacity.omek3_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Roughness.omek3_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Leaf_Pile_01/Textures/Atlas/omek3_4K_Translucency.omek3_4K_Translucency"
+      }
+    },
+    {
+      "id": "pjxvi",
+      "name": "Leaf_Pile_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Leaf_Pile_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Albedo.pjxvi_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Normal.pjxvi_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Opacity.pjxvi_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Roughness.pjxvi_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Leaf_Pile_02/Textures/Atlas/pjxvi_4K_Translucency.pjxvi_4K_Translucency"
+      }
+    },
+    {
+      "id": "pcojx",
+      "name": "Leaf_Pile_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Leaf_Pile_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Albedo.pcojx_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Normal.pcojx_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Opacity.pcojx_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Roughness.pcojx_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Leaf_Pile_03/Textures/Atlas/pcojx_4K_Translucency.pcojx_4K_Translucency"
+      }
+    },
+    {
+      "id": "rbtic",
+      "name": "Tall_Grass_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Tall_Grass_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Albedo.rbtic_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Normal.rbtic_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Opacity.rbtic_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Roughness.rbtic_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Tall_Grass_01/Textures/Atlas/rbtic_4K_Translucency.rbtic_4K_Translucency"
+      }
+    },
+    {
+      "id": "rbtjS",
+      "name": "Tall_Grass_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Tall_Grass_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Albedo.rbtjS_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Normal.rbtjS_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Opacity.rbtjS_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Roughness.rbtjS_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Tall_Grass_02/Textures/Atlas/rbtjS_4K_Translucency.rbtjS_4K_Translucency"
+      }
+    },
+    {
+      "id": "rbkiP",
+      "name": "Tall_Grass_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Tall_Grass_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Albedo.rbkiP_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Normal.rbkiP_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Opacity.rbkiP_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Roughness.rbkiP_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Tall_Grass_03/Textures/Atlas/rbkiP_4K_Translucency.rbkiP_4K_Translucency"
+      }
+    },
+    {
+      "id": "rbjcX",
+      "name": "Weed_01",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_01_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Albedo.rbjcX_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Normal.rbjcX_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Opacity.rbjcX_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Roughness.rbjcX_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_01/Textures/Atlas/rbjcX_4K_Translucency.rbjcX_4K_Translucency"
+      }
+    },
+    {
+      "id": "qlgdp",
+      "name": "Weed_02",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_02_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Albedo.qlgdp_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Normal.qlgdp_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Opacity.qlgdp_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Roughness.qlgdp_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_02/Textures/Atlas/qlgdp_4K_Translucency.qlgdp_4K_Translucency"
+      }
+    },
+    {
+      "id": "qghrn",
+      "name": "Weed_03",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_03_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Albedo.qghrn_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Normal.qghrn_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Opacity.qghrn_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Roughness.qghrn_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_03/Textures/Atlas/qghrn_4K_Translucency.qghrn_4K_Translucency"
+      }
+    },
+    {
+      "id": "rbkie",
+      "name": "Weed_04",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "FoliageAtlas",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Grass7_Pale_InputDirectlyDefined_WindMasked",
+      "target_mi_name": "MI_Env_Meadow_Weed_04_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Albedo.rbkie_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Normal.rbkie_4K_Normal",
+        "Opacity": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Opacity.rbkie_4K_Opacity",
+        "Roughness": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Roughness.rbkie_4K_Roughness",
+        "Translucency": "/Game/MegascansMeadowPack/Weed_04/Textures/Atlas/rbkie_4K_Translucency.rbkie_4K_Translucency"
+      }
+    },
+    {
+      "id": "oilpg",
+      "name": "Ground_Material",
+      "biome": "Meadow",
+      "pack_folder": "MegascansMeadowPack",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Mud1_WorldSpace",
+      "target_mi_name": "MI_Env_Meadow_Ground_Material_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Meadow",
+      "maps": {
+        "Albedo": "/Game/MegascansMeadowPack/Showcase/Ground_Material/oilpg_4K_Albedo.oilpg_4K_Albedo",
+        "Normal": "/Game/MegascansMeadowPack/Showcase/Ground_Material/oilpg_4K_Normal.oilpg_4K_Normal",
+        "Roughness": "/Game/MegascansMeadowPack/Showcase/Ground_Material/oilpg_4K_Roughness.oilpg_4K_Roughness"
+      }
+    },
+    {
+      "id": "pdcgj",
+      "name": "010_Granite_Rock_pdcgj",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_010_Granite_Rock_pdcgj_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Albedo.pdcgj_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Displacement.pdcgj_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_NormalLOD0.pdcgj_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/010_Granite_Rock_pdcgj/pdcgj_4K_Roughness.pdcgj_4K_Roughness"
+      }
+    },
+    {
+      "id": "ogyvN",
+      "name": "01_Rock_Sandstone_ogyvN",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_01_Rock_Sandstone_ogyvN_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Albedo.ogyvN_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Displacement.ogyvN_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_NormalLOD0.ogyvN_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/01_Rock_Sandstone_ogyvN/ogyvN_4K_Roughness.ogyvN_4K_Roughness"
+      }
+    },
+    {
+      "id": "pcwqs",
+      "name": "02_Tree_Log_pcwqs",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_02_Tree_Log_pcwqs_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_Albedo.pcwqs_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_Displacement.pcwqs_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_NormalLOD0.pcwqs_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/02_Tree_Log_pcwqs/pcwqs_4K_Roughness.pcwqs_4K_Roughness"
+      }
+    },
+    {
+      "id": "pbbaz",
+      "name": "03_Tree_Branch_pbbaz",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_03_Tree_Branch_pbbaz_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_Albedo.pbbaz_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_Displacement.pbbaz_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_NormalLOD0.pbbaz_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/03_Tree_Branch_pbbaz/pbbaz_4K_Roughness.pbbaz_4K_Roughness"
+      }
+    },
+    {
+      "id": "pcssw",
+      "name": "04_Tree_Branch_pcssw",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_04_Tree_Branch_pcssw_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_Albedo.pcssw_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_Displacement.pcssw_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_NormalLOD0.pcssw_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/04_Tree_Branch_pcssw/pcssw_4K_Roughness.pcssw_4K_Roughness"
+      }
+    },
+    {
+      "id": "pcyeE",
+      "name": "05_Tree_Branch_pcyeE",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_05_Tree_Branch_pcyeE_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_Albedo.pcyeE_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_Displacement.pcyeE_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_NormalLOD0.pcyeE_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/05_Tree_Branch_pcyeE/pcyeE_4K_Roughness.pcyeE_4K_Roughness"
+      }
+    },
+    {
+      "id": "oheuu",
+      "name": "06_Granite_Rocks_oheuu",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_06_Granite_Rocks_oheuu_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_Albedo.oheuu_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_Displacement.oheuu_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_NormalLOD0.oheuu_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/06_Granite_Rocks_oheuu/oheuu_4K_Roughness.oheuu_4K_Roughness"
+      }
+    },
+    {
+      "id": "pbpxR",
+      "name": "07_Dry_Root_pbpxR",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_07_Dry_Root_pbpxR_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_Albedo.pbpxR_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_Displacement.pbpxR_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_NormalLOD0.pbpxR_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/07_Dry_Root_pbpxR/pbpxR_4K_Roughness.pbpxR_4K_Roughness"
+      }
+    },
+    {
+      "id": "paFru",
+      "name": "08_Tree_Branch_paFru",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_08_Tree_Branch_paFru_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_Albedo.paFru_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_Displacement.paFru_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_NormalLOD0.paFru_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/08_Tree_Branch_paFru/paFru_4K_Roughness.paFru_4K_Roughness"
+      }
+    },
+    {
+      "id": "paEdj",
+      "name": "09_Tree_Branch_paEdj",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_09_Tree_Branch_paEdj_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_Albedo.paEdj_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_Displacement.paEdj_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_NormalLOD0.paEdj_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/09_Tree_Branch_paEdj/paEdj_4K_Roughness.paEdj_4K_Roughness"
+      }
+    },
+    {
+      "id": "ogAwj",
+      "name": "11_Grey_Sandstone_ogAwj",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_11_Grey_Sandstone_ogAwj_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_Albedo.ogAwj_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_Displacement.ogAwj_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_NormalLOD0.ogAwj_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/11_Grey_Sandstone_ogAwj/ogAwj_4K_Roughness.ogAwj_4K_Roughness"
+      }
+    },
+    {
+      "id": "ohlx3",
+      "name": "12_Granite_Rock_ohlx3",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_12_Granite_Rock_ohlx3_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_Albedo.ohlx3_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_Displacement.ohlx3_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_NormalLOD0.ohlx3_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/12_Granite_Rock_ohlx3/ohlx3_4K_Roughness.ohlx3_4K_Roughness"
+      }
+    },
+    {
+      "id": "ohhaY",
+      "name": "13_Granite_Rocks_ohhaY",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_13_Granite_Rocks_ohhaY_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_Albedo.ohhaY_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_Displacement.ohhaY_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_NormalLOD0.ohhaY_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/13_Granite_Rocks_ohhaY/ohhaY_4K_Roughness.ohhaY_4K_Roughness"
+      }
+    },
+    {
+      "id": "phyr1",
+      "name": "14_Dead_Tree_Root_phyr1",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_14_Dead_Tree_Root_phyr1_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_Albedo.phyr1_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_Displacement.phyr1_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_NormalLOD0.phyr1_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/14_Dead_Tree_Root_phyr1/phyr1_4K_Roughness.phyr1_4K_Roughness"
+      }
+    },
+    {
+      "id": "ohdbf",
+      "name": "15_Rocks_ohdbf",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_15_Rocks_ohdbf_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_Albedo.ohdbf_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_Displacement.ohdbf_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_NormalLOD0.ohdbf_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/15_Rocks_ohdbf/ohdbf_4K_Roughness.ohdbf_4K_Roughness"
+      }
+    },
+    {
+      "id": "paFrs",
+      "name": "16_Bleached_Branch_paFrs",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_16_Bleached_Branch_paFrs_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_Albedo.paFrs_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_Displacement.paFrs_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_NormalLOD0.paFrs_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/16_Bleached_Branch_paFrs/paFrs_4K_Roughness.paFrs_4K_Roughness"
+      }
+    },
+    {
+      "id": "pbci2",
+      "name": "17_Tree_Branch_pbci2",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_17_Tree_Branch_pbci2_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_Albedo.pbci2_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_Displacement.pbci2_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_NormalLOD0.pbci2_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/17_Tree_Branch_pbci2/pbci2_4K_Roughness.pbci2_4K_Roughness"
+      }
+    },
+    {
+      "id": "phyqK",
+      "name": "18_Tree_Log_phyqK",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_18_Tree_Log_phyqK_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_Albedo.phyqK_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_Displacement.phyqK_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_NormalLOD0.phyqK_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/18_Tree_Log_phyqK/phyqK_4K_Roughness.phyqK_4K_Roughness"
+      }
+    },
+    {
+      "id": "pcsvQ",
+      "name": "19_Tree_Branch_pcsvQ",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_19_Tree_Branch_pcsvQ_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_Albedo.pcsvQ_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_Displacement.pcsvQ_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_NormalLOD0.pcsvQ_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/19_Tree_Branch_pcsvQ/pcsvQ_4K_Roughness.pcsvQ_4K_Roughness"
+      }
+    },
+    {
+      "id": "pbbau",
+      "name": "20_Tree_Branch_pbbau",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "3DAsset",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_20_Tree_Branch_pbbau_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_Albedo.pbbau_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_Displacement.pbbau_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_NormalLOD0.pbbau_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/3D_Asset/20_Tree_Branch_pbbau/pbbau_4K_Roughness.pbbau_4K_Roughness"
+      }
+    },
+    {
+      "id": "qhxjsD",
+      "name": "01_Twigs_qhxjsD",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Scatter3D",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_01_Twigs_qhxjsD_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Albedo.qhxjsD_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Displacement.qhxjsD_4K_Displacement",
+        "Opacity": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Opacity.qhxjsD_4K_Opacity",
+        "Roughness": "/Game/Megascans_4k/Scatter_3D/01_Twigs_qhxjsD/qhxjsD_4K_Roughness.qhxjsD_4K_Roughness"
+      }
+    },
+    {
+      "id": "pecwy",
+      "name": "02_Dry_Bark_Chips_pecwy",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Scatter3D",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_02_Dry_Bark_Chips_pecwy_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_Albedo.pecwy_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_Displacement.pecwy_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_NormalLOD0.pecwy_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/Scatter_3D/02_Dry_Bark_Chips_pecwy/pecwy_4K_Roughness.pecwy_4K_Roughness"
+      }
+    },
+    {
+      "id": "pdye3",
+      "name": "03_Dry_Branches_pdye3",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Scatter3D",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_03_Dry_Branches_pdye3_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_Albedo.pdye3_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_Displacement.pdye3_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_NormalLOD0.pdye3_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/Scatter_3D/03_Dry_Branches_pdye3/pdye3_4K_Roughness.pdye3_4K_Roughness"
+      }
+    },
+    {
+      "id": "phyml",
+      "name": "04_Wooden_Sticks_And_Twigs_phyml",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Scatter3D",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_04_Wooden_Sticks_And_Twigs_phyml_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_Albedo.phyml_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_Displacement.phyml_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_NormalLOD0.phyml_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/Scatter_3D/04_Wooden_Sticks_And_Twigs_phyml/phyml_4K_Roughness.phyml_4K_Roughness"
+      }
+    },
+    {
+      "id": "qhxmOD",
+      "name": "05_Wooden_Sticks_And_Twigs_qhxmOD",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Scatter3D",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_05_Wooden_Sticks_And_Twigs_qhxmOD_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Albedo.qhxmOD_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Displacement.qhxmOD_4K_Displacement",
+        "Opacity": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Opacity.qhxmOD_4K_Opacity",
+        "Roughness": "/Game/Megascans_4k/Scatter_3D/05_Wooden_Sticks_And_Twigs_qhxmOD/qhxmOD_4K_Roughness.qhxmOD_4K_Roughness"
+      }
+    },
+    {
+      "id": "pdseq",
+      "name": "06_Tree_Branch_Twig_pdseq",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Scatter3D",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_06_Tree_Branch_Twig_pdseq_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_Albedo.pdseq_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_Displacement.pdseq_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_NormalLOD0.pdseq_4K_NormalLOD0",
+        "Roughness": "/Game/Megascans_4k/Scatter_3D/06_Tree_Branch_Twig_pdseq/pdseq_4K_Roughness.pdseq_4K_Roughness"
+      }
+    },
+    {
+      "id": "ojDlND",
+      "name": "07_Wooden_Sticks_And_Twigs_ojDlND",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Scatter3D",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Grainy",
+      "target_mi_name": "MI_Env_Wasteland_07_Wooden_Sticks_And_Twigs_ojDlND_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Albedo.ojDlND_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Displacement.ojDlND_4K_Displacement",
+        "Opacity": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Opacity.ojDlND_4K_Opacity",
+        "Roughness": "/Game/Megascans_4k/Scatter_3D/07_Wooden_Sticks_And_Twigs_ojDlND/ojDlND_4K_Roughness.ojDlND_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjDvY0",
+      "name": "010_Soil_Clay_pjDvY0",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Mud_SwampLands",
+      "target_mi_name": "MI_Env_Wasteland_010_Soil_Clay_pjDvY0_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Albedo.pjDvY0_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Displacement.pjDvY0_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Normal.pjDvY0_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/010_Soil_Clay_pjDvY0/pjDvY0_4K_Roughness.pjDvY0_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjEvh20",
+      "name": "01_Soil_Dirt_pjEvh20",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Ash",
+      "target_mi_name": "MI_Env_Wasteland_01_Soil_Dirt_pjEvh20_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Albedo.pjEvh20_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Displacement.pjEvh20_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Normal.pjEvh20_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/01_Soil_Dirt_pjEvh20/pjEvh20_4K_Roughness.pjEvh20_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjEm30",
+      "name": "02_Soil_Clay_pjEm30",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Mud_SwampLands",
+      "target_mi_name": "MI_Env_Wasteland_02_Soil_Clay_pjEm30_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Albedo.pjEm30_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Displacement.pjEm30_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Normal.pjEm30_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/02_Soil_Clay_pjEm30/pjEm30_4K_Roughness.pjEm30_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjDt40",
+      "name": "03_Soil_Clay_pjDt40",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Mud_SwampLands",
+      "target_mi_name": "MI_Env_Wasteland_03_Soil_Clay_pjDt40_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Albedo.pjDt40_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Displacement.pjDt40_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Normal.pjDt40_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/03_Soil_Clay_pjDt40/pjDt40_4K_Roughness.pjDt40_4K_Roughness"
+      }
+    },
+    {
+      "id": "pkbch0",
+      "name": "04_Soil_Mud_pkbch0",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Mud1_WorldSpace",
+      "target_mi_name": "MI_Env_Wasteland_04_Soil_Mud_pkbch0_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/04_Soil_Mud_pkbch0/pkbch0_4K_Albedo.pkbch0_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/04_Soil_Mud_pkbch0/pkbch0_4K_Displacement.pkbch0_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/04_Soil_Mud_pkbch0/pkbch0_4K_Normal.pkbch0_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/04_Soil_Mud_pkbch0/pkbch0_4K_Roughness.pkbch0_4K_Roughness"
+      }
+    },
+    {
+      "id": "pkbdj0",
+      "name": "05_Soil_Clay_pkbdj0",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Mud_SwampLands",
+      "target_mi_name": "MI_Env_Wasteland_05_Soil_Clay_pkbdj0_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Albedo.pkbdj0_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Displacement.pkbdj0_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Normal.pkbdj0_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/05_Soil_Clay_pkbdj0/pkbdj0_4K_Roughness.pkbdj0_4K_Roughness"
+      }
+    },
+    {
+      "id": "pkbdj20",
+      "name": "06_Soil_Clay_pkbdj20",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Mud_SwampLands",
+      "target_mi_name": "MI_Env_Wasteland_06_Soil_Clay_pkbdj20_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Albedo.pkbdj20_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Displacement.pkbdj20_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Normal.pkbdj20_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/06_Soil_Clay_pkbdj20/pkbdj20_4K_Roughness.pkbdj20_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjEon20",
+      "name": "07_Soil_Mud_pjEon20",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Mud1_WorldSpace",
+      "target_mi_name": "MI_Env_Wasteland_07_Soil_Mud_pjEon20_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/07_Soil_Mud_pjEon20/pjEon20_4K_Albedo.pjEon20_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/07_Soil_Mud_pjEon20/pjEon20_4K_Displacement.pjEon20_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/07_Soil_Mud_pjEon20/pjEon20_4K_Normal.pjEon20_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/07_Soil_Mud_pjEon20/pjEon20_4K_Roughness.pjEon20_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjEo50",
+      "name": "08_Soil_Mud_pjEo50",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Mud1_WorldSpace",
+      "target_mi_name": "MI_Env_Wasteland_08_Soil_Mud_pjEo50_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/08_Soil_Mud_pjEo50/pjEo50_4K_Albedo.pjEo50_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/08_Soil_Mud_pjEo50/pjEo50_4K_Displacement.pjEo50_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/08_Soil_Mud_pjEo50/pjEo50_4K_Normal.pjEo50_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/08_Soil_Mud_pjEo50/pjEo50_4K_Roughness.pjEo50_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjDto20",
+      "name": "09_Muddy_Ground_pjDto20",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Mud1_WorldSpace",
+      "target_mi_name": "MI_Env_Wasteland_09_Muddy_Ground_pjDto20_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/09_Muddy_Ground_pjDto20/pjDto20_4K_Albedo.pjDto20_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/09_Muddy_Ground_pjDto20/pjDto20_4K_Displacement.pjDto20_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/09_Muddy_Ground_pjDto20/pjDto20_4K_Normal.pjDto20_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/09_Muddy_Ground_pjDto20/pjDto20_4K_Roughness.pjDto20_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjExP0",
+      "name": "11_Soil_Dirt_pjExP0",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Ash",
+      "target_mi_name": "MI_Env_Wasteland_11_Soil_Dirt_pjExP0_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Albedo.pjExP0_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Displacement.pjExP0_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Normal.pjExP0_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/11_Soil_Dirt_pjExP0/pjExP0_4K_Roughness.pjExP0_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjEoR0",
+      "name": "12_Soil_Mud_pjEoR0",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Mud1_WorldSpace",
+      "target_mi_name": "MI_Env_Wasteland_12_Soil_Mud_pjEoR0_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/12_Soil_Mud_pjEoR0/pjEoR0_4K_Albedo.pjEoR0_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/12_Soil_Mud_pjEoR0/pjEoR0_4K_Displacement.pjEoR0_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/12_Soil_Mud_pjEoR0/pjEoR0_4K_Normal.pjEoR0_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/12_Soil_Mud_pjEoR0/pjEoR0_4K_Roughness.pjEoR0_4K_Roughness"
+      }
+    },
+    {
+      "id": "pkbgK20",
+      "name": "13_Soil_Sand_pkbgK20",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/Surface_Various/MI_Sand_Desert3",
+      "target_mi_name": "MI_Env_Wasteland_13_Soil_Sand_pkbgK20_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/13_Soil_Sand_pkbgK20/pkbgK20_4K_Albedo.pkbgK20_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/13_Soil_Sand_pkbgK20/pkbgK20_4K_Displacement.pkbgK20_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/13_Soil_Sand_pkbgK20/pkbgK20_4K_Normal.pkbgK20_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/13_Soil_Sand_pkbgK20/pkbgK20_4K_Roughness.pkbgK20_4K_Roughness"
+      }
+    },
+    {
+      "id": "pjEvh0",
+      "name": "14_Soil_Rough_pjEvh0",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "4K",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Ash",
+      "target_mi_name": "MI_Env_Wasteland_14_Soil_Rough_pjEvh0_4K",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Albedo": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Albedo.pjEvh0_4K_Albedo",
+        "Displacement": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Displacement.pjEvh0_4K_Displacement",
+        "Normal": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Normal.pjEvh0_4K_Normal",
+        "Roughness": "/Game/Megascans_4k/Surface/14_Soil_Rough_pjEvh0/pjEvh0_4K_Roughness.pjEvh0_4K_Roughness"
+      }
+    },
+    {
+      "id": "noise",
+      "name": "Master_Materials",
+      "biome": "Wasteland",
+      "pack_folder": "Megascans_4k",
+      "category": "Surface",
+      "resolution": "Unknown",
+      "ninja_template": "/Game/FluidNinjaLive/OutputMaterials/CompositeExamples_SURFACE/MI_Sand_Desert3Mountain_WetMapped_Ash",
+      "target_mi_name": "MI_Env_Wasteland_Master_Materials_Unknown",
+      "target_mi_folder": "/Game/Environment/TextureLibrary/MaterialInstances/Wasteland",
+      "maps": {
+        "Opacity": "/Game/Megascans_4k/Master_Materials/noise_mask.noise_mask",
+        "Normal": "/Game/Megascans_4k/Master_Materials/noise_normal.noise_normal"
+      }
+    }
+  ]
+}
