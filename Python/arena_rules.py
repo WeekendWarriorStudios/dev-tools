@@ -22,6 +22,7 @@ STOREY = 380              # roughly, for the drawings only
 SPAWN_CLEAR = 1900
 MIDDLE_CLEAR = 1400       # the first location and the first fight
 MIN_DESTRUCTIBLE = 20
+DLC = ("FrozenHarbour", "NeonRooftops", "CliffsideTemple")
 
 
 def both(item):
@@ -182,8 +183,9 @@ class Arena:
 
     def ini_line(self):
         e, metres = self.entry, 2 * self.half // 100
-        return ('+Maps=(MapId="%s",DisplayName="%s",Archetype="%s",Blurb="%s",SizeLabel="%d m x %d m",Size=%s,Theme=%s,Level="%s.%s")'
-                % (self.id, e["name"], e["archetype"], e["blurb"], metres, metres, self.size(), e["theme"], self.level(), self.id))
+        return ('+Maps=(MapId="%s",DisplayName="%s",Archetype="%s",Blurb="%s",SizeLabel="%d m x %d m",Size=%s,Theme=%s,Level="%s.%s",Preview="/Game/ColossusRising/UI/Maps/T_Map_%s.T_Map_%s"%s)'
+                % (self.id, e["name"], e["archetype"], e["blurb"], metres, metres, self.size(), e["theme"], self.level(), self.id,
+                   self.id, self.id, ",bDLC=True" if self.id in DLC else ""))
 
 
 # -- The nine arenas ------------------------------------------------------------------------------------------------------
