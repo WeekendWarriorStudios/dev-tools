@@ -16,10 +16,19 @@ import unreal
 
 ROOT = "/Game/ColossusRising/Titans/Simple"
 SHARED = ROOT + "/Shared"
-KIT = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt", "Titans", "_Kit", "Simple", "kit_manifest.json")
+KIT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "SourceArt", "Titans", "_Kit", "Simple", "kit_manifest.json")
 REBUILD = os.environ.get("TITAN_RIGS_REBUILD") == "1"
 # Skeletons without a chain in the kit take their turns on top of the clip.
 ON_TOP = {"SimpleHead": ["neck", "head"], "SimpleTorso": ["spine_01", "spine_02", "spine_03"]}
+
+QUATS = "TArray</Script/CoreUObject.Quat>"
+VECTOR = "/Script/CoreUObject.Vector"
+# How a graph node names the same types: C++ name and type object.
+NODE_TYPES = {
+    QUATS: ("TArray<FQuat>", unreal.load_object(None, "/Script/CoreUObject.Quat")),
+    VECTOR: ("FVector", unreal.load_object(None, VECTOR)),
+    "float": ("float", None),
+}
 
 assets = unreal.EditorAssetLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -32,7 +41,10 @@ def need(value, what):
 
 
 def tool(toolset, name, **args):
-    answer = json.loads(unreal.ToolsetRegistry.execute_tool("StudioMCPTools." + toolset, name, json.dumps(args)))
+    result = unreal.ToolsetRegistry.execute_tool("StudioMCPTools." + toolset, name, json.dumps(args))
+    if result.get_editor_property("error"):
+        raise RuntimeError("%s(%s): %s" % (name, args, result.get_editor_property("error")))
+    answer = json.loads(result.get_editor_property("value"))
     answer = answer.get("returnValue", answer)
     if not answer.get("bSuccess", False):
         raise RuntimeError("%s(%s): %s" % (name, args, json.dumps(answer)[:900]))
@@ -81,7 +93,7 @@ def control_rig(skeleton, chain, mesh, limb):
     rig = need(tools.create_asset(name, SHARED, unreal.ControlRigBlueprint, unreal.ControlRigBlueprintFactory()), name)
     need(rig.get_hierarchy_controller().import_bones_from_asset(mesh.get_path_name(), "None", True, False, False), name + " bones")
     rig.set_preview_mesh(mesh)
-    wanted = [("Turns", "TArray<FQuat>"), ("Weight", "float")] + ([("Goal", "FVector"), ("GoalWeight", "float")] if limb else [])
+    wanted = [("Turns", QUATS), ("Weight", "float")] + ([("Goal", VECTOR), ("GoalWeight", "float")] if limb else [])
     for variable, kind in wanted:
         need(str(rig.add_member_variable(variable, kind, True, False, "")) != "None", "%s variable %s" % (name, variable))
     graph = rig.get_controller()
@@ -97,7 +109,7 @@ def control_rig(skeleton, chain, mesh, limb):
         node = need(graph.add_unit_node_from_struct_path("/Script/ColossusRising.RigUnit_" + struct, "Execute", at(x, 0), title, False), "%s %s" % (name, struct))
         need(graph.set_pin_default_value(title + ".Items", items, True, False), "%s %s items" % (name, struct))
         for row, (pin, variable) in enumerate(inputs):
-            getter = need(graph.add_variable_node(variable, dict(wanted)[variable], None, True, "", at(x - 260, 220 + 90 * row), "Get" + variable), name + " " + variable)
+            getter = need(graph.add_variable_node(variable, *NODE_TYPES[dict(wanted)[variable]], True, "", at(x - 260, 220 + 90 * row), "Get" + variable), name + " " + variable)
             need(graph.add_link("%s.Value" % getter.get_name(), "%s.%s" % (title, pin), False), "%s link %s" % (name, pin))
         return node
 
@@ -137,7 +149,6 @@ def anim_blueprint(skeleton, rig, limb):
         tool("StudioMCPToolset", "ConnectBlueprintPins", BlueprintPath=path, GraphName=graph, FromNodeGuid=source, FromPinName=out, ToNodeGuid=target, ToPinName=into, bApply=True)
 
     info = tool("StudioMCPToolset", "InspectBlueprintGraphs", AssetPath=path, GraphName=graph, MaxNodes=50)
-    unreal.log("GRAPH " + json.dumps(info)[:1500])
     root = [n["nodeGuid"] for g in info["graphs"] for n in g["nodes"] if n["classPath"].endswith("AnimGraphNode_Root")][0]
     rest = node("/Script/AnimGraph.AnimGraphNode_LocalRefPose", -900)
     slot = node("/Script/AnimGraph.AnimGraphNode_Slot", -650, 'Node=(SlotName="DefaultSlot")')
