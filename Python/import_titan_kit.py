@@ -8,8 +8,12 @@ Set TITAN_ONLY=Scorpion,Ape to reimport the meshes of those body types only; dat
 
 import json
 import os
+import sys
 
 import unreal
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import limb_physics
 
 KIT = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt", "Titans", "_Kit", "Simple")
 ROOT = "/Game/ColossusRising/Titans"
@@ -137,6 +141,8 @@ def import_mesh(part, source, folder, side, refresh, colours):
     else:
         mesh.set_editor_property("materials", [
             unreal.SkeletalMaterial(slot_material(m, colours), m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
+        if part["skeleton"] != "SimpleTorso":
+            limb_physics.ensure(mesh)
     assets.save_loaded_asset(mesh)
     return mesh
 

@@ -18,8 +18,13 @@ Rerunning rebuilds both graphs in place; edit the layer tables here rather than 
 
 import math
 import random
+import sys
+from pathlib import Path
 
 import unreal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_terrain_rvt as terrain_rvt  # noqa: E402
 
 FOLDER = "/Game/Environment/PCG/Growth"
 COLLECTIONS = f"{FOLDER}/Collections"
@@ -49,6 +54,21 @@ def meshes(folder, *patterns):
     return hits
 
 
+def ground_blend(entry, name):
+    """Have PCGEx spawn this mesh with the materials that blend into the terrain (build_terrain_rvt.py)."""
+    slots = []
+    for index, material in terrain_rvt.blend_overrides(entry.get_editor_property("static_mesh"), name).items():
+        slot = unreal.PCGExMaterialOverrideEntry()
+        slot.set_editor_property("slot_index", index)
+        slot.set_editor_property("material", material)
+        slots.append(slot)
+    if slots:
+        variant = unreal.PCGExMaterialOverrideCollection()
+        variant.set_editor_property("overrides", slots)
+        entry.set_editor_property("material_variants", unreal.PCGExMaterialVariantsMode.MULTI)
+        entry.set_editor_property("material_override_variants_list", [variant])
+
+
 def collection(name, *groups):
     """A weighted PCGEx mesh collection. Each group is (weight of the whole group, mesh paths)."""
     path = f"{COLLECTIONS}/{name}"
@@ -59,6 +79,8 @@ def collection(name, *groups):
             entry = unreal.PCGExMeshCollectionEntry()
             entry.set_editor_property("static_mesh", unreal.load_asset(mesh))
             entry.set_editor_property("weight", max(1, round(100 * weight / len(paths))))
+            if name in terrain_rvt.PROFILES:
+                ground_blend(entry, name)
             entries.append(entry)
     asset.set_editor_property("entries", entries)
     asset.call_method("EDITOR_RebuildStagingData")
@@ -280,16 +302,21 @@ def plant(graph, targets, meshes_asset, scale, sink=(0, 0), upright=None, cull=0
     flat = unreal.PCGExJustificationDetails()
     for axis in "xyz":
         flat.set_editor_property(f"do_justify_{axis}", False)
+    blends = meshes_asset.get_name() in terrain_rvt.PROFILES
+    modes = unreal.PCGExStagingOutputMode
     pick = graph.node(unreal.PCGExAssetStagingSettings, f"pick from {meshes_asset.get_name()}", 2700, y, source_collection=source,
-                      selector_mode=unreal.PCGExSelectorMode.EXTERNAL, output_mode=unreal.PCGExStagingOutputMode.ATTRIBUTES, asset_path_attribute_name="AssetPath", scale_to_fit=fit, justification=flat)
+                      selector_mode=unreal.PCGExSelectorMode.EXTERNAL, output_mode=modes.COLLECTION_MAP if blends else modes.ATTRIBUTES, asset_path_attribute_name="AssetPath", scale_to_fit=fit, justification=flat)
     graph.link(vary, "Out", pick, "In")
     graph.link(graph.pick, "Selector", pick, "Selector")
     spawn = graph.node(unreal.PCGStaticMeshSpawnerSettings, "spawn", 3000, y)
     settings = spawn.get_settings()
-    settings.set_mesh_selector_type(unreal.PCGMeshSelectorByAttribute)
+    # PCGEx's own selector brings each entry's blended materials along; the plain one only knows the mesh.
+    settings.set_mesh_selector_type(unreal.PCGExMeshSelectorStaged if blends else unreal.PCGMeshSelectorByAttribute)
     choose = settings.get_editor_property("mesh_selector_parameters")
-    choose.set_editor_property("attribute_name", "AssetPath")
+    if not blends:
+        choose.set_editor_property("attribute_name", "AssetPath")
     look = choose.get_editor_property("template_descriptor")
+    # Voxel draws hilltops up to a metre low beyond about 65 m, so small things there would hover if they were drawn.
     look.set_editor_property("instance_start_cull_distance", int(cull * 0.8))
     look.set_editor_property("instance_end_cull_distance", int(cull))
     look.set_editor_property("cast_shadow", shadow)
@@ -301,6 +328,8 @@ def plant(graph, targets, meshes_asset, scale, sink=(0, 0), upright=None, cull=0
         look.set_editor_property("can_ever_affect_navigation", False)
     choose.set_editor_property("template_descriptor", look)
     graph.link(pick, "Out", spawn, "In")
+    if blends:
+        graph.link(pick, "Map", spawn, "Overrides")
 
 
 UP_AXIS = None  # set in run(): reads each point's own up direction
@@ -395,7 +424,7 @@ def build_desert():
     rocks = outcrops + boulders
     g.row = 3
     flakes = layer(g, "Slabs", 135, keep=(800, 0.36, 0.5, 107), avoid_ground=off_forest, near=(rocks, 850), far=(boulders, 110), prune=48)
-    plant(g, flakes, slabs, (0.4, 0.95), sink=(2, 8), cull=20000)
+    plant(g, flakes, slabs, (0.4, 0.95), sink=(2, 8), cull=11000)
     g.row = 4
     wash = layer(g, "Wash stones", 110, keep=(650, 0.45, 0.6, 109), avoid_ground=off_forest, on_ground={"SandstoneGravel": 0.45}, prune=24)
     plant(g, wash, stones, (0.35, 1.1), sink=(1, 5), cull=9000)
@@ -404,13 +433,13 @@ def build_desert():
     plant(g, shrubs, shrub, (1.2, 2.3), sink=(1, 6), upright=8, collision=False)
     g.row = 6
     young = layer(g, "Acacia seedlings", 85, keep=(500, 0.38, 0.5, 127), avoid_ground=loose, slope=22, near=(shrubs, 420), far=(shrubs, 70), prune=26)
-    plant(g, young, seedling, (0.6, 1.3), sink=(0, 3), upright=10, cull=14000)
+    plant(g, young, seedling, (0.6, 1.3), sink=(0, 3), upright=10, cull=8000)
     g.row = 7
     shelter = layer(g, "Sheltered annuals", 38, keep=(330, 0.42, 0.5, 131), avoid_ground=loose, near=(shrubs + boulders, 260), far=(boulders, 80))
     plant(g, shelter, annuals, (0.7, 1.5), sink=(0, 2), upright=10, cull=7000)
     g.row = 8
     dry = layer(g, "Dry tufts", 105, keep=(1100, 0.2, 0.35, 137), avoid_ground=loose, slope=24, far=(boulders, 90), prune=30)
-    plant(g, dry, tufts, (0.5, 1.15), sink=(1, 4), upright=9, cull=14000)
+    plant(g, dry, tufts, (0.5, 1.15), sink=(1, 4), upright=9, cull=8000)
     g.row = 9
     forbs = layer(g, "Open-ground forbs", 95, keep=(1500, 0.14, 0.4, 139), avoid_ground=loose, slope=24)
     plant(g, forbs, lone, (0.7, 1.4), sink=(0, 2), upright=8, cull=7000)
@@ -418,7 +447,22 @@ def build_desert():
     return g.asset
 
 
+def enable_instancing():
+    """The Sandstone pack's two parent materials ship without this flag. The editor covers for it, but a running game
+    then draws every scattered rock and plant in the grey default material."""
+    for name in ("Standard_MasterMaterial", "Foliage_MasterMaterial"):
+        path = f"/Game/Megascans_2K/Master_Materials/{name}"
+        material = unreal.load_asset(path)
+        if material.get_editor_property("used_with_instanced_static_meshes"):
+            continue
+        material.set_editor_property("used_with_instanced_static_meshes", True)
+        unreal.MaterialEditingLibrary.recompile_material(material)
+        if not unreal.EditorAssetLibrary.save_loaded_asset(material):
+            raise RuntimeError(f"could not save {path}")
+
+
 def run():
+    enable_instancing()
     global UP_AXIS
     UP_AXIS = selector("$Rotation.Up")
     for folder in (FOLDER, COLLECTIONS):

@@ -11,9 +11,13 @@ import hashlib
 import json
 import math
 import random
+import sys
 import time
 
 import unreal
+
+sys.path.insert(0, unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()) + "dev-tools/Python")
+import build_terrain_rvt as terrain_blend  # noqa: E402
 
 LEVEL = "/Game/ColossusRising/City/Maps/ParkArena"
 CITY = "/Game/ColossusRising/City"
@@ -30,6 +34,7 @@ BLOCK_X = (PARK[0] + WALK + ROAD, PARK[0] + WALK + ROAD + 5600)
 BLOCK_Y = (ROAD / 2, PARK[1])
 EDGE = (BLOCK_X[1] + ROAD, PARK[1] + WALK + ROAD)   # half size of the arena
 BAY = 600
+GROUND_CAPTURE = ((0, 0, 0), (28000, 28000, 4000))   # centre and size of the box in which meshes can blend with the ground
 
 # Material, tint, share of panels with windows, then the window: width, bottom, top (shares of the panel) and pane width.
 STYLES = {
@@ -217,6 +222,8 @@ def park_ground():
     mega = CITY + "/Materials/VMM_ParkArena"
     blend = unreal.load_asset(mega) if assets.does_asset_exist(mega) else assets.duplicate_asset(SURFACES + "VMM_ColossusEnv", mega)
     blend.set_editor_property("surface_types", [surface] + [unreal.load_asset(SURFACES + "SurfaceTypes/" + n) for n in ("VST_Env_WastelandSand", "VST_Env_WastelandMud")])
+    # Voxel draws this version of the ground into the textures that the tree trunks blend with.
+    blend.set_editor_property("NonNaniteMaterialType", unreal.VoxelMegaMaterialGenerationType.GENERATED)
     assets.save_loaded_asset(blend)
     return surface, blend
 
@@ -340,8 +347,11 @@ def build_park():
             continue
         if all(math.dist(p, q) > (900 if big else 480) for q in kept):
             plant(*p, big)
+    trees = []
     for i, (mesh, where) in enumerate(sorted(places.items())):
-        scatter("Trees_" + mesh.rsplit("_", 1)[0].split("Tree")[-1] + "_" + mesh[-1], "Park/Trees", mesh, where, tags=("ParkTree",))
+        trees.append(scatter("Trees_" + mesh.rsplit("_", 1)[0].split("Tree")[-1] + "_" + mesh[-1], "Park/Trees", mesh, where, tags=("ParkTree",)))
+    terrain_blend.setup_level(*GROUND_CAPTURE, folder="ParkArena/Park")
+    terrain_blend.blend_actors(trees)
     bounds = spawn(unreal.TriggerBox, "ParkBounds", "Park", (0, 0, 0), tags=("ParkBounds",))
     bounds.set_actor_enable_collision(False)
     bounds.get_component_by_class(unreal.BoxComponent).set_box_extent(V(PARK[0], PARK[1], 1500))

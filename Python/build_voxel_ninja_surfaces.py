@@ -6,10 +6,11 @@ Combines:
   - Parallax Occlusion / Height Offset driven by Megascans 4K Displacement
   - Dedicated Ambient Occlusion & Roughness control
   - Fluid Ninja Live RT_VelocityDensity wetness / darkening / roughness response
+  - Runtime virtual texture output, so meshes can blend into the ground (build_terrain_rvt.py)
 
 For the ground to react, the level's NinjaLive component needs RT_VelocityDensity set to FLUID_RT_PATH and
 SetInternalParamsToMaterialParamCollection set to NINJA_MPC_PATH, with the actor at scale 1 and its size in ExtentsXYZ.
-setup_ninja_actor() in build_growth_biomes.py does this. The ground reads the simulation's position and size from there.
+setup_ninja_actor() in build_growth_test_map.py does this. The ground reads the simulation's position and size from there.
 
 The sandstone ground textures are imported from SourceArt, where make_seamless_ground.py writes them.
 
@@ -161,7 +162,13 @@ def import_seamless_textures():
 
 
 def _make_expr(mat, cls, x, y):
-    return unreal.MaterialEditingLibrary.create_material_expression(mat, cls, x, y)
+    if isinstance(mat, unreal.MaterialFunction):
+        return unreal.MaterialEditingLibrary.create_material_expression_in_function(mat, cls, x, y)
+    node = unreal.MaterialEditingLibrary.create_material_expression(mat, cls, x, y)
+    if isinstance(node, unreal.MaterialExpressionTextureSample):
+        # Voxel merges every surface into one shader for the virtual textures, and a shader may use 32 samplers.
+        node.set_editor_property("sampler_source", unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS)
+    return node
 
 
 def _connect(src, src_pin, dst, dst_pin):
@@ -370,6 +377,7 @@ def build_master_material():
     fluid_sample = _make_expr(mat, unreal.MaterialExpressionTextureSampleParameter2D, -520, 640)
     fluid_sample.set_editor_property("parameter_name", "FluidVelocityDensityMap")
     fluid_sample.set_editor_property("texture", fluid_rt)
+    fluid_sample.set_editor_property("sampler_source", unreal.SamplerSourceMode.SSM_CLAMP_WORLD_GROUP_SETTINGS)
     fluid_sample.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
     _connect(fluid_uv, "", fluid_sample, "UVs")
 
@@ -543,6 +551,23 @@ def build_master_material():
     mat_lib.connect_material_property(final_rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
     mat_lib.connect_material_property(final_ao, "", unreal.MaterialProperty.MP_AMBIENT_OCCLUSION)
 
+    # Runtime virtual textures: what blended meshes read back (see build_terrain_rvt.py). Pages are cached, so this is the
+    # ground when dry and clear; the mesh material adds the current wetness, dust and snow to it itself.
+    capture = _make_expr(mat, unreal.MaterialExpressionRuntimeVirtualTextureOutput, 700, 900)
+    world_normal = _make_expr(mat, unreal.MaterialExpressionTransform, 500, 960)
+    world_normal.set_editor_property("transform_source_type", unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_TANGENT)
+    world_normal.set_editor_property("transform_type", unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+    _connect(normal, "RGB", world_normal, "")
+    height = _make_expr(mat, unreal.MaterialExpressionComponentMask, 500, 1060)
+    for channel in ("r", "g", "b", "a"):
+        height.set_editor_property(channel, channel == "b")
+    _connect(world_pos, "", height, "")
+    covered = _make_expr(mat, unreal.MaterialExpressionConstant, 500, 1140)
+    covered.set_editor_property("r", 1.0)
+    for source, pin in ((albedo_macro, "BaseColor"), (rough_range, "Roughness"), (world_normal, "Normal"), (height, "WorldHeight"), (covered, "Mask")):
+        if not mat_lib.connect_material_expressions(source, "", capture, pin):
+            raise RuntimeError(f"virtual texture output has no pin {pin}")
+
     # Recompile and save
     mat_lib.layout_material_expressions(mat)
     mat_lib.recompile_material(mat)
@@ -666,6 +691,9 @@ def create_voxel_surface_assets(created_mis):
                     break
                 except Exception as exc:
                     report["notes"].append(f"Could not set {prop} on MegaMaterial: {exc}")
+            # Voxel draws this version into the virtual textures that build_terrain_rvt.py reads. Its default is "custom", which
+            # with no material chosen draws a grey grid.
+            mm.set_editor_property("NonNaniteMaterialType", unreal.VoxelMegaMaterialGenerationType.GENERATED)
             _save(mm)
             report["mega_material_created"] = mm_path
 
@@ -714,4 +742,5 @@ def run():
     )
 
 
-run()
+if __name__ == "__main__":
+    run()

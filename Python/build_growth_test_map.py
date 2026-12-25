@@ -6,9 +6,13 @@ build_growth_biomes.py. This script only places the volumes: open the map and pr
 """
 
 import json
+import sys
 from pathlib import Path
 
 import unreal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_terrain_rvt as terrain_rvt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "SourceArt/Environment/GrowthTerrain"
@@ -77,10 +81,31 @@ def add_terrain(heightmaps):
         actor.get_component_by_class(unreal.VoxelStampComponent).set_stamp(stamp)
 
 
+def hidden_plane_material():
+    path = "/Game/Environment/TextureLibrary/MasterMaterials/M_Env_NinjaPlaneHidden"
+    if assets.does_asset_exist(path):
+        return unreal.load_asset(path)
+    material = tools.create_asset(path.rsplit("/", 1)[1], path.rsplit("/", 1)[0], unreal.Material, unreal.MaterialFactoryNew())
+    material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    material.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    material.set_editor_property("used_with_niagara_mesh_particles", True)  # Ninja draws the plane with Niagara
+    opacity = unreal.MaterialEditingLibrary.create_material_expression(material, unreal.MaterialExpressionConstant, -300, 0)
+    opacity.set_editor_property("r", 0.0)
+    unreal.MaterialEditingLibrary.connect_material_property(opacity, "", unreal.MaterialProperty.MP_OPACITY)
+    unreal.MaterialEditingLibrary.recompile_material(material)
+    if not assets.save_loaded_asset(material):
+        raise RuntimeError("could not save " + path)
+    return material
+
+
 def setup_ninja_actor(actor, size_m, height_m=16, resolution=1024):
     """Connect a NinjaLive actor to the ground material: it reads the simulation from this render target and its position
     and size from this parameter collection. Size goes in ExtentsXYZ, never in the actor's scale. Only objects inside the
-    interaction volume stir the fluid, and that volume is 5 m wide unless it is set here as well."""
+    interaction volume stir the fluid, and that volume is 5 m wide unless it is set here as well. Pawns stir it with the
+    bones of their skeletal mesh; a plain shape has to be a dynamic or physics object.
+
+    By default Ninja draws its simulation plane as a red debug sheet in game. A transparent material hides it, and still
+    counts as visible, so the simulation keeps pausing only when it is out of view."""
     actor.set_actor_scale3d(unreal.Vector(1, 1, 1))
     component = next(c for c in actor.get_components_by_class(unreal.ActorComponent) if "NinjaLiveComponent" in c.get_class().get_name())
     for name, value in (
@@ -88,6 +113,7 @@ def setup_ninja_actor(actor, size_m, height_m=16, resolution=1024):
         ("EnableOutputVelocityDensity", True),
         ("SetInternalParamsToMaterialParamCollection", unreal.load_asset("/Game/FluidNinjaLive/OutputMaterials/MP_NinjaMaterialParamCollection01")),
         ("ExtentsXYZ", unreal.Vector(size_m, size_m, height_m)),
+        ("PrimaryOutputMaterials", [hidden_plane_material()]),
         ("ResolutionX", resolution),
         ("ResolutionY", resolution),
     ):
@@ -143,14 +169,16 @@ def run():
     else:
         levels.new_level(MAP)
     add_terrain(heightmaps)
+    terrain_rvt.setup_level((0, 0, 1500), (51200, 51200, 10000))
     add_light()
     spawn(unreal.PlayerStart, "PlayerStart", (-9500, 0, 300))
     # A plain flying camera when you press Play, instead of the match flow.
     unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_world_settings().set_editor_property("default_game_mode", unreal.GameModeBase)
     ninja = spawn(unreal.load_object(None, "/Game/FluidNinjaLive/NinjaLive.NinjaLive_C"), "StreamFluid", (-9500, 0, -150), folder="Fluid")
     setup_ninja_actor(ninja, 100.0)
-    add_growth("ForestGrowth", "PCG_Growth_BroadleafForest", -254, 12, -254, 254, 11)
-    add_growth("DesertGrowth", "PCG_Growth_SandstoneDesert", -12, 254, -254, 254, 23)
+    # The terrain tapers off 2 to 4 m inside its 256 m border, so growth stops short of it.
+    add_growth("ForestGrowth", "PCG_Growth_BroadleafForest", -244, 12, -244, 244, 11)
+    add_growth("DesertGrowth", "PCG_Growth_SandstoneDesert", -12, 244, -244, 244, 23)
     levels.save_current_level()
     unreal.log_warning(f"GrowthTest: saved {MAP} with {len(actors.get_all_level_actors())} actors")
 

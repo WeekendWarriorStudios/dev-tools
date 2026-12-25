@@ -20,6 +20,7 @@
     "discovered_voxel_classes": [
       "MaterialExpressionVoxelMegaMaterialInternalSwitch",
       "MaterialExpressionVoxelMegaMaterialSwitch",
+      "StudioMCPVoxelMegaMaterialReport",
       "VoxelHeightmapStampWeightmapSurfaceType",
       "VoxelMegaMaterial",
       "VoxelMegaMaterialGenerationType",
