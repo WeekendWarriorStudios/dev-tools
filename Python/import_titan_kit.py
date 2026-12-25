@@ -1,6 +1,6 @@
-"""Imports the simple modular titan kit and builds its part assets and library.
+"""Imports the base-body modular titan kit and builds its part assets and library.
 
-Reads SourceArt/Titans/_Kit/Simple/kit_manifest.json (made by simple_export.py). Run with the editor closed:
+Reads SourceArt/Titans/_Kit/Base/kit_manifest.json (made by base_export.py). Run with the editor closed:
     UnrealEditor-Cmd.exe "<ColossusRising.uproject>" -run=pythonscript -script="<this file>" -unattended -nosplash -nosound
 Safe to run again: meshes are reimported in place and data assets are refilled.
 Set TITAN_ONLY=Scorpion,Ape to reimport the meshes of those body types only; data assets are always rebuilt.
@@ -15,9 +15,9 @@ import unreal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import limb_physics
 
-KIT = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt", "Titans", "_Kit", "Simple")
+KIT = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()), "SourceArt", "Titans", "_Kit", "Base")
 ROOT = "/Game/ColossusRising/Titans"
-DEST = ROOT + "/Simple"
+DEST = ROOT + "/Base"
 FAMILY = {
     "Torso": unreal.ColossusNodeFamily.TORSO,
     "Head": unreal.ColossusNodeFamily.HEAD,
@@ -61,22 +61,24 @@ def data_asset(name, folder, cls):
 
 
 def master_material():
-    """Plain colour, with a glow for eyes."""
-    mat = make("M_TitanSimple", DEST + "/Shared", unreal.Material, unreal.MaterialFactoryNew())
+    """Plain colour, metal or matte, with a glow for eyes."""
+    mat = make("M_TitanBase", DEST + "/Shared", unreal.Material, unreal.MaterialFactoryNew())
     mel.delete_all_material_expressions(mat)
     colour = mel.create_material_expression(mat, unreal.MaterialExpressionVectorParameter, -500, 0)
     fill(colour, parameter_name="Color", default_value=unreal.LinearColor(0.2, 0.2, 0.2, 1.0))
     rough = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -500, 250)
     fill(rough, parameter_name="Roughness", default_value=0.5)
+    metal = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -500, 450)
+    fill(metal, parameter_name="Metallic", default_value=0.0)
     glow = mel.create_material_expression(mat, unreal.MaterialExpressionScalarParameter, -500, 350)
     fill(glow, parameter_name="Glow", default_value=0.0)
     light = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -250, 300)
     mel.connect_material_expressions(colour, "", light, "A")
     mel.connect_material_expressions(glow, "", light, "B")
     prop = unreal.MaterialProperty
-    for node, target in ((colour, prop.MP_BASE_COLOR), (rough, prop.MP_ROUGHNESS), (light, prop.MP_EMISSIVE_COLOR)):
+    for node, target in ((colour, prop.MP_BASE_COLOR), (rough, prop.MP_ROUGHNESS), (metal, prop.MP_METALLIC), (light, prop.MP_EMISSIVE_COLOR)):
         if not mel.connect_material_property(node, "", target):
-            raise RuntimeError("M_TitanSimple: could not connect " + str(target))
+            raise RuntimeError("M_TitanBase: could not connect " + str(target))
     mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH)
     mel.recompile_material(mat)
     assets.save_loaded_asset(mat)
@@ -84,14 +86,17 @@ def master_material():
 
 
 def colour_instances(body, colours, master):
-    """One material per slot name, shared by every part of the body type."""
+    """One material per slot name, shared by every part of the body type. Mechs are metal, organics are not."""
     out = {}
+    mech = body.startswith("Mech")
     for slot in ("Body", "Accent", "Eye"):
         instance = make("MI_%s_%s" % (body, slot), "%s/%s" % (DEST, body), unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
         mel.set_material_instance_parent(instance, master)
         red, green, blue = colours[slot.lower()]
         mel.set_material_instance_vector_parameter_value(instance, "Color", unreal.LinearColor(red, green, blue, 1.0))
-        mel.set_material_instance_scalar_parameter_value(instance, "Glow", 6.0 if slot == "Eye" else 0.0)
+        mel.set_material_instance_scalar_parameter_value(instance, "Glow", (6.0 if mech else 1.5) if slot == "Eye" else 0.0)
+        mel.set_material_instance_scalar_parameter_value(instance, "Metallic", 1.0 if mech and slot != "Eye" else 0.0)
+        mel.set_material_instance_scalar_parameter_value(instance, "Roughness", 0.36 if mech else 0.72)
         mel.update_material_instance(instance)
         assets.save_loaded_asset(instance)
         out[slot] = instance
@@ -141,8 +146,11 @@ def import_mesh(part, source, folder, side, refresh, colours):
     else:
         mesh.set_editor_property("materials", [
             unreal.SkeletalMaterial(slot_material(m, colours), m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
-        if part["skeleton"] != "SimpleTorso":
+        if part["family"] != "Torso":
             limb_physics.ensure(mesh)
+        else:
+            # A trunk never tumbles on its own, and the importer's unsaved body would dangle.
+            mesh.set_editor_property("physics_asset", None)
     assets.save_loaded_asset(mesh)
     return mesh
 

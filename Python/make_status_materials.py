@@ -5,7 +5,7 @@ Safe to run again. UColossusStatusLookComponent drives the parameters.
 
 import unreal
 
-FOLDER = "/Game/ColossusRising/Titans/Simple/Shared"
+FOLDER = "/Game/ColossusRising/Titans/Base/Shared"
 mel = unreal.MaterialEditingLibrary
 assets = unreal.EditorAssetLibrary
 prop = unreal.MaterialProperty

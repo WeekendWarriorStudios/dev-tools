@@ -1,4 +1,4 @@
-"""Makes the hybrid animation setup of the simple titan kit: an IK Rig, a Control Rig and an Animation Blueprint for each limb skeleton.
+"""Makes the hybrid animation setup of the base titan kit: an IK Rig, a Control Rig and an Animation Blueprint for each limb skeleton.
 
 The Animation Blueprint plays authored clips in DefaultSlot. Its Control Rig puts the pose of the gait back where no clip plays,
 keeps planted feet and gripping hands on their goal under a clip, and adds look-at (heads) and recoil (torsos) on top.
@@ -14,12 +14,13 @@ import os
 
 import unreal
 
-ROOT = "/Game/ColossusRising/Titans/Simple"
+ROOT = "/Game/ColossusRising/Titans/Base"
 SHARED = ROOT + "/Shared"
-KIT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "SourceArt", "Titans", "_Kit", "Simple", "kit_manifest.json")
+KIT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "SourceArt", "Titans", "_Kit", "Base", "kit_manifest.json")
 REBUILD = os.environ.get("TITAN_RIGS_REBUILD") == "1"
 # Skeletons without a chain in the kit take their turns on top of the clip.
-ON_TOP = {"SimpleHead": ["neck", "head"], "SimpleTorso": ["spine_01", "spine_02", "spine_03"]}
+SPINE = ["spine_01", "spine_02", "spine_03"]
+ON_TOP = {"BaseHead": ["neck", "head"], **{"BaseTorso" + plan: SPINE for plan in ("Upright", "Quad", "Bird", "Low", "Mantis")}}
 
 QUATS = "TArray</Script/CoreUObject.Quat>"
 VECTOR = "/Script/CoreUObject.Vector"
@@ -76,7 +77,7 @@ def ik_rig(skeleton, chain, mesh, limb):
         need(solver >= 0, name + " solver")
         need(controller.set_start_bone("root", solver), name + " start bone")
         need(controller.connect_goal_to_solver(goal, solver), name + " goal")
-    if skeleton == "SimpleWing":
+    if skeleton in ("BaseWing", "BaseElytra"):
         controller.add_retarget_chain("Arm", chain[0], chain[1], "")
         for finger in chain[2:]:
             controller.add_retarget_chain("Finger_" + finger, finger, finger, "")

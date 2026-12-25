@@ -1,4 +1,4 @@
-"""Gives every limb, head, tail and wing of the simple kit a physics body, so that a part that is torn off can tumble.
+"""Gives every limb, head, tail and wing of the base kit a physics body, so that a part that is torn off can tumble.
 The FBX importer does not make them. Run with the editor closed, alone:
     UnrealEditor-Cmd.exe "<ColossusRising.uproject>" -run=pythonscript -script="<this file>" -unattended -nosplash -nosound
 Safe to run again: parts that have one are skipped. import_titan_kit.py calls ensure() for new parts.
@@ -6,13 +6,17 @@ Safe to run again: parts that have one are skipped. import_titan_kit.py calls en
 
 import unreal
 
-FOLDER = "/Game/ColossusRising/Titans/Simple"
+FOLDER = "/Game/ColossusRising/Titans/Base"
 assets = unreal.EditorAssetLibrary
 
 
 def ensure(mesh):
     """True if a body was made."""
-    if mesh.get_editor_property("physics_asset"):
+    current = mesh.get_editor_property("physics_asset")
+    if current:
+        # A fresh import makes one in memory only. Without this the saved mesh points at nothing.
+        if not assets.save_loaded_asset(current):
+            raise RuntimeError("Could not save the physics body of " + mesh.get_name())
         return False
     path = mesh.get_path_name().split(".")[0] + "_PhysicsAsset"
     if assets.does_asset_exist(path):

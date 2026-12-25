@@ -120,7 +120,7 @@ def build_airfield(layout, meshes):
 
     buildings = (
         ("Terminal", "Terminal", (-6000, 23500, 0), True),
-        ("Hangar", "Hangar", (-20000, 3000, 0), True),
+        ("Hangar", "Hangar", (-20000, 3000, 0), False),  # Hollow: nobody can stand on it.
         ("ControlTower", "ControlTower", (13500, -2500, 0), True),
         ("ParkingGarage", "ParkingGarage", (12000, 20500, 0), True),
         ("FuelFarm", "FuelFarm", (-22500, 14500, 0), False),
