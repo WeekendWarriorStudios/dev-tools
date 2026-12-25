@@ -188,6 +188,17 @@ def build_nature(plans):
         scatter("Rubble%02d" % i, "Rubble", mesh, where, tags=("RuinRubble",))
 
 
+def build_far_ground():
+    """Ground out to the horizon, so that no sky shows below the trees. It lies under bedrock, where nobody can dig to it."""
+    far = spawn(unreal.StaticMeshActor, "FarGround", "Forest", (0, 0, -1100))
+    part = far.static_mesh_component
+    part.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane"))
+    part.set_material(0, look("MI_Ruin_far_ground", "M_BuildingConcrete", (0.035, 0.05, 0.02)))
+    part.set_collision_profile_name("NoCollision")
+    part.set_editor_property("cast_shadow", False)
+    far.set_actor_scale3d(V(10000, 10000, 1))
+
+
 def build_sky():
     sun = spawn(unreal.DirectionalLight, "Sun", "Sky", (0, 0, 5000), (0, -24, -118))
     sun.light_component.set_mobility(unreal.ComponentMobility.MOVABLE)
@@ -281,6 +292,7 @@ def main():
             actors.destroy_actor(actor)
     build_ground()
     build_nature(plans)
+    build_far_ground()
     build_sky()
     unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_world_settings().set_editor_property("default_game_mode", unreal.ColossusTitanTestGameMode)
     graph = ruin_graph()

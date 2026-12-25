@@ -2,6 +2,8 @@
 
     UnrealEditor-Cmd.exe "<ColossusRising.uproject>" -run=pythonscript -script="<this file>" -unattended -nosplash -nosound
 TRANSPORT_KITS sets the library folder. TRANSPORT_REFRESH=1 imports meshes again that are already there.
+TRANSPORT_SHARD="0/4" takes every fourth mesh, to run four at once. The materials must be there already: run once without it first.
+TRANSPORT_ONLY="/Vehicles/" then takes only folders that contain it.
 Materials: transport_kit_materials.json holds the colours read out of the kits' .blend files, because Blender's
 procedural materials do not travel through FBX. TrainKit_v2 also has baked textures, and those are used.
 Left out on purpose: room-sized interiors and hand props (a titan is 12 m tall), loose vehicle components, skinned copies
@@ -16,6 +18,8 @@ import unreal
 
 KITS = os.environ.get("TRANSPORT_KITS", r"C:\Users\pruss\My Drive\BlenderAssets\TransportationKits")
 REFRESH = os.environ.get("TRANSPORT_REFRESH") == "1"
+SHARD = os.environ.get("TRANSPORT_SHARD")
+ONLY = os.environ.get("TRANSPORT_ONLY", "")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = "/Game/ColossusRising/Kits"
 SKIP_AIRPORT = {"Cabin", "Retail", "CheckIn", "Luggage", "BOH", "Interior", "Staff", "Security", "Seating", "Furniture", "Baggage"}
@@ -81,6 +85,7 @@ def master(name, glass=False, textured=False):
     if glass:
         fill(mat, blend_mode=unreal.BlendMode.BLEND_TRANSLUCENT, translucency_lighting_mode=unreal.TranslucencyLightingMode.TLM_SURFACE)
         wire(scalar(mat, "Opacity", 0.4, 600), "", prop.MP_OPACITY)
+    mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_GEOMETRY_COLLECTIONS)  # Every piece is broken into one.
     mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_SKELETAL_MESH)
     mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_SPLINE_MESH)
     mel.set_base_material_usage(mat, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
@@ -156,42 +161,51 @@ def build_materials(slots):
     return out
 
 
-def options(skeletal, nanite):
+def options(skeletal, nanite, metres):
     ui = unreal.FbxImportUI()
     kind = unreal.FBXImportType.FBXIT_SKELETAL_MESH if skeletal else unreal.FBXImportType.FBXIT_STATIC_MESH
     fill(ui, import_mesh=True, import_as_skeletal=skeletal, import_animations=False, import_materials=False, import_textures=False,
-         create_physics_asset=skeletal, mesh_type_to_import=kind)
+         create_physics_asset=skeletal, mesh_type_to_import=kind, automated_import_should_detect_type=False)
     if not skeletal:
+        # The train kit is written in metres; the others already come in at the right size.
+        fill(ui.static_mesh_import_data, convert_scene_unit=metres)
         fill(ui.static_mesh_import_data, combine_meshes=True, auto_generate_collision=True, build_nanite=nanite,
              normal_import_method=unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
     return ui
 
 
-def slot_key(entry, materials):
+def slot_key(entry, materials, mats):
     name = str(entry.get_editor_property("material_slot_name"))
     if name in materials:
         return name
     base = name.rsplit("_", 1)[0]  # Unreal numbers a repeated name.
-    return base if base in materials else None
+    if base in materials:
+        return base
+    # Vehicle bodies carry the plain paint slot. The manifest knows the colour.
+    return next((m for m in list(mats) + sorted(materials) if m.startswith(name + "_") and m in materials), None)
 
 
-def import_mesh(source, folder, name, skeletal, materials, clear):
+def import_mesh(source, folder, name, skeletal, materials, mats):
+    clear = any("Glass" in m for m in mats)
     path = folder + "/" + name
+    wanted = unreal.SkeletalMesh if skeletal else unreal.StaticMesh
+    if assets.does_asset_exist(path) and not isinstance(unreal.load_asset(path), wanted):
+        assets.delete_asset(path)  # An earlier run took the kind from the file instead of from here.
     if REFRESH or not assets.does_asset_exist(path):
         tools.import_asset_tasks([fill(unreal.AssetImportTask(), filename=source, destination_path=folder, destination_name=name, automated=True,
-                                       replace_existing=True, save=False, options=options(skeletal, not clear))])
+                                       replace_existing=True, save=False, options=options(skeletal, not clear, "/Train/" in folder))])
     mesh = unreal.load_asset(path)
-    if not mesh:
+    if not isinstance(mesh, wanted):
         return "import failed"
     unknown = []
     if skeletal:
         slots = mesh.get_editor_property("materials")
-        keys = [slot_key(s, materials) for s in slots]
+        keys = [slot_key(s, materials, mats) for s in slots]
         mesh.set_editor_property("materials", [unreal.SkeletalMaterial(materials[k][0], s.get_editor_property("material_slot_name")) if k else s
                                                for s, k in zip(slots, keys)])
         assets.save_loaded_asset(mesh.get_editor_property("skeleton"))
     else:
-        keys = [slot_key(s, materials) for s in mesh.get_editor_property("static_materials")]
+        keys = [slot_key(s, materials, mats) for s in mesh.get_editor_property("static_materials")]
         for index, key in enumerate(keys):
             if key:
                 mesh.set_material(index, materials[key][0])
@@ -218,18 +232,24 @@ def main():
             folder = "%s/%s/%s" % (ROOT, kit, piece["category"].replace("/Static", "").replace("Vehicles/", ""))
             mats = piece.get("materials") or next((p["materials"] for p in data["pieces"] if name == p["name"].replace("SK_", "SM_") + "_Static"), [])
             slots.update(mats)
-            clear = any("Glass" in m for m in mats)
             if name.startswith("SK_"):
                 if piece["category"] == "Aircraft":
-                    jobs.append((files[name], folder, name, True, clear))
-                jobs.append((files[name], folder, "SM_" + name[3:], False, clear))
+                    jobs.append((files[name], folder, name, True, mats))
+                jobs.append((files[name], folder, "SM_" + name[3:], False, mats))
             else:
-                jobs.append((files[name], folder, name, False, clear))
-    materials = build_materials(slots)
+                jobs.append((files[name], folder, name, False, mats))
+    if SHARD:
+        materials = {slot: (unreal.load_asset(ROOT + "/Materials/MI_" + slot[2:]), False) for slot in slots}
+        if not all(m for m, _ in materials.values()):
+            raise RuntimeError("materials are missing: run once without TRANSPORT_SHARD")
+        first, step = (int(x) for x in SHARD.split("/"))
+        jobs = [j for j in jobs if ONLY in j[1]][first::step]
+    else:
+        materials = build_materials(slots)
     unreal.log("TRANSPORT %d materials, %d meshes to do" % (len(materials), len(jobs)))
     bad = 0
-    for index, (source, folder, name, skeletal, clear) in enumerate(jobs):
-        problem = import_mesh(source, folder, name, skeletal, materials, clear)
+    for index, (source, folder, name, skeletal, mats) in enumerate(jobs):
+        problem = import_mesh(source, folder, name, skeletal, materials, mats)
         if problem:
             bad += 1
             unreal.log_error("TRANSPORT %s: %s" % (name, problem))
@@ -239,4 +259,5 @@ def main():
     unreal.log("TRANSPORT done: %d meshes, %d with problems" % (len(jobs), bad))
 
 
-main()
+if not os.environ.get("KITS_AS_MODULE"):
+    main()
