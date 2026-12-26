@@ -21,6 +21,9 @@ import random
 import sys
 import zlib
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import city_life  # noqa: E402
+
 BAY = 600                 # one bay of a generated building
 STOREY = 380              # roughly, for the drawings only
 SPAWN_CLEAR = 1900
@@ -64,6 +67,22 @@ def sample_polyline(points, step):
         last_yaw = out[-1][2] if out else 0.0
         out.append((points[-1][0], points[-1][1], last_yaw))
     return out
+
+
+def boxes_meet(a, b):
+    """Whether two boxes (x, y, half_x, half_y, yaw) on the ground overlap."""
+    axes = []
+    for box in (a, b):
+        c, s = math.cos(math.radians(box[4])), math.sin(math.radians(box[4]))
+        axes += [(c, s), (-s, c)]
+    for ax, ay in axes:
+        spread = 0.0
+        for x, y, hx, hy, yaw in (a, b):
+            c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+            spread += hx * abs(ax * c + ay * s) + hy * abs(ay * c - ax * s)
+        if abs((a[0] - b[0]) * ax + (a[1] - b[1]) * ay) >= spread:
+            return False
+    return True
 
 
 class Arena:
@@ -519,6 +538,89 @@ class Arena:
         for i, mesh in enumerate(meshes):
             for x, y, z, yaw, sc in places[i::len(meshes)]:
                 self._add_scatter(mesh, x, y, z, yaw, sc, collide=False, kind="foliage")
+
+    # -- city blocks -------------------------------------------------------------------------------------------------
+
+    def footprints(self):
+        """Everything solid as (x, y, half_x, half_y, yaw), for streets and traffic."""
+        return [(b["x"], b["y"], b["bays"] * BAY / 2, b["deep"] * BAY / 2, b["yaw"]) for b in self.buildings] \
+            + [(p["x"], p["y"], p["radius"] * 0.7, p["radius"] * 0.7, p["yaw"]) for p in self.props]
+
+    def open_spots(self):
+        """The places around the middle that Point Majority can use."""
+        free = []
+        for ring in (7000, 6000, 5000):
+            for step in range(36):
+                p = (ring * math.cos(math.tau * step / 36), ring * math.sin(math.tau * step / 36))
+                if all(math.dist(p, q) >= 3200 for q in free) and all(math.dist(p, (o["x"], o["y"])) > o["radius"] + 300 for o in self.buildings + self.props):
+                    free.append(p)
+        return free
+
+    def room_for_block(self, x, y, bays, deep, yaw, keep):
+        hx, hy = bays * BAY / 2, deep * BAY / 2
+        radius = math.hypot(hx, hy)
+        if not self.fits(x, y, radius, gap=-10000):
+            return False
+        if any(math.dist((x, y), q) <= radius + 300 for q in keep):
+            return False
+        c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        edge = [(x + c * i * hx - s * j * hy, y + s * i * hx + c * j * hy) for i in (-1, -0.5, 0, 0.5, 1) for j in (-1, -0.5, 0, 0.5, 1)]
+        z = self.height_at(x, y)
+        if any(self.height_at(px, py) != z or self.in_waterway(px, py, 150) or self.on_road(px, py, city_life.SIDEWALK - 20) for px, py in edge):
+            return False
+        if any(not m["hole"] and m["height"] > 200 and math.dist((x, y), (m["x"], m["y"])) < 0.8 * m["r"] + radius for m in self.mounds):
+            return False
+        if any(math.dist((x, y), (o["x"], o["y"])) < o["r"] + radius for o in self.overhangs):
+            return False
+        if any(math.dist((x, y), (o["x"], o["y"])) < 0.75 * (radius + o["radius"]) for o in self.buildings + self.props):
+            return False
+        mine = (x, y, hx + 90, hy + 90, yaw)
+        return not any(boxes_meet(mine, other) for other in self.footprints())
+
+    def densify(self, count, storeys, styles, tower=0.0):
+        """Lines the streets with buildings, then stands a second row behind, so that the streets read as blocks."""
+        keep = self.open_spots()[:5]
+        added = 0
+        for row in (0, 1):
+            spots = []
+            for road in self.roads:
+                for (x1, y1), (x2, y2) in zip(road["points"], road["points"][1:]):
+                    length = math.hypot(x2 - x1, y2 - y1)
+                    yaw = math.degrees(math.atan2(y2 - y1, x2 - x1))
+                    for k in range(int(length // 700)):
+                        for side in (-1, 1):
+                            t = (k + 0.5) * 700 / length
+                            spots.append((x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, yaw, side, road["width"]))
+            self.rng.shuffle(spots)
+            for sx, sy, yaw, side, width in spots:
+                if added >= count:
+                    return added
+                bays, deep = self.rng.choice((1, 2, 2, 3)), self.rng.choice((1, 2, 2))
+                out = width / 2 + city_life.SIDEWALK + 80 + deep * BAY / 2 + row * (2 * BAY + 250)
+                x = sx - math.sin(math.radians(yaw)) * side * out
+                y = sy + math.cos(math.radians(yaw)) * side * out
+                # The front of a building faces -Y before it is turned, which is toward the street from its right side.
+                face = round(yaw if side > 0 else yaw + 180) % 360
+                if not (self.room_for_block(x, y, bays, deep, face, keep) and self.room_for_block(-x, -y, bays, deep, (face + 180) % 360, keep)):
+                    continue
+                if math.hypot(2 * x, 2 * y) < 2 * math.hypot(bays * BAY / 2, deep * BAY / 2) + 300:
+                    continue
+                high = self.rng.randint(*storeys)
+                if self.rng.random() < tower:
+                    high += self.rng.randint(5, 8)
+                if not self.put_building(x, y, bays, deep, high, self.rng.choice(styles), yaw=face, check=False):
+                    continue
+                self.clear_scatter(self.buildings[-2:])
+                added += 2
+        return added
+
+    def clear_scatter(self, buildings):
+        """Takes away the trees and rocks that a new building stands on."""
+        for b in buildings:
+            box = (b["x"], b["y"], b["bays"] * BAY / 2, b["deep"] * BAY / 2, b["yaw"])
+            for group in self.scatter:
+                group["places"] = [p for p in group["places"] if not city_life.in_box(p[0], p[1], box, 200)]
+        self.scatter = [g for g in self.scatter if g["places"]]
 
     # -- the rules ---------------------------------------------------------------------------------------------------
 
@@ -1187,9 +1289,28 @@ def park_arena():
 ARENAS = (volcanic_forge, desert_canyon, island_cove, aegean_town, oil_rig, rocket_launch_complex, frozen_harbour, neon_rooftops, cliffside_temple, park_arena)
 
 
+# Buildings to add along the streets: how many at most, storeys, styles, chance of a tower. Then who drives there.
+CITY_BLOCKS = {
+    "VolcanicForge": (26, (2, 5), ("basalt", "iron", "slag"), 0.05, "Industrial"),
+    "DesertCanyon": (18, (1, 3), None, 0.0, "Rural"),
+    "IslandCove": (26, (2, 5), None, 0.05, "Residential"),
+    "AegeanTown": (44, (1, 3), ("white", "white", "white", "blue"), 0.0, "Residential"),
+    "OilRig": (12, (1, 3), ("deck", "steel"), 0.0, "Industrial"),
+    "RocketLaunch": (24, (2, 4), ("assembly",), 0.05, "Industrial"),
+    "FrozenHarbour": (30, (2, 5), None, 0.05, "Industrial"),
+    "NeonRooftops": (48, (4, 11), ("glass", "brick", "slate"), 0.15, "Downtown"),
+    "CliffsideTemple": (18, (2, 3), ("temple", "sanctum"), 0.0, "Residential"),
+    "ParkArena": (52, (4, 11), ("limestone", "red_brick", "glass", "sandstone", "grey"), 0.15, "Downtown"),
+}
+
+
 def plan(map_id=None):
     all_of_them = [make() for make in ARENAS]
-    return [a for a in all_of_them if map_id in (None, a.id)]
+    out = [a for a in all_of_them if map_id in (None, a.id)]
+    for a in out:
+        count, storeys, styles, tower, a.district = CITY_BLOCKS[a.id]
+        a.added = a.densify(count, storeys, styles or tuple(a.styles), tower)
+    return out
 
 
 # -- Rich SVG top-down blueprint renderer ----------------------------------------------------------------------------
