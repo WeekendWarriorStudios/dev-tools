@@ -16,6 +16,9 @@ import time
 import unreal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import city_life  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ["KITS_AS_MODULE"] = "1"
 import break_kits
 
@@ -224,6 +227,7 @@ def main():
     build_ground()
     build_airfield(layout, meshes)
     build_flights()
+    city_life.service_road(LOOKS, HALF, [s[:2] for s in SPAWNS], lambda cls, label, folder, location, rotation: spawn(cls, label, folder, location, rotation[2]))
     build_sky()
     unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_world_settings().set_editor_property("default_game_mode", unreal.ColossusTitanTestGameMode)
     state = {"since": time.time()}

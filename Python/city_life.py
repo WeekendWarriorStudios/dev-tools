@@ -301,3 +301,112 @@ def build_traffic(routes, parked, spawn):
         route.set_editor_property("cars", cars)
         route.set_editor_property("speed_cm_per_second", plan["speed"])
         route.set_editor_property("titan_damage", 0.0)
+
+
+def material(folder, name, color, roughness, grain=None, size=420.0):
+    """A surface textured by world position, so that pieces of any size match. grain names a WWS generator texture."""
+    import unreal
+    edit, assets = unreal.MaterialEditingLibrary, unreal.EditorAssetLibrary
+    path = folder + "/" + name
+    m = unreal.load_asset(path) if assets.does_asset_exist(path) else \
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.Material, unreal.MaterialFactoryNew())
+    edit.delete_all_material_expressions(m)
+    m.set_editor_property("used_with_instanced_static_meshes", True)
+
+    def node(cls, x, y, **values):
+        n = edit.create_material_expression(m, getattr(unreal, "MaterialExpression" + cls), x, y)
+        for key, value in values.items():
+            n.set_editor_property(key, value)
+        return n
+
+    tint = node("Constant3Vector", -350, -400, constant=unreal.LinearColor(*color, 1.0))
+    if grain:
+        place = node("WorldPosition", -1300, 0)
+        flat = node("ComponentMask", -1100, 0, r=True, g=True, b=False, a=False)
+        edit.connect_material_expressions(place, "", flat, "")
+
+        def sample(scale, y):
+            uv = node("Divide", -950, y, const_b=scale)
+            edit.connect_material_expressions(flat, "", uv, "A")
+            s = node("TextureSample", -800, y, texture=unreal.load_asset("/WWS_BuildingGenerator/Materials/Textures/" + grain),
+                     sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR)
+            edit.connect_material_expressions(uv, "", s, "UVs")
+            return s
+
+        # The same grain at two sizes, so that no tile shows from above.
+        both = node("Multiply", -500, -200)
+        edit.connect_material_expressions(sample(size, -300), "R", both, "A")
+        edit.connect_material_expressions(sample(size * 6.9, 0), "R", both, "B")
+        shade = node("Power", -350, -200, const_exponent=0.5)
+        edit.connect_material_expressions(both, "", shade, "Base")
+        out = node("Multiply", -150, -300)
+        edit.connect_material_expressions(tint, "", out, "A")
+        edit.connect_material_expressions(shade, "", out, "B")
+        tint = out
+    edit.connect_material_property(tint, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    edit.connect_material_property(node("Constant", -300, 50, r=roughness), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    edit.recompile_material(m)
+    assets.save_loaded_asset(m)
+    return m
+
+
+def instances(spawn, label, folder, mesh, places, look, shadow=False):
+    """One actor that draws many copies of a mesh, without collision. places are those of plan_dressing."""
+    import unreal
+    if not places:
+        return
+    subobjects = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    actor = spawn(unreal.Actor, label, folder, (0, 0, 0), (0, 0, 0))
+    root = subobjects.k2_gather_subobject_data_for_instance(actor)[0]
+    handle, why = subobjects.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=root, new_class=unreal.InstancedStaticMeshComponent))
+    part = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(subobjects.k2_find_subobject_data_from_handle(handle))
+    if not part:
+        raise RuntimeError("No instances for %s: %s" % (label, why))
+    part.set_editor_property("static_mesh", unreal.load_asset(mesh))
+    part.set_collision_profile_name("NoCollision")
+    part.set_editor_property("cast_shadow", shadow)
+    part.set_material(0, look)
+    part.add_instances([unreal.Transform(unreal.Vector(x, y, z), unreal.Rotator(roll=0, pitch=0, yaw=yaw), unreal.Vector(sx, sy, sz))
+                        for x, y, z, yaw, sx, sy, sz in places], False, True)
+
+
+def build_dressing(plan, folder, spawn):
+    looks = {
+        "sidewalk": material(folder, "M_Sidewalk", (0.42, 0.40, 0.37), 0.85, "T_PolishedConcrete01_BC", 260.0),
+        "yellow": material(folder, "M_PaintYellow", (0.62, 0.42, 0.03), 0.6),
+        "white": material(folder, "M_PaintWhite", (0.62, 0.61, 0.58), 0.6),
+        "post": material(folder, "M_LampMetal", (0.05, 0.055, 0.06), 0.45),
+        "lamp": material(folder, "M_LampGlass", (0.75, 0.66, 0.45), 0.2),
+    }
+    looks["arm"] = looks["post"]
+    for kind, places in plan.items():
+        mesh = "/Engine/BasicShapes/Cylinder" if kind == "post" else "/Engine/BasicShapes/Cube"
+        instances(spawn, "Street_" + kind, "Streets", mesh, places, looks[kind], shadow=kind in ("post", "arm"))
+
+
+def service_road(folder, half, spawns, spawn, district="Industrial", seed=0):
+    """For the maps laid out from kits: a road round the inside of the walls, as far in as it takes to be clear."""
+    import unreal
+    obstacles = []
+    for actor in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors():
+        if isinstance(actor, unreal.ColossusStructure):
+            middle, extent = actor.get_actor_bounds(False)
+            obstacles.append((middle.x, middle.y, extent.x, extent.y, 0))
+    width = 1100
+    for inset in range(1500, 9000, 500):
+        e = half - inset
+        road = {"points": [(-e, -e), (e, -e), (e, e), (-e, e), (-e, -e)], "z": [0] * 5, "width": width, "kind": "asphalt"}
+        routes = plan_traffic([road], obstacles, spawns, half, seed=seed, district=district)
+        if len(routes) == 2:
+            break
+    else:
+        raise RuntimeError("No clear way round the map for a service road")
+    asphalt = material(folder, "M_ServiceAsphalt", (0.07, 0.072, 0.078), 0.8, "T_PolishedConcrete01_BC")
+    for i, ((x1, y1), (x2, y2)) in enumerate(zip(road["points"], road["points"][1:])):
+        deck = spawn(unreal.StaticMeshActor, "ServiceRoad%d" % i, "Streets", ((x1 + x2) / 2, (y1 + y2) / 2, 6), (0, 0, math.degrees(math.atan2(y2 - y1, x2 - x1))))
+        deck.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Cube"))
+        deck.static_mesh_component.set_material(0, asphalt)
+        deck.set_actor_scale3d(unreal.Vector((math.hypot(x2 - x1, y2 - y1) + width) / 100.0, width / 100.0, 0.14))
+    build_dressing(plan_dressing([road], obstacles, half), folder, spawn)
+    build_traffic(routes, [], spawn)
+    unreal.log("SERVICE ROAD with %d cars" % sum(len(r["cars"]) for r in routes))

@@ -10,6 +10,7 @@ The buildings and destructible procedural bridges are generated again on every r
 
 import math
 import os
+import random
 import subprocess
 import sys
 import time
@@ -17,6 +18,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import arena_rules  # noqa: E402
+import city_life  # noqa: E402
 
 try:
     import unreal
@@ -85,13 +87,14 @@ GRAPH = "/Game/ColossusRising/Ruins/PCG_RuinedBuilding"
 BUILDING_DOLLARS_PER_SQUARE_METRE = 20000.0
 BRIDGE_DOLLARS_PER_PART = 250000.0
 
+# Colour, roughness and the texture that gives the surface its grain.
 ROAD_STYLE = {
-    "asphalt": ((0.06, 0.065, 0.075), 0.72, 0.0),
-    "concrete": ((0.38, 0.37, 0.35), 0.85, 0.0),
-    "cobble": ((0.44, 0.39, 0.31), 0.88, 0.0),
-    "dirt": ((0.34, 0.25, 0.16), 0.94, 0.0),
-    "industrial": ((0.14, 0.13, 0.12), 0.78, 0.15),
-    "steel": ((0.22, 0.24, 0.27), 0.45, 0.75),
+    "asphalt": ((0.07, 0.072, 0.078), 0.8, "T_PolishedConcrete01_BC"),
+    "concrete": ((0.34, 0.33, 0.31), 0.85, "T_PolishedConcrete01_BC"),
+    "cobble": ((0.40, 0.35, 0.28), 0.88, "T_PolishedConcrete01_BC"),
+    "dirt": ((0.30, 0.21, 0.13), 0.95, "T_PolishedConcrete01_BC"),
+    "industrial": ((0.12, 0.11, 0.10), 0.8, "T_PolishedConcrete01_BC"),
+    "steel": ((0.20, 0.22, 0.25), 0.5, "T_PolishedConcrete01_BC"),
 }
 
 BRIDGE_STYLE = {
@@ -311,17 +314,17 @@ def build_ground():
 
 
 def build_roads():
-    """Place ground-conforming road ribbon segments with curbs and optional lane markings."""
+    """The road slabs, then what stands and is painted along them, then what drives and is parked on them."""
     cube_mesh = unreal.load_asset("/Engine/BasicShapes/Cube")
     mats = {}
-    curb_mat = simple_pbr_material("M_RoadCurb", (0.50, 0.49, 0.46), 0.85)
-    stripe_mat = simple_pbr_material("M_RoadStripe", (0.85, 0.72, 0.24), 0.65)
     seg_id = 0
     for ri, r in enumerate(ARENA.roads):
-        col, rough, metal = ROAD_STYLE.get(r["kind"], ROAD_STYLE["asphalt"])
-        if r["kind"] not in mats:
-            mats[r["kind"]] = simple_pbr_material("M_Road_" + r["kind"], col, rough, metal)
-        mat = mats[r["kind"]]
+        kind = r["kind"] if r["kind"] in ROAD_STYLE else "asphalt"
+        if kind not in mats:
+            color, rough, grain = ROAD_STYLE[kind]
+            if not unreal.load_asset("/WWS_BuildingGenerator/Materials/Textures/" + grain):
+                grain = "T_PolishedConcrete01_BC"
+            mats[kind] = city_life.material(ROOT + "/Materials", "M_Road_" + kind, color, rough, grain)
         pts = r["points"]
         zs = r["z"]
         for i in range(len(pts) - 1):
@@ -331,46 +334,52 @@ def build_roads():
             length = math.hypot(x2 - x1, y2 - y1)
             if length < 100.0:
                 continue
-            cx, cy, cz = (x1 + x2) * 0.5, (y1 + y2) * 0.5, (z1 + z2) * 0.5
             yaw = math.degrees(math.atan2(y2 - y1, x2 - x1))
             pitch = -math.degrees(math.atan2(z2 - z1, length))
-            deck = spawn(unreal.StaticMeshActor, "Road_%02d_%02d" % (ri, seg_id), "Roads", (cx, cy, cz + 6.0), (0, pitch, yaw))
+            # A millimetre apart, so that crossing roads do not flicker.
+            deck = spawn(unreal.StaticMeshActor, "Road_%02d_%02d" % (ri, seg_id), "Roads",
+                         ((x1 + x2) * 0.5, (y1 + y2) * 0.5, (z1 + z2) * 0.5 + 6.0 + 0.1 * ri), (0, pitch, yaw))
             part = deck.static_mesh_component
             part.set_static_mesh(cube_mesh)
-            part.set_material(0, mat)
+            part.set_material(0, mats[kind])
             part.set_collision_profile_name("BlockAll")
             deck.set_actor_scale3d(V(length / 100.0 + 0.4, r["width"] / 100.0, 0.14))
-
-            if r["curbs"]:
-                nx = -math.sin(math.radians(yaw))
-                ny = math.cos(math.radians(yaw))
-                offset = r["width"] * 0.5 + 35.0
-                for side in (-1, 1):
-                    curb = spawn(unreal.StaticMeshActor, "Curb_%02d_%02d_%d" % (ri, seg_id, 0 if side < 0 else 1), "Roads",
-                                 (cx + nx * side * offset, cy + ny * side * offset, cz + 18.0), (0, pitch, yaw))
-                    cp = curb.static_mesh_component
-                    cp.set_static_mesh(cube_mesh)
-                    cp.set_material(0, curb_mat)
-                    cp.set_collision_profile_name("NoCollision")
-                    curb.set_actor_scale3d(V(length / 100.0, 0.65, 0.34))
-
-            if r["markings"]:
-                dash_step = 750.0
-                n_dashes = max(1, int(length / dash_step))
-                for d in range(n_dashes):
-                    t = (d + 0.5) / n_dashes
-                    dx = x1 + (x2 - x1) * t
-                    dy = y1 + (y2 - y1) * t
-                    dz = z1 + (z2 - z1) * t
-                    stripe = spawn(unreal.StaticMeshActor, "Stripe_%02d_%02d_%02d" % (ri, seg_id, d), "Roads",
-                                   (dx, dy, dz + 14.0), (0, pitch, yaw))
-                    sp = stripe.static_mesh_component
-                    sp.set_static_mesh(cube_mesh)
-                    sp.set_material(0, stripe_mat)
-                    sp.set_collision_profile_name("NoCollision")
-                    sp.set_editor_property("cast_shadow", False)
-                    stripe.set_actor_scale3d(V(3.2, 0.24, 0.04))
             seg_id += 1
+
+    solid = ARENA.footprints()
+    starts = [(s["x"], s["y"]) for s in ARENA.spawns]
+    city_life.build_dressing(city_life.plan_dressing(ARENA.roads, solid, ARENA.half), ROOT + "/Materials", spawn)
+    routes = city_life.plan_traffic(ARENA.roads, solid, starts, ARENA.half, district=ARENA.district)
+    parked = city_life.parked_spots(ARENA.roads, solid, starts, ARENA.half, district=ARENA.district)
+    city_life.build_traffic(routes, parked, spawn)
+    unreal.log("ARENA %s traffic: %d lanes, %d moving, %d parked" % (ARENA.id, len(routes), sum(len(r["cars"]) for r in routes), len(parked)))
+
+
+def build_backdrop():
+    """A skyline beyond the walls of the downtown arenas, so that the city does not stop at the edge. Nobody can reach it."""
+    if ARENA.district != "Downtown":
+        return
+    look = city_life.material(ROOT + "/Materials", "M_BackdropGround", (0.09, 0.09, 0.095), 0.9, "T_PolishedConcrete01_BC", 2000.0)
+    towers = [city_life.material(ROOT + "/Materials", "M_Backdrop%d" % i, color, rough, "T_PolishedConcrete01_BC", 350.0)
+              for i, (color, rough) in enumerate((((0.30, 0.27, 0.23), 0.85), ((0.16, 0.08, 0.06), 0.85), ((0.07, 0.09, 0.12), 0.25)))]
+    half, inner = ARENA.half, ARENA.half + 7500
+    dice = random.Random(5)
+    places = [[] for _ in towers]
+    for gx in range(-7, 8):
+        for gy in range(-7, 8):
+            x, y = gx * 6000.0, gy * 6000.0
+            if max(abs(x), abs(y)) < inner or max(abs(x), abs(y)) > half + 26000:
+                continue
+            for ox, oy in ((-1400, -1300), (1400, -1300), (-1400, 1300), (1400, 1300)):
+                w, d = dice.uniform(18, 25), dice.uniform(17, 23)
+                h = dice.uniform(14, 42) if dice.random() < 0.75 else dice.uniform(48, 100)
+                places[dice.randrange(len(towers))].append((x + ox, y + oy, h * 50, 0, w, d, h))
+    far = half + 30000
+    for i, (x, y, sx, sy) in enumerate(((0, -(far + half + 6000) / 2, 2 * far, far - half - 6000), (0, (far + half + 6000) / 2, 2 * far, far - half - 6000),
+                                        (-(far + half + 6000) / 2, 0, far - half - 6000, 2 * half + 12000), ((far + half + 6000) / 2, 0, far - half - 6000, 2 * half + 12000))):
+        city_life.instances(spawn, "BackdropGround%d" % i, "Backdrop", "/Engine/BasicShapes/Cube", [(x, y, -50, 0, sx / 100, sy / 100, 1)], look)
+    for i, (look, where) in enumerate(zip(towers, places)):
+        city_life.instances(spawn, "Skyline%d" % i, "Backdrop", "/Engine/BasicShapes/Cube", where, look)
 
 
 def build_props():
@@ -519,6 +528,7 @@ def main():
     build_roads()
     build_props()
     build_scatter()
+    build_backdrop()
     build_sky()
     unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_world_settings().set_editor_property("default_game_mode", unreal.ColossusTitanTestGameMode)
 

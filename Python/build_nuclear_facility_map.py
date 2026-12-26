@@ -24,6 +24,9 @@ import time
 import unreal
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import city_life  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ["KITS_AS_MODULE"] = "1"
 import break_kits
 
@@ -276,6 +279,7 @@ def main():
     unreal.log("NUCLEAR loaded %d kit meshes" % len(meshes))
     build_ground()
     build_station(site_data, meshes)
+    city_life.service_road(LOOKS, HALF, [s[:2] for s in SPAWNS], lambda cls, label, folder, location, rotation: spawn(cls, label, folder, location, rotation[2]))
     build_chernobyl_sky()
 
     world_settings = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_world_settings()
