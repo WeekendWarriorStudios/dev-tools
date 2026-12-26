@@ -223,7 +223,7 @@ def build_sky():
         lamp = spawn(unreal.PointLight, "Sign%02d" % i, "Lights", (light["x"], light["y"], light["z"]))
         lamp.light_component.set_mobility(unreal.ComponentMobility.MOVABLE)
         lamp.light_component.set_light_color(unreal.LinearColor(*light["color"], 1.0))
-        lamp.light_component.set_intensity(60000.0)
+        lamp.light_component.set_intensity(2500.0)
         lamp.light_component.set_attenuation_radius(3000.0)
         lamp.light_component.set_editor_property("cast_shadows", False)
 

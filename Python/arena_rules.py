@@ -202,7 +202,7 @@ BOXES = ["PK_Container_20ft_Standard_%s_Closed" % c for c in ("Blue", "Gray", "G
 def volcanic_forge():
     a = Arena("VolcanicForge", "VOLCANIC FORGE", "Forge Over Lava Channels", "Forge towers on islands of black rock, cut apart by channels of lava. "
               "Bring a tower down to cross.", "Industrial", 14000, 10500, ("GraniteRock", "WastelandRoughSoil", "WastelandClay"),
-              (-18, -60, 3.0, (1.0, 0.55, 0.35), 0.02, (0.22, 0.09, 0.05)), fluid={"z": 120, "color": (0.05, 0.008, 0.0), "glow": (9.0, 1.6, 0.1)}, spawn_z=350)
+              (-18, -60, 3.0, (1.0, 0.55, 0.35), 0.02, (0.22, 0.09, 0.05)), fluid={"z": 120, "color": (0.05, 0.008, 0.0), "glow": (1.1, 0.16, 0.008)}, spawn_z=350)
     # Islands with 9 m channels between them; the middle one carries the first fight.
     a.terrace(0, 0, 9000, 6000, 350)
     a.terrace(0, -9200, 11000, 10600, 350)
@@ -268,7 +268,10 @@ def aegean_town():
     a = Arena("AegeanTown", "AEGEAN TOWN", "White Town on a Hill", "White houses and blue domes stepping up from a harbour to a marble temple. "
               "Roofs make a stairway.", "City", 13500, 10500, ("SandstoneGround", "SandstoneGravel", "Sandstone"),
               (-48, -110, 10.0, SUN, 0.003, (0.42, 0.62, 0.85)), fluid={"z": 80, "color": (0.005, 0.07, 0.2), "glow": None})
-    # The hill rises to the east and west alike from the open middle, which stays the harbour square.
+    # The harbour square is dry land with the water along its south side. The hill rises to the east and west of it.
+    a.terrace(0, 850, 27000, 25300, 150, 0, mirror=False)
+    for s in a.spawns:
+        s["z"] = 150
     for x, width, top in ((6800, 4400, 300), (10000, 4000, 700), (12300, 2400, 1100)):
         a.terrace(x, 0, width, 17000, top, 0)
     a.style("white", "M_BuildingConcrete", (0.92, 0.90, 0.85), 0.55)
